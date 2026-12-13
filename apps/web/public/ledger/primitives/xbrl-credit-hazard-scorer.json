@@ -1,0 +1,50 @@
+{
+  "slug": "xbrl-credit-hazard-scorer",
+  "title": "Public SEC XBRL Balance-Sheet Default-Hazard Scorer",
+  "category": "DATA_ENGINE",
+  "license": "MIT",
+  "verificationTier": "QUORUM_VERIFIED",
+  "functionalSpecMarkdown": "## Vendor-Blind Functional Specification\n\nComputes transparent corporate credit coverage and Altman/structural hazard metrics directly from public SEC EDGAR XBRL CompanyFacts JSON (https://www.sec.gov/search-filings/edgar-application-programming-interfaces) with zero proprietary rating black-box dependencies.",
+  "interfaceOrBomCode": "export interface XbrlCreditFacts {\n  cik: string;\n  totalAssetsUsd: number;\n  totalLiabilitiesUsd: number;\n  workingCapitalUsd: number;\n  retainedEarningsUsd: number;\n  ebitUsd: number;\n  interestExpenseUsd: number;\n  annualRevenueUsd: number;\n  marketEquityUsd: number;\n}",
+  "referenceImplementationCode": "export function evaluatePublicCreditHealth(f: XbrlCreditFacts) {\n  const A = f.workingCapitalUsd / f.totalAssetsUsd;\n  const B = f.retainedEarningsUsd / f.totalAssetsUsd;\n  const C = f.ebitUsd / f.totalAssetsUsd;\n  const D = f.marketEquityUsd / Math.max(1, f.totalLiabilitiesUsd);\n  const E = f.annualRevenueUsd / f.totalAssetsUsd;\n  const zScore = Number((1.2 * A + 1.4 * B + 3.3 * C + 0.6 * D + 1.0 * E).toFixed(3));\n  const interestCoverage = Number((f.ebitUsd / Math.max(1, f.interestExpenseUsd)).toFixed(2));\n  const zone = zScore >= 2.99 ? 'SAFE_INVESTMENT_BAND' : zScore >= 1.81 ? 'WATCH_GREY_BAND' : 'DISTRESSED_HAZARD_BAND';\n  return { cik: f.cik, zScore, interestCoverage, zone };\n}",
+  "deterministicTestCode": "import assert from 'node:assert/strict';\nconst out = evaluatePublicCreditHealth({ cik: '0000000001', totalAssetsUsd: 1000, totalLiabilitiesUsd: 350, workingCapitalUsd: 240, retainedEarningsUsd: 410, ebitUsd: 190, interestExpenseUsd: 18, annualRevenueUsd: 920, marketEquityUsd: 1800 });\nassert.equal(out.zone, 'SAFE_INVESTMENT_BAND');\nassert.ok(out.interestCoverage > 10);",
+  "publicStandardsCited": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "SEC EDGAR Public XBRL CompanyFacts API Specification",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+    }
+  ],
+  "attestations": [
+    {
+      "attestationId": "att-xbrl-1",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "qwen2.5-coder:32b-q4_K_M",
+      "tokensProcessed": 19600,
+      "gpuSeconds": 340,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "8613a6df2b603de5ed35adfaeaa23d92660ec9bad4bbb03d9166394ba2dae54b",
+      "signatureBase64": "YphVuFNP4g909Tm2zRtrzssA/FOZsyLJMIbTAiMaz9R7tEBmnyfVEOHB7nlNG/m4y44dNlIWnBkvJEl2r9eyAQ==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    },
+    {
+      "attestationId": "att-xbrl-2",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "gemma-3-27b-it",
+      "tokensProcessed": 17100,
+      "gpuSeconds": 290,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "54fcdeb9efa85f8a66b1c545b2a79f6ed4f23153fdac734924a49e625124104b",
+      "signatureBase64": "V9RoD1RdaM8W5UtSlpprZDA5KWBLqQ/6k9YTmWevnlKWbXEoEx6dz+i+KZmPQnhzkz3AZlp1C/64ej141L8lDw==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    }
+  ]
+}

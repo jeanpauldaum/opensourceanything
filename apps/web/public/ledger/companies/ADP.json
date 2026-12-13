@@ -1,0 +1,133 @@
+{
+  "ticker": "ADP",
+  "legalName": "Automatic Data Processing, Inc.",
+  "cik": "0000008670",
+  "sector": "Industrials",
+  "subIndustry": "Human Resource & Employment Services",
+  "globePillarId": "payroll-tax-rails",
+  "marketCapBillions": 124.6,
+  "annualRevenueBillions": 19.9,
+  "operatingMarginPct": 25.8,
+  "estimatedAnnualRentBillions": 4.1,
+  "moatSplit": {
+    "alreadyOpenPct": 54,
+    "cleanRoomGapPct": 34,
+    "hardAtomsAndPatentsPct": 12
+  },
+  "homeGpuHoursToReplicate": 3150,
+  "electricityCostUsd": 176,
+  "isPhysicalHeavy": false,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "88% statutory tax-table arithmetic + NACHA ACH batch formatting. The federal/multi-state withholding rules are published verbatim by the IRS (Pub 15-T) and state revenue agencies.",
+  "lastUpdated": "2026-12-13T15:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0000008670",
+  "executiveXRay": "SEC Form 10-K filings reveal two primary profit engines: Employer Services (per-employee payroll & tax filing fees) and float interest earned on ~$35B+ of client funds held between payroll collection and tax remittance. The core computational task—computing federal, FICA, FUTA, and 50-state withholding—is governed entirely by public government statutes.",
+  "rentExtractionMechanism": "Turning public statutory tax tables (IRS Publication 15-T and state revenue XML schemas) into a closed per-head tollbooth + capturing net interest income on customer tax escrow float.",
+  "residualMoatAnalysis": "12% residual moat consists of state money-transmitter licensing, NACHA originating bank sponsorship (ODFI), and employer tax-penalty indemnification reserves.",
+  "capabilities": [
+    {
+      "id": "adp-15t-engine",
+      "title": "Statutory Federal, FICA & Multi-State Withholding Engine",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 44,
+      "alreadyOpenPct": 45,
+      "cleanRoomGapPct": 55,
+      "existingOss": [
+        {
+          "name": "ERPNext Payroll",
+          "license": "GPL-3.0 (reference architecture)",
+          "repoUrl": "https://github.com/frappe/hrms",
+          "coveragePct": 30,
+          "role": "Pay-period ledger & salary slip framework"
+        },
+        {
+          "name": "TigerBeetle",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/tigerbeetle/tigerbeetle",
+          "coveragePct": 15,
+          "role": "Deterministic double-entry payroll escrow accounting"
+        }
+      ],
+      "targetPrimitiveSlug": "statutory-payroll-withholding-engine",
+      "gpuHoursRequired": 1450,
+      "gpuHoursCompleted": 1450,
+      "description": "Pure deterministic arithmetic encoding IRS Pub 15-T percentage/wage-bracket tables and state reciprocal withholding.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "adp-nacha-ach",
+      "title": "NACHA ACH Direct-Deposit & Form 941/W-2 E-File Formatter",
+      "layer": "DATA_PROTOCOL",
+      "incumbentRevenueSharePct": 32,
+      "alreadyOpenPct": 70,
+      "cleanRoomGapPct": 30,
+      "existingOss": [
+        {
+          "name": "Moov ACH",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/moov-io/ach",
+          "coveragePct": 70,
+          "role": "Production open-source NACHA ACH file reader, writer & validator"
+        }
+      ],
+      "targetPrimitiveSlug": "statutory-payroll-withholding-engine",
+      "gpuHoursRequired": 950,
+      "gpuHoursCompleted": 810,
+      "description": "Generates compliant NACHA batch settlement files and IRS MeF XML quarterly Form 941 filings.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "adp-odfi-charter",
+      "title": "ODFI Bank Sponsorship & Money-Transmitter Surety Bonds",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 24,
+      "alreadyOpenPct": 20,
+      "cleanRoomGapPct": 20,
+      "existingOss": [],
+      "gpuHoursRequired": 750,
+      "gpuHoursCompleted": 240,
+      "description": "Employers submitting direct ACH files through their own credit union/bank bypass third-party money-transmitter float capture entirely.",
+      "verificationTier": "PROVISIONAL"
+    }
+  ],
+  "supplyChain": [],
+  "minimumViableLocalScale": {
+    "headline": "Direct-to-Bank Employer Payroll Node (Zero Float Leakage)",
+    "regionalUnitDescription": "Credit union or 200-person regional business running sovereign payroll directly over its own ODFI bank window.",
+    "teamSize": 1,
+    "totalCapexUsd": 1200,
+    "annualThroughputDescription": "Unlimited employees at $0/head software cost; employer keeps 100% of treasury yield until IRS EFTPS settlement date",
+    "estimatedPaybackMonths": 1,
+    "incumbentGrossMarginPct": 48.2,
+    "openLocalGrossMarginPct": 99,
+    "openStackSummary": [
+      "osa/statutory-payroll-withholding-engine (Apache-2.0)",
+      "Moov ACH (Apache-2.0)",
+      "IRS Pub 15-T Automated Updater",
+      "Direct EFTPS Treasury API"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "Hardened Local Accounting Host + Hardware HSM Key",
+        "costUsd": 1200,
+        "notes": "Signs NACHA batches and archives W-2/941 XML proofs locally"
+      }
+    ]
+  },
+  "patents": [],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0000008670) — Employer Services & Client Funds Interest Strategy",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000008670",
+      "filingDate": "2026-08-14"
+    },
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "IRS Publication 15-T — Federal Income Tax Withholding Methods",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "filingDate": "2026-01-01"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "osa-cli",
+  "version": "0.1.0",
+  "description": "OpenSourceAnything (osa) distributed clean-room compute worker",
+  "type": "module",
+  "bin": {
+    "osa": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@osa/shared": "*"
+  }
+}

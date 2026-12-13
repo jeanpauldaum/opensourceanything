@@ -1,0 +1,309 @@
+{
+  "ticker": "SYY",
+  "legalName": "Sysco Corporation",
+  "cik": "0000096021",
+  "sector": "Consumer Staples",
+  "subIndustry": "Food Distributors",
+  "globePillarId": "cold-chain-logistics",
+  "marketCapBillions": 37.4,
+  "annualRevenueBillions": 78.8,
+  "operatingMarginPct": 4.9,
+  "estimatedAnnualRentBillions": 3.2,
+  "moatSplit": {
+    "alreadyOpenPct": 38,
+    "cleanRoomGapPct": 31,
+    "hardAtomsAndPatentsPct": 31
+  },
+  "homeGpuHoursToReplicate": 3850,
+  "electricityCostUsd": 216,
+  "isPhysicalHeavy": true,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "Physical cold-chain foodservice wholesale (~18.5% gross margin). Open VRP fleet routing, HACCP sensor telemetry, and off-the-shelf pallet AMRs enable 5-person regional food micro-depots.",
+  "lastUpdated": "2026-12-13T15:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0000096021",
+  "executiveXRay": "Sysco moves ~$78.8B/yr of food and kitchen supplies from regional growers/packers through ~340 distribution facilities to independent restaurants, hospitals, and schools, capturing an ~18.5% gross margin markup between farm/packer and kitchen door. Decomposing its physical footprint shows four concrete layers: grower procurement aggregation, multi-temp cold storage warehousing, pallet/case picking, and multi-stop reefer truck routing.",
+  "rentExtractionMechanism": "Scale-gated supplier rebate opacity and manual order-rep lock-in over fragmented independent restaurants and regional farms that lack shared cold-chain WMS and fleet optimization.",
+  "residualMoatAnalysis": "31% hard-atoms moat sits in physical refrigerated warehouse real estate, diesel/electric reefer trucks, and working-capital inventory—all commoditizable at regional micro-depot scale without proprietary patents.",
+  "capabilities": [
+    {
+      "id": "syy-vrp-wms",
+      "title": "Multi-Temperature Cold-Chain WMS, Dynamic VRP & Co-op Catalog",
+      "layer": "PHYSICAL_AUTOMATION",
+      "incumbentRevenueSharePct": 42,
+      "alreadyOpenPct": 58,
+      "cleanRoomGapPct": 42,
+      "existingOss": [
+        {
+          "name": "Google OR-Tools (VRPTW)",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/google/or-tools",
+          "coveragePct": 38,
+          "role": "Capacitated vehicle routing with time windows & multi-temp compartments"
+        },
+        {
+          "name": "Odoo Open WMS Core",
+          "license": "LGPL-3.0",
+          "repoUrl": "https://github.com/odoo/odoo",
+          "coveragePct": 20,
+          "role": "FEFO lot/expiry inventory & ASN receiving"
+        }
+      ],
+      "targetPrimitiveSlug": "cold-chain-vrp-depot-orchestrator",
+      "gpuHoursRequired": 2100,
+      "gpuHoursCompleted": 2100,
+      "description": "Replaces proprietary wholesale ERP, sales-rep dynamic markups, and route dispatch with transparent cost-plus cooperative pooling.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "syy-amr-pallet",
+      "title": "ROS2 Autonomous Pallet Jack & Cold-Room Case Staging",
+      "layer": "PHYSICAL_AUTOMATION",
+      "incumbentRevenueSharePct": 27,
+      "alreadyOpenPct": 45,
+      "cleanRoomGapPct": 35,
+      "existingOss": [
+        {
+          "name": "ROS2 Nav2 + Open-RMF",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/open-rmf/rmf",
+          "coveragePct": 45,
+          "role": "Multi-robot warehouse traffic management & LiDAR SLAM"
+        }
+      ],
+      "targetPrimitiveSlug": "cold-chain-vrp-depot-orchestrator",
+      "gpuHoursRequired": 1750,
+      "gpuHoursCompleted": 1420,
+      "description": "Retrofits standard electric walkie pallet jacks for -10°F freezer put-away so humans stay out of sub-zero aisles.",
+      "verificationTier": "PROVISIONAL"
+    },
+    {
+      "id": "syy-cold-atoms",
+      "title": "Refrigerated Dock Real Estate & Reefer Box Trucks",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 31,
+      "alreadyOpenPct": 10,
+      "cleanRoomGapPct": 10,
+      "existingOss": [],
+      "gpuHoursRequired": 0,
+      "gpuHoursCompleted": 0,
+      "description": "Standard commercial leasing + FDA FSMA / USDA HACCP temperature telemetry compliance.",
+      "verificationTier": "QUORUM_VERIFIED"
+    }
+  ],
+  "supplyChain": [
+    {
+      "id": "syy-sc-1",
+      "stage": "RAW_INPUTS",
+      "title": "Regional Farm, Packer & Maritime Import Consolidation",
+      "upstreamDependencies": [],
+      "horizon": "AUTOMATABLE_TODAY",
+      "currentLaborBottleneck": "Opaque broker phone/EDI quoting and volume-rebate middlemen cutting out mid-size local farms.",
+      "automationPath": "Open EDI-850 / REST collective purchasing pool aggregating 80+ local independent restaurants into truckload-tier packer orders.",
+      "ros2OrOpenStack": [
+        "Open EDI 850/856 Parser",
+        "Local LLM Price-Sheet Normalizer"
+      ],
+      "bom": [
+        {
+          "item": "Industrial Barcode / GS1-128 Receiving Terminal",
+          "spec": "IP65 rugged handheld scanner",
+          "openHardwareOrCots": "COTS Zebra/Honeywell Android + Open WMS PWA",
+          "estimatedUnitCostUsd": 650
+        }
+      ],
+      "nodeCapexUsd": 3200,
+      "incumbentMarginCapturedPct": 5.5,
+      "publicCitations": [
+        {
+          "sourceType": "GOV_STANDARD",
+          "title": "USDA AMS Wholesale Terminal Market Price APIs (Public Commodity Benchmarks)",
+          "url": "https://www.usda.gov/"
+        }
+      ]
+    },
+    {
+      "id": "syy-sc-2",
+      "stage": "MANUFACTURING_PROCESSING",
+      "title": "3-Zone Cold Cross-Dock & FSMA HACCP Telemetry (-10°F / 34°F / Dry)",
+      "upstreamDependencies": [
+        "syy-sc-1"
+      ],
+      "horizon": "EXPIRED_PATENT_UNLOCK",
+      "currentLaborBottleneck": "High worker turnover (40%+/yr) in sub-zero freezer pallet put-away and manual USDA temp logs.",
+      "automationPath": "Modular insulated cold panels + LoRaWAN continuous FSMA temperature loggers + ROS2 Open-RMF retrofitted electric pallet movers.",
+      "ros2OrOpenStack": [
+        "ROS2 Jazzy + Nav2",
+        "Open-RMF Fleet Adapter",
+        "ESP32 LoRaWAN HACCP Probes"
+      ],
+      "bom": [
+        {
+          "item": "Modular Walk-In Freezer/Cooler Cross-Dock (4,500 sq ft)",
+          "spec": "R-32 polyurethane panels + CO2/R290 rack",
+          "openHardwareOrCots": "COTS commercial refrigeration",
+          "estimatedUnitCostUsd": 115000
+        },
+        {
+          "item": "2x Retrofitted Autonomous Electric Pallet Jacks",
+          "spec": "3D LiDAR + CAN drive-by-wire + heated battery",
+          "openHardwareOrCots": "COTS 2-ton walkie + ROS2 Nav2 kit",
+          "estimatedUnitCostUsd": 36000
+        },
+        {
+          "item": "24x Open FSMA Cold-Chain LoRa Sensors",
+          "spec": "NIST-traceable PT100 probe",
+          "openHardwareOrCots": "Open-hardware ESP32/STM32 sensor node",
+          "estimatedUnitCostUsd": 1400
+        }
+      ],
+      "patentReference": {
+        "patentNumber": "US6349880B1",
+        "title": "Automated warehouse order picking and multi-zone cold storage staging",
+        "assigneeFilingName": "Public Domain (Expired >20 yrs)",
+        "filingDate": "1999-12-10",
+        "expirationDate": "2019-12-10",
+        "status": "EXPIRED_PUBLIC_DOMAIN",
+        "url": "https://patents.google.com/patent/US6349880B1/en",
+        "unlockImpact": "Flow-rack multi-temperature staging & automated dock sequencing geometry is unrestricted public domain."
+      },
+      "nodeCapexUsd": 152400,
+      "incumbentMarginCapturedPct": 6.2,
+      "publicCitations": [
+        {
+          "sourceType": "GOV_STANDARD",
+          "title": "FDA FSMA Sanitary Transportation of Human and Animal Food Rule",
+          "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma"
+        }
+      ]
+    },
+    {
+      "id": "syy-sc-3",
+      "stage": "LOGISTICS_DISTRIBUTION",
+      "title": "Mixed-Case Rainbow Pallet Picking & Dock Sequencing",
+      "upstreamDependencies": [
+        "syy-sc-2"
+      ],
+      "horizon": "ROBOTICS_FRONTIER_1_3YR",
+      "currentLaborBottleneck": "Mixed-weight fragile produce + heavy 50-lb flour/oil boxes require dexterous 3D bin-packing.",
+      "automationPath": "Today: voice/AR-assisted human pickers guided by open 3D pallet-stacking solver; 18–24 mo frontier: vacuum/bimanual gantry depalletizers running open VLA policies.",
+      "ros2OrOpenStack": [
+        "MoveIt2 Task Constructor",
+        "3D Bin-Packing Crush-Constraint Solver"
+      ],
+      "bom": [
+        {
+          "item": "4x Wearable Ring-Scanner + Local Voice-Pick Headsets",
+          "spec": "Whisper.cpp + Piper TTS local Wi-Fi 6",
+          "openHardwareOrCots": "COTS headset + open voice-pick server",
+          "estimatedUnitCostUsd": 2800
+        }
+      ],
+      "nodeCapexUsd": 12000,
+      "incumbentMarginCapturedPct": 3.8,
+      "publicCitations": [
+        {
+          "sourceType": "BLS_LABOR",
+          "title": "BLS OES 53-7062 — Laborers and Freight, Stock, and Material Movers Wage & Injury Data",
+          "url": "https://www.bls.gov/oes/"
+        }
+      ]
+    },
+    {
+      "id": "syy-sc-4",
+      "stage": "LAST_MILE_FIELD",
+      "title": "Multi-Compartment Reefer Delivery & Proof-of-Temp Chain",
+      "upstreamDependencies": [
+        "syy-sc-3"
+      ],
+      "horizon": "AUTOMATABLE_TODAY",
+      "currentLaborBottleneck": "Sub-optimal static route territories and 4–6% invoice/spoilage disputes at kitchen drop-off.",
+      "automationPath": "OR-Tools dynamic time-window routing + automatic Bluetooth door-open temperature proof attached to every restaurant invoice.",
+      "ros2OrOpenStack": [
+        "Google OR-Tools VRPTW",
+        "osa/cold-chain-vrp-depot-orchestrator"
+      ],
+      "bom": [
+        {
+          "item": "3x Leased Dual-Temp 26-ft Box Reefer Trucks (Down-payment & Upfit)",
+          "spec": "CDL/Non-CDL multi-zone liftgate",
+          "openHardwareOrCots": "Commercial fleet lease + open telematics CAN dongle",
+          "estimatedUnitCostUsd": 54000
+        }
+      ],
+      "nodeCapexUsd": 54000,
+      "incumbentMarginCapturedPct": 3,
+      "publicCitations": [
+        {
+          "sourceType": "SEC_EDGAR",
+          "title": "Sysco Corp. Form 10-K (CIK 0000096021) — Distribution Fleet & Warehouse Footprint",
+          "url": "https://www.sec.gov/edgar/browse/?CIK=0000096021"
+        }
+      ]
+    }
+  ],
+  "minimumViableLocalScale": {
+    "headline": "Regional 80-Restaurant Cooperative Cold-Chain Micro-Depot",
+    "regionalUnitDescription": "A 5-person worker/restaurant-owned regional cross-dock serving 80–120 independent kitchens within a 45-mile radius.",
+    "teamSize": 5,
+    "totalCapexUsd": 221600,
+    "annualThroughputDescription": "$11.5M/yr food volume delivered at ~8.5% transparent operating cost vs. ~18.5% national broadline markup (~$1.15M/yr saved locally)",
+    "estimatedPaybackMonths": 6,
+    "incumbentGrossMarginPct": 18.5,
+    "openLocalGrossMarginPct": 8.5,
+    "openStackSummary": [
+      "osa/cold-chain-vrp-depot-orchestrator (Apache-2.0)",
+      "OR-Tools VRPTW",
+      "ROS2 Nav2 Freezer Pallet Mover",
+      "Open FSMA LoRa Cold Loggers"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "Modular 3-Zone Cold Cross-Dock Leasehold Upfit",
+        "costUsd": 115000,
+        "notes": "-10°F freezer + 34°F produce cooler + dry dock"
+      },
+      {
+        "label": "2x ROS2 Retrofitted Autonomous Electric Pallet Jacks",
+        "costUsd": 36000,
+        "notes": "Automates sub-zero freezer put-away & dock staging"
+      },
+      {
+        "label": "3x Multi-Temp Reefer Trucks (Lease Deposit + Liftgates + Telematics)",
+        "costUsd": 54000,
+        "notes": "Dynamic daily VRP routes serving 80–120 kitchens"
+      },
+      {
+        "label": "Local Server, Rugged Scanners, Voice-Pick & NIST Temp Probes",
+        "costUsd": 16600,
+        "notes": "Zero SaaS license fees; runs 100% locally"
+      }
+    ]
+  },
+  "patents": [
+    {
+      "patentNumber": "US6349880B1",
+      "title": "Automated warehouse order picking and staging architecture",
+      "assigneeFilingName": "Expired Public Domain",
+      "filingDate": "1999-12-10",
+      "expirationDate": "2019-12-10",
+      "status": "EXPIRED_PUBLIC_DOMAIN",
+      "url": "https://patents.google.com/patent/US6349880B1/en",
+      "unlockImpact": "Gravity flow-rack and zone cross-dock staging mechanics are completely free of patent claims."
+    }
+  ],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0000096021) — U.S. Foodservice Operations Gross Margin & Facility Count",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000096021",
+      "filingDate": "2026-08-26"
+    },
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "FDA Food Safety Modernization Act (FSMA) Cold-Chain Traceability Rules",
+      "url": "https://www.fda.gov/food/food-safety-modernization-act-fsma",
+      "filingDate": "2026-01-15"
+    }
+  ]
+}

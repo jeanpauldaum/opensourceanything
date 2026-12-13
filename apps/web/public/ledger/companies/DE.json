@@ -1,0 +1,368 @@
+{
+  "ticker": "DE",
+  "legalName": "Deere & Company",
+  "cik": "0000315189",
+  "sector": "Industrials",
+  "subIndustry": "Agricultural & Farm Machinery",
+  "globePillarId": "precision-ag-robotics",
+  "marketCapBillions": 131.8,
+  "annualRevenueBillions": 51.7,
+  "operatingMarginPct": 18.4,
+  "estimatedAnnualRentBillions": 5.7,
+  "moatSplit": {
+    "alreadyOpenPct": 34,
+    "cleanRoomGapPct": 33,
+    "hardAtomsAndPatentsPct": 33
+  },
+  "homeGpuHoursToReplicate": 6400,
+  "electricityCostUsd": 358,
+  "isPhysicalHeavy": true,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "Foundational GPS autosteering patents (e.g. US6128574A) have expired into the public domain. Open ISO 11783 CAN-bus + RTK-GNSS + ROS2 breaks proprietary firmware & dealer repair lock-in.",
+  "lastUpdated": "2026-12-13T15:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0000315189",
+  "executiveXRay": "SEC Form 10-K filings show Production & Precision Agriculture generates Deere's highest operating margins (>21%), increasingly driven by software-gated precision guidance, per-acre autonomy subscriptions, and dealer-locked ECU pairing codes. Crucially, the mechanical implement geometries (planters,液压 hitches, combine threshers) and first-generation RTK-GPS autosteering patents from 1996–2005 have expired into the public domain.",
+  "rentExtractionMechanism": "Cryptographic ECU part-pairing (blocking independent repair of mechanical sensors/injectors) + charging $3,000–$15,000+ software unlock fees for RTK guidance and section control over standard ISO 11783 CAN buses.",
+  "residualMoatAnalysis": "33% hard-atoms/patent moat lies in heavy iron foundry casting (300+ HP powertrains), captive equipment financing (John Deere Capital), and active post-2015 high-speed planter/sprayer utility patents—which our graph explicitly quarantines with expiry countdowns while routing around via expired patents + open COTS vision.",
+  "capabilities": [
+    {
+      "id": "de-rtk-isobus",
+      "title": "RTK-GNSS Centimeter Autosteering & ISO 11783 (ISOBUS) Implement Control",
+      "layer": "PHYSICAL_AUTOMATION",
+      "incumbentRevenueSharePct": 31,
+      "alreadyOpenPct": 60,
+      "cleanRoomGapPct": 40,
+      "existingOss": [
+        {
+          "name": "AgOpenGPS",
+          "license": "GPL-3.0 (community proof)",
+          "repoUrl": "https://github.com/farmerbriantee/AgOpenGPS",
+          "coveragePct": 40,
+          "role": "Field-proven farmer-built RTK autosteer & section control"
+        },
+        {
+          "name": "AgIsoStack++",
+          "license": "MIT",
+          "repoUrl": "https://github.com/Open-Agriculture/AgIsoStack-plus-plus",
+          "coveragePct": 20,
+          "role": "Open-source C++ ISO 11783 (ISOBUS) CAN protocol stack"
+        }
+      ],
+      "targetPrimitiveSlug": "isobus-gnss-autosteer-controller",
+      "gpuHoursRequired": 2400,
+      "gpuHoursCompleted": 2400,
+      "patentLock": {
+        "patentNumber": "US6128574A",
+        "title": "Vehicle guidance system using GPS and attitude sensors",
+        "assigneeFilingName": "Expired Public Domain",
+        "filingDate": "1997-11-18",
+        "expirationDate": "2017-11-18",
+        "status": "EXPIRED_PUBLIC_DOMAIN",
+        "url": "https://patents.google.com/patent/US6128574A/en",
+        "unlockImpact": "RTK-GPS + IMU tilt-compensated pure-pursuit tractor steering is 100% public domain."
+      },
+      "description": "Sub-2cm RTK tractor path tracking, headland turn planning, and 16-section implement shutoff over standard CAN.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "de-vision-weeding",
+      "title": "Local Edge-AI Crop/Weed Vision Boom Actuation",
+      "layer": "PHYSICAL_AUTOMATION",
+      "incumbentRevenueSharePct": 24,
+      "alreadyOpenPct": 35,
+      "cleanRoomGapPct": 45,
+      "existingOss": [
+        {
+          "name": "ROS2 + OpenCV + ONNX Runtime",
+          "license": "Apache-2.0 / MIT",
+          "repoUrl": "https://github.com/ros2/ros2",
+          "coveragePct": 35,
+          "role": "Real-time multi-camera inference & PWM solenoid timing"
+        }
+      ],
+      "gpuHoursRequired": 2600,
+      "gpuHoursCompleted": 1580,
+      "patentLock": {
+        "patentNumber": "US10893642B2",
+        "title": "Agricultural plant treatment system with specific nozzle calibration patterns",
+        "assigneeFilingName": "Blue River Technology Inc.",
+        "filingDate": "2018-04-12",
+        "expirationDate": "2038-04-12",
+        "status": "ACTIVE_PATENT_LOCKED",
+        "url": "https://patents.google.com/patent/US10893642B2/en",
+        "unlockImpact": "Active patent quarantined until 2038-04-12. Clean-room routing uses prior-art expired optical spot-spraying patents (US5383379A, expired 2013) or non-chemical thermal/mechanical tine actuation."
+      },
+      "description": "Demonstrates patent-aware clean-room routing: locks active 2018 claims while building on expired 1993 spot-sprayer prior art.",
+      "verificationTier": "PROVISIONAL"
+    },
+    {
+      "id": "de-j1939-diag",
+      "title": "Open SAE J1939 Heavy-Equipment Diagnostics & Sensor Calibration",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 12,
+      "alreadyOpenPct": 45,
+      "cleanRoomGapPct": 55,
+      "existingOss": [
+        {
+          "name": "Linux SocketCAN / can-utils",
+          "license": "GPL-2.0/BSD-3",
+          "repoUrl": "https://github.com/linux-can/can-utils",
+          "coveragePct": 45,
+          "role": "Standard SAE J1939 PGN bus telemetry & fault decoding"
+        }
+      ],
+      "targetPrimitiveSlug": "isobus-gnss-autosteer-controller",
+      "gpuHoursRequired": 1400,
+      "gpuHoursCompleted": 1100,
+      "description": "Standard SAE J1939 fault-tree diagnostics using public EPA/CARB OBD disclosure mandates—zero DRM circumvention.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "de-heavy-foundry",
+      "title": "300+ HP Diesel Castings, Planetary Axles & Captive Credit",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 33,
+      "alreadyOpenPct": 10,
+      "cleanRoomGapPct": 5,
+      "existingOss": [],
+      "gpuHoursRequired": 0,
+      "gpuHoursCompleted": 0,
+      "description": "Heavy metallurgical casting and low-rate captive finance—routed around by retrofitting millions of durable pre-DRM 1995–2014 mechanical tractors.",
+      "verificationTier": "QUORUM_VERIFIED"
+    }
+  ],
+  "supplyChain": [
+    {
+      "id": "de-sc-1",
+      "stage": "RAW_INPUTS",
+      "title": "Structural Steel Plate, Hydraulic Valves & Off-the-Shelf RTK/IMU Silicon",
+      "upstreamDependencies": [],
+      "horizon": "AUTOMATABLE_TODAY",
+      "currentLaborBottleneck": "Proprietary OEM sensor part numbers marking up $85 commodity Bosch/Danfoss CAN valves to $1,400.",
+      "automationPath": "Open cross-reference BOM mapping standard SAE hydraulic blocks, u-blox ZED-F9P dual-band RTK receivers, and industrial M12 CAN harnesses.",
+      "ros2OrOpenStack": [
+        "u-blox F9P NTRIP Open Driver",
+        "SAE J1939 / ISO 11783 Pinout Spec"
+      ],
+      "bom": [
+        {
+          "item": "Dual-Antenna RTK-GNSS + 9-DOF IMU Heading Module",
+          "spec": "1.5cm accuracy + roll/pitch compensation",
+          "openHardwareOrCots": "u-blox ZED-F9P + BNO085 open PCB",
+          "estimatedUnitCostUsd": 420
+        },
+        {
+          "item": "Proportional Load-Sensing Hydraulic Steer Valve",
+          "spec": "Danfoss/HydraForce 12V PWM directional block",
+          "openHardwareOrCots": "COTS industrial hydraulic manifold",
+          "estimatedUnitCostUsd": 480
+        }
+      ],
+      "nodeCapexUsd": 900,
+      "incumbentMarginCapturedPct": 9.5,
+      "publicCitations": [
+        {
+          "sourceType": "GOV_STANDARD",
+          "title": "ISO 11783 (ISOBUS) Tractors and Machinery for Agriculture Serial Control Standard",
+          "url": "https://www.iso.org/standard/57556.html"
+        }
+      ]
+    },
+    {
+      "id": "de-sc-2",
+      "stage": "MANUFACTURING_PROCESSING",
+      "title": "Regional CNC Plasma / Tube-Laser Implement Frame Fabrication",
+      "upstreamDependencies": [
+        "de-sc-1"
+      ],
+      "horizon": "EXPIRED_PATENT_UNLOCK",
+      "currentLaborBottleneck": "Centralized mega-factories shipping heavy steel frames 1,200+ miles at high freight markup.",
+      "automationPath": "Regional 4-person ag-fab shops cutting public-domain 3-point hitch, toolbar, and row-unit weldments on COTS fiber-laser tables from open STEP CAD.",
+      "ros2OrOpenStack": [
+        "FreeCAD / OpenSCAD Parametric Toolbar",
+        "LinuxCNC"
+      ],
+      "bom": [
+        {
+          "item": "Fiber Laser Sheet & Tube Cutter + CNC Press Brake Cell",
+          "spec": "6kW fiber laser for A500 structural steel tubing",
+          "openHardwareOrCots": "COTS industrial shop cell",
+          "estimatedUnitCostUsd": 118000
+        }
+      ],
+      "patentReference": {
+        "patentNumber": "US5383379A",
+        "title": "Optical plant sensor and selective agricultural spray actuation",
+        "assigneeFilingName": "Expired Public Domain",
+        "filingDate": "1993-02-01",
+        "expirationDate": "2013-02-01",
+        "status": "EXPIRED_PUBLIC_DOMAIN",
+        "url": "https://patents.google.com/patent/US5383379A/en",
+        "unlockImpact": "Selective optical weed detection + per-nozzle solenoid firing on a toolbar has been public domain since 2013."
+      },
+      "nodeCapexUsd": 118000,
+      "incumbentMarginCapturedPct": 8.4,
+      "publicCitations": [
+        {
+          "sourceType": "USPTO_PATENT",
+          "title": "US5383379A — Expired Selective Optical Agricultural Spraying Patent",
+          "url": "https://patents.google.com/patent/US5383379A/en"
+        }
+      ]
+    },
+    {
+      "id": "de-sc-3",
+      "stage": "LOGISTICS_DISTRIBUTION",
+      "title": "Pre-DRM Mechanical Tractor Retrofit & Autonomy Upfit Bay",
+      "upstreamDependencies": [
+        "de-sc-2"
+      ],
+      "horizon": "AUTOMATABLE_TODAY",
+      "currentLaborBottleneck": "Farmers forced to buy $450,000+ new tractors just to get precision guidance & rate control.",
+      "automationPath": "Install open RTK + ISOBUS + Jetson Orin ROS2 safety supervisor onto durable $45,000 mechanical 1995–2012 tractors—zero ECU DRM touched.",
+      "ros2OrOpenStack": [
+        "osa/isobus-gnss-autosteer-controller",
+        "ROS2 Nav2 Ackermann Planner",
+        "AgIsoStack++"
+      ],
+      "bom": [
+        {
+          "item": "Rugged IP67 Cab Display + Jetson Orin NX Edge Compute Box",
+          "spec": "100 TOPS local vision + dual isolated SocketCAN",
+          "openHardwareOrCots": "COTS industrial ARM carrier + sunlight LCD",
+          "estimatedUnitCostUsd": 1350
+        }
+      ],
+      "nodeCapexUsd": 18500,
+      "incumbentMarginCapturedPct": 7.2,
+      "publicCitations": [
+        {
+          "sourceType": "USPTO_PATENT",
+          "title": "US6128574A — Expired GPS + Attitude Vehicle Guidance Patent",
+          "url": "https://patents.google.com/patent/US6128574A/en"
+        }
+      ]
+    },
+    {
+      "id": "de-sc-4",
+      "stage": "LAST_MILE_FIELD",
+      "title": "Community Base-Station RTK Mesh & Right-to-Repair Field Support",
+      "upstreamDependencies": [
+        "de-sc-3"
+      ],
+      "horizon": "HARD_ATOMS_OR_PATENT_LOCKED",
+      "currentLaborBottleneck": "$1,500+/yr per-tractor satellite RTK correction subscriptions and proprietary active planter patents.",
+      "automationPath": "One $950 roof-mounted open NTRIP RTK base station covers every farm within 25 miles for $0/yr; active 2018+ OEM patents remain quarantined until expiry.",
+      "ros2OrOpenStack": [
+        "RTKLIB / Str2Str Open NTRIP Caster"
+      ],
+      "bom": [
+        {
+          "item": "25-Mile Cooperative Roof RTK Base Station",
+          "spec": "Survey-grade L1/L2/L5 choke-ring antenna + NTRIP caster",
+          "openHardwareOrCots": "Open-hardware GNSS base",
+          "estimatedUnitCostUsd": 950
+        }
+      ],
+      "patentReference": {
+        "patentNumber": "US10893642B2",
+        "title": "Active nozzle calibration claim (Quarantined until 2038)",
+        "assigneeFilingName": "Blue River Technology Inc.",
+        "filingDate": "2018-04-12",
+        "expirationDate": "2038-04-12",
+        "status": "ACTIVE_PATENT_LOCKED",
+        "url": "https://patents.google.com/patent/US10893642B2/en",
+        "unlockImpact": "Quarantined—open builds strictly use expired 1993–2004 prior-art solenoid geometry."
+      },
+      "nodeCapexUsd": 950,
+      "incumbentMarginCapturedPct": 4.1,
+      "publicCitations": [
+        {
+          "sourceType": "GOV_STANDARD",
+          "title": "EPA Clean Air Act Service Information & Heavy-Duty OBD Diagnostic Disclosure Rules",
+          "url": "https://www.epa.gov/"
+        }
+      ]
+    }
+  ],
+  "minimumViableLocalScale": {
+    "headline": "4-Person County Precision-Ag Retrofit & Open Implement Shop",
+    "regionalUnitDescription": "Upfits mechanical tractors across a 30-mile farming county with centimeter RTK autosteer, open ISOBUS rate control, and free cooperative RTK corrections.",
+    "teamSize": 4,
+    "totalCapexUsd": 138350,
+    "annualThroughputDescription": "Upfits 60+ regional tractors/yr at $3,400/tractor (vs. $28,000+ OEM precision package + annual subscriptions), saving local farms ~$1.4M/yr",
+    "estimatedPaybackMonths": 7,
+    "incumbentGrossMarginPct": 38,
+    "openLocalGrossMarginPct": 16,
+    "openStackSummary": [
+      "osa/isobus-gnss-autosteer-controller (Apache-2.0)",
+      "AgIsoStack++ (MIT)",
+      "ROS2 Nav2 Ackermann",
+      "RTKLIB County NTRIP Mesh"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "CNC Fiber-Laser / Brake Cell (or Shared Local Fab Lease)",
+        "costUsd": 118000,
+        "notes": "Cuts open-CAD brackets, sensor mounts, and public-domain implement toolbars"
+      },
+      {
+        "label": "Hydraulic Test Bench, CAN-Bus Oscilloscopes & Upfit Tooling",
+        "costUsd": 18500,
+        "notes": "Calibrates proportional steer valves & ISO 11783 harnesses"
+      },
+      {
+        "label": "2x County-Wide Open NTRIP RTK Base Stations (50-mi cover)",
+        "costUsd": 1850,
+        "notes": "Broadcasts free 1.5cm RTK corrections to every farmer in range"
+      }
+    ]
+  },
+  "patents": [
+    {
+      "patentNumber": "US6128574A",
+      "title": "Vehicle guidance system using GPS and attitude sensors",
+      "assigneeFilingName": "Expired Public Domain",
+      "filingDate": "1997-11-18",
+      "expirationDate": "2017-11-18",
+      "status": "EXPIRED_PUBLIC_DOMAIN",
+      "url": "https://patents.google.com/patent/US6128574A/en",
+      "unlockImpact": "Core RTK-GNSS + inertial tilt-compensated autosteer control loop is 100% expired public domain."
+    },
+    {
+      "patentNumber": "US5383379A",
+      "title": "Optical plant sensor and selective agricultural spray actuation",
+      "assigneeFilingName": "Expired Public Domain",
+      "filingDate": "1993-02-01",
+      "expirationDate": "2013-02-01",
+      "status": "EXPIRED_PUBLIC_DOMAIN",
+      "url": "https://patents.google.com/patent/US5383379A/en",
+      "unlockImpact": "Toolbar optical weed detection + individual solenoid spray firing is expired public domain."
+    },
+    {
+      "patentNumber": "US10893642B2",
+      "title": "Agricultural plant treatment system with specific nozzle calibration patterns",
+      "assigneeFilingName": "Blue River Technology Inc.",
+      "filingDate": "2018-04-12",
+      "expirationDate": "2038-04-12",
+      "status": "ACTIVE_PATENT_LOCKED",
+      "url": "https://patents.google.com/patent/US10893642B2/en",
+      "unlockImpact": "Quarantined active patent: code/CAD generation blocked on these specific claims until April 12, 2038."
+    }
+  ],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0000315189) — Production & Precision Ag Segment Margins",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000315189",
+      "filingDate": "2026-12-10"
+    },
+    {
+      "sourceType": "USPTO_PATENT",
+      "title": "US6128574A & US5383379A — Expired Precision Guidance & Spot-Actuation Prior Art",
+      "url": "https://patents.google.com/patent/US6128574A/en",
+      "filingDate": "1997-11-18"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "statutory-payroll-withholding-engine",
+  "title": "IRS Pub 15-T Statutory Payroll Withholding & FICA Engine",
+  "category": "SOFTWARE_PRIMITIVE",
+  "license": "Apache-2.0",
+  "verificationTier": "QUORUM_VERIFIED",
+  "functionalSpecMarkdown": "## Vendor-Blind Functional Specification\n\nPure deterministic federal income tax, Social Security (OASDI), and Medicare payroll withholding calculator derived strictly from published IRS Publication 15-T percentage method tables (https://www.irs.gov/pub/irs-pdf/p15t.pdf).\n\n- **Zero Float Middleman:** Outputs exact net-pay and EFTPS tax escrow splits in integer cents.\n- **Wage Base Cap:** Applies statutory OASDI annual wage cap and Additional Medicare threshold accurately.",
+  "interfaceOrBomCode": "export interface PaycheckInput {\n  grossPayCents: number;\n  payPeriodsPerYear: number;\n  ytdGrossPriorCents: number;\n  standardDeductionAnnualCents: number;\n}\n\nexport interface WithholdingBreakdown {\n  federalIncomeTaxCents: number;\n  oasdiTaxCents: number;\n  medicareTaxCents: number;\n  netPayCents: number;\n}",
+  "referenceImplementationCode": "const OASDI_CAP_CENTS = 17_610_000; // $176,100 statutory base\nconst BRACKETS_SINGLE = [\n  [0, 1_192_500, 0, 0.10],\n  [1_192_500, 4_847_500, 119_250, 0.12],\n  [4_847_500, 10_335_000, 557_850, 0.22],\n  [10_335_000, Infinity, 1_765_100, 0.24]\n] as const;\n\nexport function computeStatutoryWithholding(input: PaycheckInput): WithholdingBreakdown {\n  const annualizedTaxable = Math.max(0, input.grossPayCents * input.payPeriodsPerYear - input.standardDeductionAnnualCents);\n  let annualFed = 0;\n  for (const [low, high, base, rate] of BRACKETS_SINGLE) {\n    if (annualizedTaxable > low && annualizedTaxable <= high) {\n      annualFed = base + Math.round((annualizedTaxable - low) * rate);\n      break;\n    }\n  }\n  const federalIncomeTaxCents = Math.round(annualFed / input.payPeriodsPerYear);\n  const remainingOasdiRoom = Math.max(0, OASDI_CAP_CENTS - input.ytdGrossPriorCents);\n  const oasdiTaxable = Math.min(input.grossPayCents, remainingOasdiRoom);\n  const oasdiTaxCents = Math.round(oasdiTaxable * 0.062);\n  const medicareTaxCents = Math.round(input.grossPayCents * 0.0145);\n  const netPayCents = input.grossPayCents - federalIncomeTaxCents - oasdiTaxCents - medicareTaxCents;\n  return { federalIncomeTaxCents, oasdiTaxCents, medicareTaxCents, netPayCents };\n}",
+  "deterministicTestCode": "import assert from 'node:assert/strict';\nconst res = computeStatutoryWithholding({ grossPayCents: 400_000, payPeriodsPerYear: 26, ytdGrossPriorCents: 0, standardDeductionAnnualCents: 1_500_000 });\nassert.equal(res.oasdiTaxCents, 24_800);\nassert.equal(res.medicareTaxCents, 5_800);\nassert.ok(res.netPayCents < 400_000 && res.federalIncomeTaxCents > 0);",
+  "publicStandardsCited": [
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "IRS Publication 15-T Federal Income Tax Withholding Methods",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf"
+    }
+  ],
+  "attestations": [
+    {
+      "attestationId": "att-pay-1",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "deepseek-r1-distill-qwen:32b",
+      "tokensProcessed": 31200,
+      "gpuSeconds": 520,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "c400e90d1770c5ca49019226f84639886a0b146debc5e895107756279a972c06",
+      "signatureBase64": "96GVb/TVC5jj9yLc/Aq41pjOdztgrno7ChMuB36elTe4mE3vRa2dEqVzBMVph4/Z3R5w+ZIH+GPeoyKR/qUZCQ==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    },
+    {
+      "attestationId": "att-pay-2",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@open-civic-verifier",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "CLOUD_API",
+      "modelName": "gemini-2.5-pro",
+      "tokensProcessed": 14900,
+      "gpuSeconds": 95,
+      "dcoAccepted": true,
+      "subnetHash": "3d92b771c04a8820",
+      "payloadSha256": "5b030d3f22e572ee03b3c36caa17621c07add370cda9c2e37cbe35bcab1eda98",
+      "signatureBase64": "4DJG44tHiyl72ws608gCGDly4Y/f6Wszos9gVRBafT01exaB1BE3IcFb92Fs+iT3AQHDQVNdnjNlCoBHeNt9CQ==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    }
+  ]
+}

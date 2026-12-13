@@ -1,0 +1,110 @@
+{
+  "ticker": "MCO",
+  "legalName": "Moody's Corporation",
+  "cik": "0001059556",
+  "sector": "Financials",
+  "subIndustry": "Financial Exchanges & Data",
+  "globePillarId": "ratings-data-moats",
+  "marketCapBillions": 89.4,
+  "annualRevenueBillions": 7.1,
+  "operatingMarginPct": 43.5,
+  "estimatedAnnualRentBillions": 2.6,
+  "moatSplit": {
+    "alreadyOpenPct": 51,
+    "cleanRoomGapPct": 32,
+    "hardAtomsAndPatentsPct": 17
+  },
+  "homeGpuHoursToReplicate": 2680,
+  "electricityCostUsd": 150,
+  "isPhysicalHeavy": false,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "43.5% operating margin extracted on corporate credit scoring whose raw balance-sheet inputs already sit in public SEC EDGAR XBRL filings; residual moat is NRSRO regulatory mandate.",
+  "lastUpdated": "2026-12-13T15:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0001059556",
+  "executiveXRay": "Public filings split revenue between Moody's Investors Service (MIS bond ratings, often >55% adjusted operating margin) and Moody's Analytics (credit data & risk software). Paradoxically, the primary financial inputs for public corporate debt analysis—audited balance sheets, cash flows, debt maturities, and covenants—are mandated by federal law to be published free on SEC EDGAR in machine-readable XBRL.",
+  "rentExtractionMechanism": "Regulatory gatekeeping (institutional bond mandates referencing NRSRO stamps) combined with repackaging public SEC EDGAR, central-bank, and municipal disclosures into high-fee SaaS data feeds.",
+  "residualMoatAnalysis": "17% residual moat is strictly institutional/SEC NRSRO recognition and bond-indenture covenant inertia—not proprietary math or private data creation.",
+  "capabilities": [
+    {
+      "id": "mco-xbrl-ingestion",
+      "title": "SEC EDGAR XBRL & Municipal EMMA Automated Financial Normalizer",
+      "layer": "DATA_PROTOCOL",
+      "incumbentRevenueSharePct": 46,
+      "alreadyOpenPct": 64,
+      "cleanRoomGapPct": 36,
+      "existingOss": [
+        {
+          "name": "OpenBB Platform",
+          "license": "MIT/AGPL",
+          "repoUrl": "https://github.com/OpenBB-finance/OpenBB",
+          "coveragePct": 40,
+          "role": "Open financial statement & macro feed aggregator"
+        },
+        {
+          "name": "Arelle XBRL",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/Arelle/Arelle",
+          "coveragePct": 24,
+          "role": "Open-source SEC XBRL taxonomy parser & validator"
+        }
+      ],
+      "targetPrimitiveSlug": "xbrl-credit-hazard-scorer",
+      "gpuHoursRequired": 1380,
+      "gpuHoursCompleted": 1380,
+      "description": "Normalizes GAAP/IFRS XBRL tags, off-balance-sheet lease footnotes, and debt maturity walls across 10,000+ issuers.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "mco-default-hazard",
+      "title": "Structural & Quantitative Default-Probability Engine (Merton / Hazard)",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 37,
+      "alreadyOpenPct": 55,
+      "cleanRoomGapPct": 45,
+      "existingOss": [
+        {
+          "name": "QuantLib",
+          "license": "BSD-3-Clause",
+          "repoUrl": "https://github.com/lballabio/QuantLib",
+          "coveragePct": 55,
+          "role": "Credit spread curves, CDS hazard rates & Merton structural models"
+        }
+      ],
+      "targetPrimitiveSlug": "xbrl-credit-hazard-scorer",
+      "gpuHoursRequired": 1300,
+      "gpuHoursCompleted": 1300,
+      "description": "Transparent, reproducible distance-to-default and coverage-ratio hazard curves calibrated on historical public defaults.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "mco-nrsro-stamp",
+      "title": "SEC NRSRO Regulatory Charter & Bond-Mandate Stamp",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 17,
+      "alreadyOpenPct": 0,
+      "cleanRoomGapPct": 0,
+      "existingOss": [],
+      "gpuHoursRequired": 0,
+      "gpuHoursCompleted": 0,
+      "description": "Statutory NRSRO registration under the Credit Rating Agency Reform Act (pure legal/charter moat exposed transparently).",
+      "verificationTier": "QUORUM_VERIFIED"
+    }
+  ],
+  "supplyChain": [],
+  "patents": [],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0001059556) — MIS vs. MA Segment Operating Margins",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0001059556",
+      "filingDate": "2026-02-19"
+    },
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "SEC EDGAR Company Facts REST API Documentation (Public XBRL Bulk Data)",
+      "url": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "filingDate": "2025-11-01"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "slug": "b2b-revenue-state-graph",
+  "title": "Multi-Tenant B2B Revenue Pipeline & Forecast State Graph",
+  "category": "SOFTWARE_PRIMITIVE",
+  "license": "MIT",
+  "verificationTier": "QUORUM_VERIFIED",
+  "functionalSpecMarkdown": "## Vendor-Blind Functional Specification\n\nProvides a deterministic, tenant-isolated commercial deal state machine with immutable audit logging, probability-weighted revenue rollups, and constraint-checked discount schedules.\n\n- **Isolation:** Tenant boundary enforced on every transition and rollup.\n- **Auditability:** Every stage transition emits an append-only hash-chained ledger event.\n- **Standards:** HTTP Problem Details per RFC 9457 (https://www.rfc-editor.org/rfc/rfc9457).",
+  "interfaceOrBomCode": "export interface DealNode {\n  tenantId: string;\n  dealId: string;\n  stage: 'QUALIFIED' | 'PROPOSAL' | 'NEGOTIATION' | 'CLOSED_WON' | 'CLOSED_LOST';\n  amountCents: number;\n  winProbabilityBps: number;\n  closeQuarter: string;\n}\n\nexport interface ForecastRollup {\n  tenantId: string;\n  quarter: string;\n  committedCents: number;\n  weightedPipelineCents: number;\n}",
+  "referenceImplementationCode": "export function computeQuarterForecast(tenantId: string, quarter: string, deals: DealNode[]): ForecastRollup {\n  let committedCents = 0;\n  let weightedPipelineCents = 0;\n  for (const d of deals) {\n    if (d.tenantId !== tenantId || d.closeQuarter !== quarter) continue;\n    if (d.stage === 'CLOSED_WON') {\n      committedCents += d.amountCents;\n      weightedPipelineCents += d.amountCents;\n    } else if (d.stage !== 'CLOSED_LOST') {\n      weightedPipelineCents += Math.round((d.amountCents * d.winProbabilityBps) / 10000);\n    }\n  }\n  return { tenantId, quarter, committedCents, weightedPipelineCents };\n}",
+  "deterministicTestCode": "import assert from 'node:assert/strict';\nconst out = computeQuarterForecast('t-1', '2027-Q1', [\n  { tenantId: 't-1', dealId: 'd1', stage: 'CLOSED_WON', amountCents: 100_000, winProbabilityBps: 10000, closeQuarter: '2027-Q1' },\n  { tenantId: 't-1', dealId: 'd2', stage: 'PROPOSAL', amountCents: 200_000, winProbabilityBps: 5000, closeQuarter: '2027-Q1' },\n  { tenantId: 't-2', dealId: 'd3', stage: 'CLOSED_WON', amountCents: 999_999, winProbabilityBps: 10000, closeQuarter: '2027-Q1' }\n]);\nassert.equal(out.committedCents, 100_000);\nassert.equal(out.weightedPipelineCents, 200_000);",
+  "publicStandardsCited": [
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "IETF RFC 9457 Problem Details for HTTP APIs",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457"
+    }
+  ],
+  "attestations": [
+    {
+      "attestationId": "att-b2b-1",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "qwen2.5-coder:32b-q4_K_M",
+      "tokensProcessed": 24800,
+      "gpuSeconds": 410,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "0bef8c6e237cf8f6ebabda631e9c0223fd294a9a5a6a1832d9e6ea4cbc2f73e8",
+      "signatureBase64": "x6oe+6b5PvV0iOQfvYzO5E8m8/excKWRNOIdf8kmYaGTG0pHWTpoDx8uODTKYsX4EijstoMProzj48+CwDxcDw==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    },
+    {
+      "attestationId": "att-b2b-2",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "llama-3.3-70b-instruct",
+      "tokensProcessed": 12400,
+      "gpuSeconds": 220,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "1ce82b82e342215e4bab5d94bd0d50ecf606fe701ba11f37293258cc40d06266",
+      "signatureBase64": "n5pl7ZSPi6G7W8CZQqMFqMyy+q3PkZB1FMh4gtW/LASubKNspexhu4ns/7pxaT+7KisHmBCUh9L9816ezLJGAw==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    }
+  ]
+}

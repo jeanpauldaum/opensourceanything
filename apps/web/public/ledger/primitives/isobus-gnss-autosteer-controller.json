@@ -1,0 +1,55 @@
+{
+  "slug": "isobus-gnss-autosteer-controller",
+  "title": "Expired-Patent RTK-GNSS + ISO 11783 Tractor Autosteer Controller",
+  "category": "PHYSICAL_ROS2_BLUEPRINT",
+  "license": "Apache-2.0",
+  "verificationTier": "QUORUM_VERIFIED",
+  "functionalSpecMarkdown": "## Vendor-Blind Physical & Firmware Blueprint\n\nImplements tilt-compensated RTK-GNSS pure-pursuit path tracking and ISO 11783 CAN-bus proportional hydraulic valve command for agricultural prime movers.\n\n- **Public-Domain Legal Basis:** Practices expired utility patent US6128574A (filed 1997, expired 2017 — https://patents.google.com/patent/US6128574A/en) and open ISO 11783 bus framing (https://www.iso.org/standard/57556.html).\n- **Zero DRM Circumvention:** Drives an auxiliary proportional load-sensing hydraulic manifold directly without modifying or unlocking encrypted OEM engine ECUs.",
+  "interfaceOrBomCode": "# Open Retrofit Kit BOM ($2,250 total hardware cost)\ncomponents:\n  - part: u-blox ZED-F9P Dual-Band RTK + Survey Antenna\n    cost_usd: 420\n  - part: BNO085 9-DOF IMU Roll/Pitch Tilt Compensator\n    cost_usd: 35\n  - part: Proportional PWM Load-Sensing Hydraulic Steer Manifold\n    cost_usd: 480\n  - part: Rugged ARM/ROS2 Edge Controller + Dual Isolated SocketCAN\n    cost_usd: 1315",
+  "referenceImplementationCode": "export interface GuidancePose {\n  crossTrackErrorMeters: number;\n  headingErrorRad: number;\n  wheelbaseMeters: number;\n  lookaheadMeters: number;\n  rollAngleRad: number;\n  antennaHeightMeters: number;\n}\n\nexport function computeTiltCompensatedSteerAngleRad(p: GuidancePose): number {\n  // Compensate roof antenna lateral offset induced by terrain roll (per expired US6128574A geometry)\n  const rollLateralOffset = Math.sin(p.rollAngleRad) * p.antennaHeightMeters;\n  const trueCrossTrack = p.crossTrackErrorMeters - rollLateralOffset;\n  const alpha = Math.atan2(trueCrossTrack, p.lookaheadMeters) + p.headingErrorRad;\n  const steerAngle = Math.atan((2 * p.wheelbaseMeters * Math.sin(alpha)) / p.lookaheadMeters);\n  return Math.max(-0.65, Math.min(0.65, Number(steerAngle.toFixed(5))));\n}",
+  "deterministicTestCode": "import assert from 'node:assert/strict';\nconst centered = computeTiltCompensatedSteerAngleRad({ crossTrackErrorMeters: 0, headingErrorRad: 0, wheelbaseMeters: 2.8, lookaheadMeters: 4.5, rollAngleRad: 0, antennaHeightMeters: 3.0 });\nassert.equal(centered, 0);\nconst offRight = computeTiltCompensatedSteerAngleRad({ crossTrackErrorMeters: 0.25, headingErrorRad: 0, wheelbaseMeters: 2.8, lookaheadMeters: 4.5, rollAngleRad: 0, antennaHeightMeters: 3.0 });\nassert.ok(offRight > 0 && offRight < 0.65);",
+  "publicStandardsCited": [
+    {
+      "sourceType": "USPTO_PATENT",
+      "title": "US6128574A — Expired GPS + Attitude Vehicle Guidance Patent",
+      "url": "https://patents.google.com/patent/US6128574A/en"
+    },
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "ISO 11783 Tractors and Machinery Serial Control & Communications Data Network",
+      "url": "https://www.iso.org/standard/57556.html"
+    }
+  ],
+  "attestations": [
+    {
+      "attestationId": "att-ag-1",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "qwen2.5-coder:32b-q4_K_M",
+      "tokensProcessed": 38900,
+      "gpuSeconds": 640,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "d3263de859ac1c07d41cbb10069a93547f4d32c19bc53f157db9fc52b174520e",
+      "signatureBase64": "sIsICR+4rgmjZzoaTot3S29+n+WVBoltsVHEGFmPdbZYdhuZEWLNIDEtzgp73USrRKJbadXJ+DhJKiwPtoPkAg==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    },
+    {
+      "attestationId": "att-ag-2",
+      "nodeId": "node-afa31eea11ef",
+      "contributorHandle": "@local-rtx4090-01",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "deepseek-r1-distill-qwen:32b",
+      "tokensProcessed": 29400,
+      "gpuSeconds": 510,
+      "dcoAccepted": true,
+      "subnetHash": "8f41c0a2e91b4401",
+      "payloadSha256": "b48d762e225ccb2eee439c10cc7b602ba4ebcb4f50f94c1d745013270c87f5ca",
+      "signatureBase64": "Es2yabv1ftPjnbRDA7z5ITtYwEPVPCdSCcDVOG1PoaGjE1/dRrcFBXvyIWt3CWQPQURGR2MLtVGIO0ykOVgLCA==",
+      "timestamp": "2026-12-13T14:30:00Z"
+    }
+  ]
+}

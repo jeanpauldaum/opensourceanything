@@ -1,0 +1,13 @@
+{
+  "name": "@osa/coordinator",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json && node ./dist/server.js"
+  },
+  "dependencies": {
+    "@osa/shared": "*"
+  }
+}

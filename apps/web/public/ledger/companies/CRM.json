@@ -1,0 +1,198 @@
+{
+  "ticker": "CRM",
+  "legalName": "Salesforce, Inc.",
+  "cik": "0001108524",
+  "sector": "Information Technology",
+  "subIndustry": "Application Software",
+  "globePillarId": "enterprise-saas",
+  "marketCapBillions": 318,
+  "annualRevenueBillions": 37.9,
+  "operatingMarginPct": 31.2,
+  "estimatedAnnualRentBillions": 9.4,
+  "moatSplit": {
+    "alreadyOpenPct": 62,
+    "cleanRoomGapPct": 29,
+    "hardAtomsAndPatentsPct": 9
+  },
+  "homeGpuHoursToReplicate": 4200,
+  "electricityCostUsd": 235,
+  "isPhysicalHeavy": false,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "91% software & metadata workflow lock-in. Multi-tenant relational schemas, RBAC, and CPQ rules are clean-room replicable in ~4,200 consumer GPU hours ($235 electricity).",
+  "lastUpdated": "2026-12-13T15:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0001108524",
+  "executiveXRay": "Public 10-K segment disclosures show subscription and support revenue exceeds 93% of total turnover across Sales, Service, Platform, Marketing, and Integration clouds. Architecturally, these modules reduce to a multi-tenant metadata-driven relational engine, declarative state-transition workflows, role-based field security, and webhook/API connectors—capabilities whose underlying computer science has been commoditized for over a decade.",
+  "rentExtractionMechanism": "Per-seat enterprise licensing ($150–$500/seat/month) reinforced by custom schema lock-in, proprietary query/scripting DSLs, and third-party integration switching friction rather than irreproducible algorithms.",
+  "residualMoatAnalysis": "9% residual moat sits almost entirely in enterprise procurement inertia, SOC2/FedRAMP compliance attestations, and SI (systems integrator) ecosystem familiarity—zero physical raw-material scarcity.",
+  "capabilities": [
+    {
+      "id": "crm-core-graph",
+      "title": "Multi-Tenant Entity, Metadata & Pipeline Graph",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 38,
+      "alreadyOpenPct": 75,
+      "cleanRoomGapPct": 25,
+      "existingOss": [
+        {
+          "name": "Twenty CRM",
+          "license": "AGPL/MIT modules",
+          "repoUrl": "https://github.com/twentyhq/twenty",
+          "coveragePct": 50,
+          "role": "Modern open-source customer graph & view layer"
+        },
+        {
+          "name": "PostgreSQL + Row-Level Security",
+          "license": "PostgreSQL",
+          "repoUrl": "https://github.com/postgres/postgres",
+          "coveragePct": 25,
+          "role": "ACID multi-tenant storage & JSONB custom fields"
+        }
+      ],
+      "targetPrimitiveSlug": "b2b-revenue-state-graph",
+      "gpuHoursRequired": 1250,
+      "gpuHoursCompleted": 1250,
+      "description": "Custom object schemas, stage state machines, audit trails, and territory forecast rollups.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "crm-workflow-cpq",
+      "title": "Declarative Workflow & Quote-to-Cash Pricing Engine (CPQ)",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 27,
+      "alreadyOpenPct": 55,
+      "cleanRoomGapPct": 40,
+      "existingOss": [
+        {
+          "name": "Temporal",
+          "license": "MIT",
+          "repoUrl": "https://github.com/temporalio/temporal",
+          "coveragePct": 35,
+          "role": "Durable approval & lifecycle execution"
+        },
+        {
+          "name": "Kill Bill",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/killbill/killbill",
+          "coveragePct": 20,
+          "role": "Subscription invoicing & proration ledger"
+        }
+      ],
+      "targetPrimitiveSlug": "b2b-revenue-state-graph",
+      "gpuHoursRequired": 1650,
+      "gpuHoursCompleted": 1120,
+      "description": "Constraint-based bundle discounting, multi-year ramp schedules, and deterministic contract redlining.",
+      "verificationTier": "PROVISIONAL"
+    },
+    {
+      "id": "crm-agent-service",
+      "title": "Omnichannel Support Ticketing & Local RAG Triage",
+      "layer": "DATA_PROTOCOL",
+      "incumbentRevenueSharePct": 26,
+      "alreadyOpenPct": 68,
+      "cleanRoomGapPct": 24,
+      "existingOss": [
+        {
+          "name": "Chatwoot",
+          "license": "MIT",
+          "repoUrl": "https://github.com/chatwoot/chatwoot",
+          "coveragePct": 48,
+          "role": "Omnichannel inbox & SLA routing"
+        },
+        {
+          "name": "llama.cpp",
+          "license": "MIT",
+          "repoUrl": "https://github.com/ggml-org/llama.cpp",
+          "coveragePct": 20,
+          "role": "Zero-seat-fee local ticket classification & drafting"
+        }
+      ],
+      "gpuHoursRequired": 1300,
+      "gpuHoursCompleted": 980,
+      "description": "Case routing, entitlement timers, and local open-weight retrieval over public documentation.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "crm-fedramp-audit",
+      "title": "Enterprise FedRAMP / ISO-27001 Governance Envelope",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 9,
+      "alreadyOpenPct": 40,
+      "cleanRoomGapPct": 10,
+      "existingOss": [
+        {
+          "name": "Keycloak",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/keycloak/keycloak",
+          "coveragePct": 40,
+          "role": "OIDC/SAML SSO & SCIM directory sync"
+        }
+      ],
+      "gpuHoursRequired": 0,
+      "gpuHoursCompleted": 0,
+      "description": "Third-party auditor sign-off and procurement liability insurance (non-code organizational moat).",
+      "verificationTier": "QUORUM_VERIFIED"
+    }
+  ],
+  "supplyChain": [],
+  "minimumViableLocalScale": {
+    "headline": "Self-Hosted 500-Seat Enterprise Revenue Stack",
+    "regionalUnitDescription": "Replaces a $900,000/yr enterprise SaaS contract for a 500-employee manufacturer or service co-op.",
+    "teamSize": 1,
+    "totalCapexUsd": 4800,
+    "annualThroughputDescription": "500 concurrent seats, 10M+ pipeline events/yr, local 32B open-weight AI copilot with zero per-seat token tax",
+    "estimatedPaybackMonths": 1,
+    "incumbentGrossMarginPct": 76.5,
+    "openLocalGrossMarginPct": 98,
+    "openStackSummary": [
+      "PostgreSQL 17 RLS",
+      "osa/b2b-revenue-state-graph (MIT)",
+      "Temporal (MIT)",
+      "Keycloak SSO",
+      "Local Mac Studio / Dual-RTX Server"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "2x Redundant NVMe Application Nodes (64GB ECC RAM)",
+        "costUsd": 1600,
+        "notes": "Hosts Postgres HA + state-graph containers"
+      },
+      {
+        "label": "1x Local Open-Weight AI Node (48GB VRAM)",
+        "costUsd": 2800,
+        "notes": "Runs local Qwen/Llama call-summary & CPQ assistant on-prem"
+      },
+      {
+        "label": "Offsite Encrypted Object Backup & WireGuard Mesh",
+        "costUsd": 400,
+        "notes": "Annual sovereign disaster recovery"
+      }
+    ]
+  },
+  "patents": [
+    {
+      "patentNumber": "US7730478B2",
+      "title": "Method and system for hosting multi-tenant on-demand database services",
+      "assigneeFilingName": "salesforce.com, inc.",
+      "filingDate": "2003-10-16",
+      "expirationDate": "2024-09-12",
+      "status": "EXPIRED_PUBLIC_DOMAIN",
+      "url": "https://patents.google.com/patent/US7730478B2/en",
+      "unlockImpact": "Early multi-tenant shared-table metadata indexing patterns are now 100% expired public domain."
+    }
+  ],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0001108524) — Revenue Disaggregation & Gross Margin",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0001108524",
+      "filingDate": "2026-03-05"
+    },
+    {
+      "sourceType": "USPTO_PATENT",
+      "title": "US7730478B2 — Expired Multi-Tenant Metadata Architecture Patent",
+      "url": "https://patents.google.com/patent/US7730478B2/en",
+      "filingDate": "2003-10-16"
+    }
+  ]
+}
