@@ -1,0 +1,37 @@
+{
+  "taskId": "task-edgar-wmt",
+  "tierAfterSubmission": "QUORUM_VERIFIED",
+  "attestation": {
+    "attestationId": "att-1b9efd9b9cf5ec",
+    "nodeId": "node-37036dc25fc4",
+    "contributorHandle": "@civic-quorum-node2",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf9tVgHZtBDafHMK7GzczCTjKYzZwjispoXikh6DtDdg=\n-----END PUBLIC KEY-----\n",
+    "computeClass": "LOCAL_OPEN_WEIGHT",
+    "modelName": "llama-3.3-70b-instruct",
+    "tokensProcessed": 22000,
+    "gpuSeconds": 200,
+    "dcoAccepted": true,
+    "subnetHash": "0743a164ca5eb02d",
+    "payloadSha256": "1b9efd9b9cf5ec236ec22ee1a28d4502b00c98213d9b1d02f451d6f186f8db0b",
+    "signatureBase64": "/E04eIPGPdEPaDQhnbpZ5EZCu0W5xKFpc2bfitNkxII0nfe3RrrUjppYyQMsFWuQMf4XbtfFiAI1Qh3TOSG3Dw==",
+    "timestamp": "2026-12-13T21:10:16.493Z"
+  },
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Verified Public Clean-Room Source (data.sec.gov)",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json"
+    },
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Verified Public Clean-Room Source (www.sec.gov)",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000104169"
+    },
+    {
+      "sourceType": "USPTO_PATENT",
+      "title": "Verified Public Clean-Room Source (patents.google.com)",
+      "url": "https://patents.google.com/"
+    }
+  ],
+  "vendorBlindSpec": "## Clean-Room Functional Specification\n- **Pipeline Stage:** ROOM_A_SEC_DECOMPOSE\n- **Isolation Guarantee:** Zero proprietary marks, zero ToS-gated endpoints, deterministic integer/state invariants.\n- **Allowlisted Public Authority:** https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json\n- **Architecture Summary:** Decomposed public statutory/filing disclosures into modular, auditable open-standard interfaces compatible with permissive MIT/Apache-2.0 building blocks."
+}

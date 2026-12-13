@@ -249,7 +249,7 @@
     "electricityCostUsd": 246,
     "isPhysicalHeavy": true,
     "flagship": false,
-    "verificationTier": "QUEUED",
+    "verificationTier": "QUORUM_VERIFIED",
     "summaryThesis": "Consumer Staples Merchandise Retail incumbent ($775B market cap). 35% replaceable by permissive open-source stacks today; 24% open clean-room software & automation blueprint gap (~4,400 local GPU hrs)."
   },
   {
