@@ -17,6 +17,36 @@
   ],
   "attestations": [
     {
+      "attestationId": "att-3c0a8259e4d89f",
+      "nodeId": "node-37036dc25fc4",
+      "contributorHandle": "@civic-quorum-node2",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf9tVgHZtBDafHMK7GzczCTjKYzZwjispoXikh6DtDdg=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "CLOUD_API",
+      "modelName": "gemini-2.5-flash",
+      "tokensProcessed": 16500,
+      "gpuSeconds": 144,
+      "dcoAccepted": true,
+      "subnetHash": "0743a164ca5eb02d",
+      "payloadSha256": "3c0a8259e4d89faaf4703456d4d287eafe96086d28374b7c2c2673f2aca211fe",
+      "signatureBase64": "v+e/sXtVizodqBpgFM/JqcVWCuxtsvgml9y3e9erEAUhi6OPfpgpYZvedDJsIU/MTtSujoACzlDjRmtA6SatAw==",
+      "timestamp": "2026-12-13T21:12:25.074Z"
+    },
+    {
+      "attestationId": "att-1e6b403dd14edb",
+      "nodeId": "node-785e69f6b830",
+      "contributorHandle": "@jp-rtx4090-local",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAruLtTToxkrmHnFsMpNd9UlaEmxYqAMxXW5cTq23F+Zc=\n-----END PUBLIC KEY-----\n",
+      "computeClass": "LOCAL_OPEN_WEIGHT",
+      "modelName": "qwen2.5-coder:32b-q4_K_M",
+      "tokensProcessed": 16500,
+      "gpuSeconds": 144,
+      "dcoAccepted": true,
+      "subnetHash": "6d84237ac39084a6",
+      "payloadSha256": "1e6b403dd14edb3088867f19f83a5e5160f794973a9d3015bb44f10e0e6b959f",
+      "signatureBase64": "qW1sjfDRBJQq8xUTsT9uklWWVAvVWaZziPA2teCCfhtBAtv83+3DuGOb3qOlzJaw5iQjzcdU6VzvU4p+ymqfBw==",
+      "timestamp": "2026-12-13T21:12:24.164Z"
+    },
+    {
       "attestationId": "att-b2b-1",
       "nodeId": "node-afa31eea11ef",
       "contributorHandle": "@local-rtx4090-01",
