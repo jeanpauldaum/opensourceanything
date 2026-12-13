@@ -1288,7 +1288,7 @@ const FLAGSHIPS = [
     lastUpdated: '2026-12-13T15:00:00Z',
     edgar10kUrl: 'https://www.sec.gov/edgar/browse/?CIK=0000315189',
     executiveXRay:
-      'SEC Form 10-K filings show Production & Precision Agriculture generates Deere\'s highest operating margins (>21%), increasingly driven by software-gated precision guidance, per-acre autonomy subscriptions, and dealer-locked ECU pairing codes. Crucially, the mechanical implement geometries (planters,液压 hitches, combine threshers) and first-generation RTK-GPS autosteering patents from 1996–2005 have expired into the public domain.',
+      'SEC Form 10-K filings show Production & Precision Agriculture generates Deere\'s highest operating margins (>21%), increasingly driven by software-gated precision guidance, per-acre autonomy subscriptions, and dealer-locked ECU pairing codes. Crucially, the mechanical implement geometries (planters, hydraulic hitches, combine threshers) and first-generation RTK-GPS autosteering patents from 1996–2005 have expired into the public domain.',
     rentExtractionMechanism:
       'Cryptographic ECU part-pairing (blocking independent repair of mechanical sensors/injectors) + charging $3,000–$15,000+ software unlock fees for RTK guidance and section control over standard ISO 11783 CAN buses.',
     residualMoatAnalysis:

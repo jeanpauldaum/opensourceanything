@@ -1,0 +1,27 @@
+{
+  "taskId": "task-room-b-cpq-proration",
+  "tierAfterSubmission": "PROVISIONAL",
+  "attestation": {
+    "attestationId": "att-1e6b403dd14edb",
+    "nodeId": "node-785e69f6b830",
+    "contributorHandle": "@jp-rtx4090-local",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAruLtTToxkrmHnFsMpNd9UlaEmxYqAMxXW5cTq23F+Zc=\n-----END PUBLIC KEY-----\n",
+    "computeClass": "LOCAL_OPEN_WEIGHT",
+    "modelName": "qwen2.5-coder:32b-q4_K_M",
+    "tokensProcessed": 16500,
+    "gpuSeconds": 144,
+    "dcoAccepted": true,
+    "subnetHash": "6d84237ac39084a6",
+    "payloadSha256": "1e6b403dd14edb3088867f19f83a5e5160f794973a9d3015bb44f10e0e6b959f",
+    "signatureBase64": "qW1sjfDRBJQq8xUTsT9uklWWVAvVWaZziPA2teCCfhtBAtv83+3DuGOb3qOlzJaw5iQjzcdU6VzvU4p+ymqfBw==",
+    "timestamp": "2026-12-13T21:12:24.164Z"
+  },
+  "citations": [
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "Verified Public Clean-Room Source (www.rfc-editor.org)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457"
+    }
+  ],
+  "vendorBlindSpec": "## Clean-Room Functional Specification\n- **Pipeline Stage:** ROOM_B_BLIND_BUILD\n- **Isolation Guarantee:** Zero proprietary marks, zero ToS-gated endpoints, deterministic integer/state invariants.\n- **Allowlisted Public Authority:** https://www.rfc-editor.org/rfc/rfc9457\n- **Architecture Summary:** Decomposed public statutory/filing disclosures into modular, auditable open-standard interfaces compatible with permissive MIT/Apache-2.0 building blocks."
+}

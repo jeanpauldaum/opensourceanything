@@ -84,7 +84,7 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-slate-900/90 px-4 py-2 font-mono text-[11px]">
             <div className="flex items-center gap-2 text-emerald-300">
               <span className="inline-block size-2 rounded-full bg-emerald-400" />
-              <span>PUBLIC ECONOMIC X-RAY // SOVEREIGN LOCAL AI COMMONS</span>
+              <span>OPENSOURCEANYTHING.COM // SOVEREIGN LOCAL AI COMMONS</span>
             </div>
             <div className="flex flex-wrap items-center gap-3 tabular-nums text-slate-300">
               <span className="text-cyan-300">500 S&amp;P REGISTRANTS INDEXED</span>
@@ -203,12 +203,12 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     )}
                     <ArrowUpRight className="size-3.5 opacity-60 group-hover:opacity-100" />
                   </div>
-                  <div className="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">
-                    <span className="text-emerald-400">{stats.avgOpenable}% open/automatable</span>
+                  <div className="mt-0.5 truncate font-mono text-[11px] tabular-nums text-slate-400">
+                    <span className="text-emerald-400">{stats.avgOpenable}% open</span>
                     {' · '}
                     <span>{formatBillions(stats.totalCap)}</span>
                     {' · '}
-                    <span className="text-slate-500">{pillar.glyph}</span>
+                    <span className="text-slate-500">{pillar.glyph.replace(' // ', '/')}</span>
                   </div>
                 </button>
               );
@@ -258,12 +258,12 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     )}
                     <ArrowUpRight className="size-3.5 opacity-60 group-hover:opacity-100" />
                   </div>
-                  <div className="mt-0.5 font-mono text-[11px] tabular-nums text-slate-400">
-                    <span className="text-cyan-300">{stats.avgOpenable}% open/automatable</span>
+                  <div className="mt-0.5 truncate font-mono text-[11px] tabular-nums text-slate-400">
+                    <span className="text-cyan-300">{stats.avgOpenable}% open</span>
                     {' · '}
                     <span>{formatBillions(stats.totalCap)}</span>
                     {' · '}
-                    <span className="text-slate-500">{pillar.glyph}</span>
+                    <span className="text-slate-500">{pillar.glyph.replace(' // ', '/')}</span>
                   </div>
                 </button>
               );

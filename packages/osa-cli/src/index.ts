@@ -241,7 +241,7 @@ async function executeCleanRoomTask(
         : 'cloud-api-verifier:gemini-2.5-flash';
 
   const vendorBlindSpec = [
-    `## Clean-Room Functional Specification (${task.taskId})`,
+    `## Clean-Room Functional Specification`,
     `- **Pipeline Stage:** ${task.room}`,
     `- **Isolation Guarantee:** Zero proprietary marks, zero ToS-gated endpoints, deterministic integer/state invariants.`,
     `- **Allowlisted Public Authority:** ${primaryUrl}`,

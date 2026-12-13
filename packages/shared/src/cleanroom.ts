@@ -90,17 +90,21 @@ export function validateCleanRoomCitations(urls: string[]): CleanRoomValidationR
   };
 }
 
+function escapeRegExp(str: string): string {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 export function validateVendorBlindArtifact(
   text: string,
   extraForbiddenTokens: string[] = []
 ): CleanRoomValidationResult {
   const violations: string[] = [];
-  const lower = text.toLowerCase();
 
-  const allForbidden = [...DEFAULT_FORBIDDEN_BRAND_TOKENS, ...extraForbiddenTokens.map((t) => t.toLowerCase())];
+  const allForbidden = [...DEFAULT_FORBIDDEN_BRAND_TOKENS, ...extraForbiddenTokens.map((t) => t.toLowerCase().trim())];
   for (const token of allForbidden) {
-    if (!token || token.length < 3) continue;
-    if (lower.includes(token)) {
+    if (!token || token.length < 2) continue;
+    const wordBoundaryRegex = new RegExp(`(?<![a-z0-9_])${escapeRegExp(token)}(?![a-z0-9_])`, 'i');
+    if (wordBoundaryRegex.test(text)) {
       violations.push(`Brand or proprietary schema token detected in Room B artifact: "${token}"`);
     }
   }

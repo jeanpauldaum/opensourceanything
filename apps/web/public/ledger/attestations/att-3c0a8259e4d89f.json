@@ -1,0 +1,27 @@
+{
+  "taskId": "task-room-b-cpq-proration",
+  "tierAfterSubmission": "QUORUM_VERIFIED",
+  "attestation": {
+    "attestationId": "att-3c0a8259e4d89f",
+    "nodeId": "node-37036dc25fc4",
+    "contributorHandle": "@civic-quorum-node2",
+    "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAf9tVgHZtBDafHMK7GzczCTjKYzZwjispoXikh6DtDdg=\n-----END PUBLIC KEY-----\n",
+    "computeClass": "CLOUD_API",
+    "modelName": "gemini-2.5-flash",
+    "tokensProcessed": 16500,
+    "gpuSeconds": 144,
+    "dcoAccepted": true,
+    "subnetHash": "0743a164ca5eb02d",
+    "payloadSha256": "3c0a8259e4d89faaf4703456d4d287eafe96086d28374b7c2c2673f2aca211fe",
+    "signatureBase64": "v+e/sXtVizodqBpgFM/JqcVWCuxtsvgml9y3e9erEAUhi6OPfpgpYZvedDJsIU/MTtSujoACzlDjRmtA6SatAw==",
+    "timestamp": "2026-12-13T21:12:25.074Z"
+  },
+  "citations": [
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "Verified Public Clean-Room Source (www.rfc-editor.org)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9457"
+    }
+  ],
+  "vendorBlindSpec": "## Clean-Room Functional Specification\n- **Pipeline Stage:** ROOM_B_BLIND_BUILD\n- **Isolation Guarantee:** Zero proprietary marks, zero ToS-gated endpoints, deterministic integer/state invariants.\n- **Allowlisted Public Authority:** https://www.rfc-editor.org/rfc/rfc9457\n- **Architecture Summary:** Decomposed public statutory/filing disclosures into modular, auditable open-standard interfaces compatible with permissive MIT/Apache-2.0 building blocks."
+}

@@ -14,6 +14,13 @@ import {
   fetchSp500Index,
   fetchTelemetry
 } from './lib/api';
+import {
+  INITIAL_COMPANIES,
+  INITIAL_PRIMITIVES,
+  INITIAL_SP500,
+  INITIAL_TASKS,
+  INITIAL_TELEMETRY
+} from './lib/initial-ledger';
 import { WikipediaGlobePortal } from './components/WikipediaGlobePortal';
 import { HomeGpuSimulator } from './components/HomeGpuSimulator';
 import { ComputeLeaderboard } from './components/ComputeLeaderboard';
@@ -46,12 +53,15 @@ function parseHashRoute(): ActiveRoute {
 
 export const App: React.FC = () => {
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
-  const [entries, setEntries] = useState<SP500IndexEntry[]>([]);
-  const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>([]);
-  const [tasks, setTasks] = useState<ComputeTask[]>([]);
-  const [telemetry, setTelemetry] = useState<NetworkTelemetry | null>(null);
-  const [liveConnected, setLiveConnected] = useState(false);
-  const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(null);
+  const [entries, setEntries] = useState<SP500IndexEntry[]>(INITIAL_SP500);
+  const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>(INITIAL_PRIMITIVES);
+  const [tasks, setTasks] = useState<ComputeTask[]>(INITIAL_TASKS);
+  const [telemetry, setTelemetry] = useState<NetworkTelemetry>(INITIAL_TELEMETRY);
+  const [liveConnected, setLiveConnected] = useState(true);
+  const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(() => {
+    const initial = parseHashRoute();
+    return initial.view === 'company' ? INITIAL_COMPANIES[initial.ticker] ?? null : null;
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState('ALL');
 
@@ -102,10 +112,15 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (route.view === 'company') {
+      if (INITIAL_COMPANIES[route.ticker]) {
+        setActiveCompany(INITIAL_COMPANIES[route.ticker]);
+      }
       const idxEntry = entries.find((e) => e.ticker === route.ticker);
       fetchCompanyTearDown(route.ticker, idxEntry)
         .then(setActiveCompany)
-        .catch(() => setActiveCompany(null));
+        .catch(() => {
+          if (!INITIAL_COMPANIES[route.ticker]) setActiveCompany(null);
+        });
     }
   }, [route, entries]);
 
@@ -132,6 +147,7 @@ export const App: React.FC = () => {
             <div>
               <div className="font-display text-sm font-bold text-slate-100">
                 OPENSOURCE<span className="text-cyan-400">ANYTHING</span>
+                <span className="text-slate-500">.COM</span>
               </div>
               <div className="font-mono text-[10px] text-slate-400">THERE IS NO MORE MOAT</div>
             </div>
@@ -267,7 +283,22 @@ export const App: React.FC = () => {
             OpenSourceAnything (`osa`) is an independent macroeconomic and open-engineering research atlas. All company names and stock tickers identify publicly traded SEC registrants strictly for comparative economic analysis; no affiliation or endorsement exists. All clean-room primitives in `ledger/primitives/` are vendor-blind MIT / Apache-2.0 works derived from public statutes, standards, and expired patents.
           </p>
           <div className="shrink-0 font-mono text-[11px] text-slate-400">
-            MIT / Apache-2.0 · Forkable `ledger/` Git Repo
+            <a
+              href="https://opensourceanything.com"
+              className="text-cyan-300 hover:underline"
+            >
+              opensourceanything.com
+            </a>
+            {' · '}
+            <a
+              href="https://github.com/jeanpauldaum/opensourceanything"
+              target="_blank"
+              rel="noreferrer"
+              className="text-emerald-300 hover:underline"
+            >
+              Fork `ledger/` on GitHub
+            </a>
+            {' · '}MIT / Apache-2.0
           </div>
         </div>
       </footer>
