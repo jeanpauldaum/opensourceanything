@@ -14,6 +14,14 @@
     "cleanRoomGapPct": 34,
     "hardAtomsAndPatentsPct": 12
   },
+  "lastMileStickiness": {
+    "barrierType": "WORKFLOW_SWITCHING_FRICTION",
+    "stickinessScore": 15,
+    "barrierHeadline": "HR & paycheck switching inertia",
+    "erosionMechanism": "IRS Publication 15-T tax math is public law with zero copyright or character IP; open W-2/ACH importers unlock the remaining workflow gap.",
+    "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
+    "trueUnlockScore": 75
+  },
   "homeGpuHoursToReplicate": 3150,
   "electricityCostUsd": 176,
   "isPhysicalHeavy": false,

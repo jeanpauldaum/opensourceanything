@@ -14,6 +14,14 @@
     "cleanRoomGapPct": 31,
     "hardAtomsAndPatentsPct": 31
   },
+  "lastMileStickiness": {
+    "barrierType": "EXPIRED_PATENTS_LOCAL_FLEET",
+    "stickinessScore": 31,
+    "barrierHeadline": "Regional cold-storage trucks & depot",
+    "erosionMechanism": "Zero exclusive IP—moat is local freezer warehouse density, which a 5-person crew with $221k of off-the-shelf cold gear + open routing can match regionally.",
+    "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
+    "trueUnlockScore": 50
+  },
   "homeGpuHoursToReplicate": 3850,
   "electricityCostUsd": 216,
   "isPhysicalHeavy": true,

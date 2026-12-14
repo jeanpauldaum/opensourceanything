@@ -123,26 +123,29 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
   const [hoveredPillarIdx, setHoveredPillarIdx] = useState<number | null>(null);
 
   const globalCompletion = React.useMemo(() => {
-    let unlocked = 0;
-    let total = 0;
-    let sumOpen = 0;
-    let leaderTicker = 'PTC';
-    let leaderPct = 67;
-    let leaderLeft = 5;
+    let paperMoatCount = 0;
+    let localCrewCount = 0;
+    let leaderTicker = 'INTU';
+    let leaderUnlock = 83;
+    let leaderStickiness = 12;
 
     for (const e of entries) {
       const p = computeCompanyPieces(e, boostsByTicker[e.ticker] || 0);
-      unlocked += p.unlockedPieces;
-      total += p.totalPieces;
-      sumOpen += p.alreadyOpenPct;
-      if (p.alreadyOpenPct > leaderPct) {
-        leaderPct = p.alreadyOpenPct;
+      if (p.stickinessScore <= 28) paperMoatCount++;
+      else if (p.barrierType === 'EXPIRED_PATENTS_LOCAL_FLEET') localCrewCount++;
+      if (p.trueUnlockScore > leaderUnlock) {
+        leaderUnlock = p.trueUnlockScore;
         leaderTicker = e.ticker;
-        leaderLeft = p.totalPiecesLeft;
+        leaderStickiness = p.stickinessScore;
       }
     }
-    const avgOpen = entries.length > 0 ? Number((sumOpen / entries.length).toFixed(1)) : 42.1;
-    return { unlocked, total, avgOpen, leaderTicker, leaderPct, leaderLeft };
+    return {
+      penetrableCount: paperMoatCount + localCrewCount,
+      paperMoatCount,
+      leaderTicker,
+      leaderUnlock,
+      leaderStickiness
+    };
   }, [entries, boostsByTicker]);
 
   const leftPillars = GLOBE_PILLARS.filter((p) => p.side === 'left').sort((a, b) => a.slot - b.slot);
@@ -209,22 +212,22 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
 
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--line-divider)] pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">S&amp;P 500 progress to 100%</dt>
+              <dt className="text-[13px] text-[var(--ink-muted)]">#1 True Unlock Target</dt>
               <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--blue-deep)]">
-                {globalCompletion.avgOpen}% open
+                {globalCompletion.leaderUnlock}/100 ({globalCompletion.leaderTicker})
               </dd>
               <dd className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
-                {globalCompletion.unlocked.toLocaleString()} of {globalCompletion.total.toLocaleString()} pieces open
+                Only {globalCompletion.leaderStickiness}/100 last-mile IP lock
               </dd>
             </div>
 
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">Closest company to 100%</dt>
+              <dt className="text-[13px] text-[var(--ink-muted)]">Penetrable without IP deals</dt>
               <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
-                {globalCompletion.leaderPct}% ({globalCompletion.leaderTicker})
+                {globalCompletion.penetrableCount} companies
               </dd>
               <dd className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
-                Only {globalCompletion.leaderLeft} pieces left to 100%
+                {globalCompletion.paperMoatCount} paper moats + local expired patents
               </dd>
             </div>
 
@@ -235,9 +238,9 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
             </div>
 
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">How anyone contributes</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">4 quest types</dd>
-              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">Tools, code, patents &amp; gear</dd>
+              <dt className="text-[13px] text-[var(--ink-muted)]">Stickiness filter active</dt>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">IP &amp; deal check</dd>
+              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">Flags music deals &amp; character IP</dd>
             </div>
           </dl>
         </div>
@@ -555,9 +558,11 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
 
                   <div className="mt-4 pt-2.5 border-t border-[var(--line-divider)]">
                     <div className="flex items-center justify-between text-[12px] font-semibold tabular-nums">
-                      <span className="text-[var(--blue-deep)]">{pieces.alreadyOpenPct}% / 100%</span>
+                      <span className="text-[var(--blue-deep)]">
+                        {'trueUnlockScore' in pieces ? `${pieces.trueUnlockScore}/100 unlock` : `${pieces.alreadyOpenPct}%`}
+                      </span>
                       <span className="text-[11.5px] font-normal text-[var(--ink-muted)]">
-                        {pieces.totalPiecesLeft} pieces left
+                        {'stickinessScore' in pieces ? `${pieces.stickinessScore}/100 IP lock` : `${pieces.totalPiecesLeft} pieces`}
                       </span>
                     </div>
                     <div
@@ -566,7 +571,7 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     >
                       <div
                         style={{
-                          width: `${pieces.alreadyOpenPct}%`,
+                          width: `${'trueUnlockScore' in pieces ? pieces.trueUnlockScore : pieces.alreadyOpenPct}%`,
                           background: 'var(--bar-open-gradient)'
                         }}
                       />

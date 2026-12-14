@@ -23,9 +23,9 @@
   "attestations": [
     {
       "attestationId": "att-cold-1",
-      "nodeId": "node-afa31eea11ef",
+      "nodeId": "node-ce35f96d2838",
       "contributorHandle": "@local-rtx4090-01",
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAES33CEMdlQrV2sRgWqWtjYi7m+YDJyVf7sWmboeC26k=\n-----END PUBLIC KEY-----\n",
       "computeClass": "LOCAL_OPEN_WEIGHT",
       "modelName": "qwen2.5-coder:32b-q4_K_M",
       "tokensProcessed": 28400,
@@ -33,14 +33,14 @@
       "dcoAccepted": true,
       "subnetHash": "8f41c0a2e91b4401",
       "payloadSha256": "313d9f53eb030d964fceb02ba0feb64059e05745a5bdea126699242aa354f731",
-      "signatureBase64": "7g2eCdtZN60m6xNWgLi29FmnEIXWnFrJgG0B1A36ww9l3Ry82G4K152MIsir2qDpTZ3Gf+gxNyPomg+xCRiYCg==",
+      "signatureBase64": "dDhM7gltwQLHRXOi7CmQ4M5nbUEQb4nWAye9L7XvnjfyvYEOJJ1DUJ0/eihH2Yl+hKxSqvv9dJAx8LWnJwxLAA==",
       "timestamp": "2026-12-13T14:30:00Z"
     },
     {
       "attestationId": "att-cold-2",
-      "nodeId": "node-afa31eea11ef",
+      "nodeId": "node-ce35f96d2838",
       "contributorHandle": "@local-rtx4090-01",
-      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEACXNQ/Kvz0RioAfGvtQxLuqIvhPaXdRzhuJeSlNqArZI=\n-----END PUBLIC KEY-----\n",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAES33CEMdlQrV2sRgWqWtjYi7m+YDJyVf7sWmboeC26k=\n-----END PUBLIC KEY-----\n",
       "computeClass": "LOCAL_OPEN_WEIGHT",
       "modelName": "llama-3.3-70b-instruct",
       "tokensProcessed": 22100,
@@ -48,7 +48,7 @@
       "dcoAccepted": true,
       "subnetHash": "8f41c0a2e91b4401",
       "payloadSha256": "bf79bc7e667912ad87533bc093d8a57e077eef14f0764149b63daf8b13549ebf",
-      "signatureBase64": "jOSnj82axJYDUXWXufObP/WGCADZJ5MF6WCqVwTPuexDNfD0PwCUdyd2Aobkgq2hkvnQchE3bd8WOXKhaVNYAQ==",
+      "signatureBase64": "jBdpIMzJvU/Q6VPkI1ugUwJHyAZ4wYO4EcTGQUcBjau0+xcyJiuStzF0/R3V9kcUI1gzCC9bq8yQAnSQkxItDg==",
       "timestamp": "2026-12-13T14:30:00Z"
     }
   ]

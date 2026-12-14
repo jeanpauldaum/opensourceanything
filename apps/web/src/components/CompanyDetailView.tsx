@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import type { AutomationHorizon, CompanyTearDown, SP500IndexEntry, SupplyChainStage } from '@osa/shared';
 import { ExternalLink, Lock, Unlock, Copy, Check } from 'lucide-react';
 import {
+  BARRIER_TYPE_LABELS,
+  EROSION_HORIZON_LABELS,
   QUEST_TRACKS,
   buildCompanySpecificQuests,
   buildGithubQuestSubmissionUrl,
   computeCompanyPieces,
-  sortEntriesByOpenRank,
+  sortEntriesByUnlockScore,
   type ConcreteQuest
 } from '../lib/completion-game';
 import { cn, formatBillions, formatUsd } from '../lib/utils';
@@ -84,10 +86,12 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
   const companyQuests = useMemo(() => buildCompanySpecificQuests(company), [company]);
 
   const currentRank = useMemo(() => {
-    const sorted = sortEntriesByOpenRank(entries, boostsByTicker);
+    const sorted = sortEntriesByUnlockScore(entries, boostsByTicker);
     const idx = sorted.findIndex((e) => e.ticker === company.ticker);
     return idx >= 0 ? idx + 1 : null;
   }, [entries, boostsByTicker, company.ticker]);
+
+  const barrierMeta = BARRIER_TYPE_LABELS[pieces.barrierType];
 
   const copyPrompt = (q: ConcreteQuest) => {
     navigator.clipboard.writeText(q.agentPrompt);
@@ -156,21 +160,26 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
 
           <dl className="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-4 sm:min-w-[300px]">
             <div>
-              <dt className="text-[12.5px] text-[var(--ink-muted)]">Progress to 100%</dt>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">True Unlock Score</dt>
               <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--blue-deep)]">
-                {pieces.alreadyOpenPct}% open
+                {pieces.trueUnlockScore} / 100
               </dd>
             </div>
             <div>
-              <dt className="text-[12.5px] text-[var(--ink-muted)]">Pieces left</dt>
-              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
-                {pieces.totalPiecesLeft} of {pieces.totalPieces}
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Last-mile IP lock</dt>
+              <dd
+                className={cn(
+                  'mt-0.5 text-[20px] font-semibold tabular-nums',
+                  pieces.stickinessScore >= 70 ? 'text-[var(--rose-deep)]' : 'text-[var(--ink-primary)]'
+                )}
+              >
+                {pieces.stickinessScore} / 100
               </dd>
             </div>
             <div>
-              <dt className="text-[12.5px] text-[var(--ink-muted)]">Market value</dt>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Raw code open</dt>
               <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
-                {formatBillions(company.marketCapBillions)}
+                {pieces.alreadyOpenPct}%
               </dd>
             </div>
             <div>
@@ -180,6 +189,27 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
               </dd>
             </div>
           </dl>
+        </div>
+
+        <div className="mt-5 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-[18px]">
+              Last-mile stickiness test: {pieces.barrierHeadline} ({pieces.stickinessScore}/100 lock)
+            </h2>
+            <span
+              className={cn(
+                'rounded-[6px] px-2.5 py-1 text-[12px] font-semibold',
+                barrierMeta.tone === 'rose'
+                  ? 'bg-[var(--bg-rose-soft)] text-[var(--rose-deep)]'
+                  : 'bg-[var(--bg-sky-soft)] text-[var(--blue-deep)]'
+              )}
+            >
+              {EROSION_HORIZON_LABELS[pieces.erosionHorizon]}
+            </span>
+          </div>
+          <p className="mt-2 text-[14px] leading-[1.52] text-[var(--ink-body)]">
+            {pieces.erosionMechanism}
+          </p>
         </div>
 
         <div className="mt-6 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
@@ -192,7 +222,7 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
             </span>
           </div>
           <p className="mt-1 text-[14px] text-[var(--ink-body)]">
-            {pieces.alreadyOpenPct}% of {company.legalName} is already covered by free open-source tools today, with {pieces.softwarePiecesLeft} software modules ({pieces.softwareToBuildPct}%) and {pieces.hardwarePiecesLeft} local equipment or patent guides ({pieces.physicalAndPatentsPct}%) remaining to reach 100%.
+            {pieces.alreadyOpenPct}% of {company.legalName} is already covered by free open-source tools today, with {pieces.softwarePiecesLeft} {pieces.softwarePiecesLeft === 1 ? 'software module' : 'software modules'} ({pieces.softwareToBuildPct}%) and {pieces.hardwarePiecesLeft} {pieces.hardwarePiecesLeft === 1 ? 'local equipment, license, or patent barrier' : 'local equipment, license, or patent barriers'} ({pieces.physicalAndPatentsPct}%) remaining.
           </p>
 
           <div
@@ -248,9 +278,9 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-3 font-medium text-[var(--ink-primary)]">Local gear &amp; patent guides</td>
+                  <td className="py-2 pr-3 font-medium text-[var(--ink-primary)]">Last-mile IP, deals, or gear</td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    {pieces.hardwarePiecesLeft} off-the-shelf shop equipment lists, expired patent checks, or charter workarounds
+                    {pieces.barrierHeadline} ({pieces.stickinessScore}/100 stickiness)
                   </td>
                   <td className="py-2 pl-3 text-right font-semibold text-[var(--ink-primary)]">
                     {pieces.physicalAndPatentsPct}%

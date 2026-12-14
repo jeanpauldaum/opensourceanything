@@ -342,6 +342,10 @@ function synthesizeCompanyTearDown(entry: SP500IndexEntry): CompanyTearDown {
     Industrials: [
       { name: 'ROS2 Jazzy + Nav2 + MoveIt2', license: 'Apache-2.0 / BSD-3', repoUrl: 'https://github.com/ros2/ros2', coveragePct: 32, role: 'Open industrial kinematics, SLAM & robotic workcell control' },
       { name: 'FreeCAD + LinuxCNC', license: 'LGPL-2.0 / GPL-2.0', repoUrl: 'https://github.com/FreeCAD/FreeCAD', coveragePct: 18, role: 'Parametric STEP CAD & CNC toolpath execution' }
+    ],
+    'Communication Services': [
+      { name: 'FFmpeg + Opus + HLS/DASH', license: 'LGPL / BSD-3', repoUrl: 'https://github.com/FFmpeg/FFmpeg', coveragePct: 36, role: 'Audio/video transcoding, adaptive streaming & open codecs' },
+      { name: 'Navidrome / Jellyfin Open Media Stack', license: 'GPL-3.0', repoUrl: 'https://github.com/jellyfin/jellyfin', coveragePct: 24, role: 'Self-hosted media library, playlists & multi-device playback' }
     ]
   };
 
@@ -350,13 +354,18 @@ function synthesizeCompanyTearDown(entry: SP500IndexEntry): CompanyTearDown {
     { name: 'Google OR-Tools', license: 'Apache-2.0', repoUrl: 'https://github.com/google/or-tools', coveragePct: 15, role: 'Operations research, scheduling & logistics optimization' }
   ];
 
+  const sticky = entry.lastMileStickiness;
   return {
     ...entry,
     lastUpdated: new Date().toISOString(),
     edgar10kUrl: `https://www.sec.gov/edgar/browse/?CIK=${entry.cik}`,
-    executiveXRay: `${entry.legalName} (${entry.ticker}) operates in ${entry.subIndustry} (${entry.sector}) with $${entry.annualRevenueBillions}B in annual revenue and a ${entry.operatingMarginPct}% operating margin. Baseline SEC CIK ${entry.cik} sector modeling indicates ${entry.moatSplit.alreadyOpenPct}% of its operational software & workflow layer already exists in OSI-approved open source, while ${entry.moatSplit.cleanRoomGapPct}% represents an open clean-room specification & automation blueprint gap (~${entry.homeGpuHoursToReplicate.toLocaleString()} home GPU hours / $${entry.electricityCostUsd} electricity).`,
-    rentExtractionMechanism: `Captures ~$${entry.estimatedAnnualRentBillions}B/yr in incumbent pricing power across ${entry.subIndustry} via proprietary workflow integration, compliance bundling, and scale distribution barriers.`,
-    residualMoatAnalysis: `${entry.moatSplit.hardAtomsAndPatentsPct}% hard residual moat tied to physical capital equipment, real estate/grid assets, regulatory charters, or active unexpired utility patents awaiting Room A USPTO decomposition.`,
+    executiveXRay: `${entry.legalName} (${entry.ticker}) operates in ${entry.subIndustry} (${entry.sector}) with $${entry.annualRevenueBillions}B in annual sales and a ${entry.operatingMarginPct}% operating margin. While ${entry.moatSplit.alreadyOpenPct}% of its operational software layer already exists in permissive open source, its last-mile wall is ${sticky ? `${sticky.barrierHeadline.toLowerCase()} (${sticky.stickinessScore}/100 stickiness)` : 'workflow switching friction'}, resulting in a True 100% Unlock Score of ${sticky ? sticky.trueUnlockScore : entry.moatSplit.alreadyOpenPct}/100.`,
+    rentExtractionMechanism: sticky
+      ? `${sticky.barrierHeadline} (${sticky.stickinessScore}/100 lock) guarding ~$${entry.estimatedAnnualRentBillions}B/yr in estimated incumbent pricing power.`
+      : `Captures ~$${entry.estimatedAnnualRentBillions}B/yr in incumbent pricing power across ${entry.subIndustry}.`,
+    residualMoatAnalysis: sticky
+      ? sticky.erosionMechanism
+      : `${entry.moatSplit.hardAtomsAndPatentsPct}% residual physical equipment, regulatory charters, or active unexpired utility patents.`,
     capabilities: [
       {
         id: `${entry.ticker.toLowerCase()}-core-workflow`,

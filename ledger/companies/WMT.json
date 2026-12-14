@@ -138,5 +138,13 @@
       "title": "Walmart Inc. SEC EDGAR Filing Archive (CIK 0000104169)",
       "url": "https://www.sec.gov/edgar/browse/?CIK=0000104169"
     }
-  ]
+  ],
+  "lastMileStickiness": {
+    "barrierType": "BRAND_HABIT_DISTRIBUTION",
+    "stickinessScore": 59,
+    "barrierHeadline": "Consumer brand habit & retail shelf contracts",
+    "erosionMechanism": "Recipes, POS software, and manufacturing use off-the-shelf tools, but consumer habit and national shelf slotting fees take local co-op quality to displace.",
+    "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
+    "trueUnlockScore": 29
+  }
 }

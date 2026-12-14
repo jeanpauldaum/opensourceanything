@@ -10,7 +10,8 @@ import {
   fetchCompanyTearDown,
   fetchPrimitives,
   fetchSp500Index,
-  fetchTelemetry
+  fetchTelemetry,
+  synthesizeCompanyFromIndexEntry
 } from './lib/api';
 import {
   INITIAL_COMPANIES,
@@ -114,7 +115,10 @@ export const App: React.FC = () => {
   const [telemetry, setTelemetry] = useState<NetworkTelemetry>(INITIAL_TELEMETRY);
   const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(() => {
     const initial = parseHashRoute();
-    return initial.view === 'company' ? INITIAL_COMPANIES[initial.ticker] ?? null : null;
+    if (initial.view !== 'company') return null;
+    if (INITIAL_COMPANIES[initial.ticker]) return INITIAL_COMPANIES[initial.ticker];
+    const idxMatch = INITIAL_SP500.find((e) => e.ticker === initial.ticker);
+    return idxMatch ? synthesizeCompanyFromIndexEntry(idxMatch) : null;
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState('ALL');
@@ -151,14 +155,16 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (route.view === 'company') {
+      const idxEntry = entries.find((e) => e.ticker === route.ticker);
       if (INITIAL_COMPANIES[route.ticker]) {
         setActiveCompany(INITIAL_COMPANIES[route.ticker]);
+      } else if (idxEntry) {
+        setActiveCompany(synthesizeCompanyFromIndexEntry(idxEntry));
       }
-      const idxEntry = entries.find((e) => e.ticker === route.ticker);
       fetchCompanyTearDown(route.ticker, idxEntry)
         .then(setActiveCompany)
         .catch(() => {
-          if (!INITIAL_COMPANIES[route.ticker]) setActiveCompany(null);
+          if (!INITIAL_COMPANIES[route.ticker] && !idxEntry) setActiveCompany(null);
         });
     }
   }, [route, entries]);

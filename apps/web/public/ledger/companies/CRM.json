@@ -14,6 +14,14 @@
     "cleanRoomGapPct": 29,
     "hardAtomsAndPatentsPct": 9
   },
+  "lastMileStickiness": {
+    "barrierType": "WORKFLOW_SWITCHING_FRICTION",
+    "stickinessScore": 19,
+    "barrierHeadline": "Custom CRM fields & consultant inertia",
+    "erosionMechanism": "No exclusive content or active patents—only custom relational schemas and webhook glue that an open Postgres importer + state machine replaces.",
+    "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
+    "trueUnlockScore": 75
+  },
   "homeGpuHoursToReplicate": 4200,
   "electricityCostUsd": 235,
   "isPhysicalHeavy": false,

@@ -6,7 +6,7 @@ import {
   QUEST_TRACKS,
   buildGithubQuestSubmissionUrl,
   computeCompanyPieces,
-  sortEntriesByOpenRank,
+  sortEntriesByUnlockScore,
   validateContributionDraft,
   type ConcreteQuest,
   type QuestTrack
@@ -37,6 +37,7 @@ interface RaceTo100BoardProps {
 
 const TRACK_FILTER_ORDER: ('ALL' | QuestTrack)[] = [
   'ALL',
+  'DATA_ESCAPE',
   'FREE_TOOL',
   'CODE_MODULE',
   'EXPIRED_PATENT',
@@ -59,40 +60,48 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
   const [refInput, setRefInput] = useState<string>('');
   const [summaryInput, setSummaryInput] = useState<string>('');
 
-  const globalScore = useMemo(() => {
+  const moatBreakdown = useMemo(() => {
+    let paperMoats = 0;
+    let localCrewMoats = 0;
+    let regulatedOrHabit = 0;
+    let ipOrPhysicsFortresses = 0;
     let unlockedPieces = 0;
     let totalPieces = 0;
-    let sumAlreadyOpen = 0;
-    let sumSoftwareLeft = 0;
-    let sumHardwareLeft = 0;
 
     for (const e of entries) {
       const p = computeCompanyPieces(e, boostsByTicker[e.ticker] || 0);
       unlockedPieces += p.unlockedPieces;
       totalPieces += p.totalPieces;
-      sumAlreadyOpen += p.alreadyOpenPct;
-      sumSoftwareLeft += p.softwareToBuildPct;
-      sumHardwareLeft += p.physicalAndPatentsPct;
+      if (p.stickinessScore <= 28) paperMoats++;
+      else if (p.barrierType === 'EXPIRED_PATENTS_LOCAL_FLEET') localCrewMoats++;
+      else if (p.stickinessScore >= 75) ipOrPhysicsFortresses++;
+      else regulatedOrHabit++;
     }
 
-    const divisor = Math.max(1, entries.length);
-    const avgOpenPct = Number((sumAlreadyOpen / divisor).toFixed(1));
-    const avgSoftwarePct = Number((sumSoftwareLeft / divisor).toFixed(1));
-    const avgHardwarePct = Number(Math.max(0, 100 - avgOpenPct - avgSoftwarePct).toFixed(1));
-
+    const total = Math.max(1, entries.length);
     return {
+      paperMoats,
+      localCrewMoats,
+      regulatedOrHabit,
+      ipOrPhysicsFortresses,
+      paperPct: Math.round((paperMoats / total) * 100),
+      localPct: Math.round((localCrewMoats / total) * 100),
+      regPct: Math.round((regulatedOrHabit / total) * 100),
+      fortressPct: Math.max(0, 100 - Math.round((paperMoats / total) * 100) - Math.round((localCrewMoats / total) * 100) - Math.round((regulatedOrHabit / total) * 100)),
       unlockedPieces,
-      totalPieces,
-      remainingPieces: Math.max(0, totalPieces - unlockedPieces),
-      avgOpenPct,
-      avgSoftwarePct,
-      avgHardwarePct
+      totalPieces
     };
   }, [entries, boostsByTicker]);
 
-  const topClimbers = useMemo(() => {
-    return sortEntriesByOpenRank(entries, boostsByTicker).slice(0, 6);
+  const topPaperMoats = useMemo(() => {
+    return sortEntriesByUnlockScore(entries, boostsByTicker).slice(0, 6);
   }, [entries, boostsByTicker]);
+
+  const famousIpTraps = useMemo(() => {
+    return ['SPOT', 'DIS', 'WBD', 'NFLX', 'V']
+      .map((t) => entries.find((e) => e.ticker === t))
+      .filter((e): e is SP500IndexEntry => Boolean(e));
+  }, [entries]);
 
   const visibleQuests = useMemo(() => {
     if (selectedTrack === 'ALL') return FEATURED_QUESTS;
@@ -112,14 +121,20 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
     [entries, activeQuest]
   );
 
-  const currentCompanyOpenPct = activeCompanyEntry
-    ? Math.min(100, activeCompanyEntry.moatSplit.alreadyOpenPct + (boostsByTicker[activeQuest.ticker] || 0))
-    : 60;
+  const activePieces = activeCompanyEntry
+    ? computeCompanyPieces(activeCompanyEntry, boostsByTicker[activeQuest.ticker] || 0)
+    : null;
 
+  const currentUnlockScore = activePieces ? activePieces.trueUnlockScore : 78;
   const activeCompleted = completedQuestIds.includes(activeQuest.id);
-  const projectedOpenPct = activeCompleted
-    ? currentCompanyOpenPct
-    : Math.min(100, currentCompanyOpenPct + activeQuest.boostPct);
+  const projectedPieces =
+    activeCompanyEntry && !activeCompleted
+      ? computeCompanyPieces(
+          activeCompanyEntry,
+          (boostsByTicker[activeQuest.ticker] || 0) + activeQuest.boostPct
+        )
+      : activePieces;
+  const projectedUnlockScore = projectedPieces ? projectedPieces.trueUnlockScore : currentUnlockScore;
 
   const draftCheck = validateContributionDraft(
     refInput || activeQuest.deliverable,
@@ -141,10 +156,10 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-divider)] pb-5 lg:flex-row lg:items-end">
         <div>
           <h2 className="text-[23px] sm:text-[28px]">
-            The S&amp;P 500 Race to 100% Open
+            The S&amp;P 500 Race to 100% Open—Adjusted for Last-Mile IP Stickiness
           </h2>
-          <p className="mt-1.5 text-[14.5px] leading-[1.52] text-[var(--ink-body)]">
-            Every company is broken into concrete, bite-sized pieces anyone can help unlock: matching an existing free tool, shipping one brand-free code module, spotting an expired 20-year patent, or pricing off-the-shelf local shop gear.
+          <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[var(--ink-body)]">
+            Being 65% open in software means nothing if the last 35% is an impenetrable music-label contract or a beloved 95-year character universe. We score every company by multiplying its open software by how penetrable its remaining wall actually is—putting true <strong className="font-semibold text-[var(--ink-primary)]">Paper Moats</strong> at #1.
           </p>
         </div>
 
@@ -162,15 +177,15 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
       <div className="mt-5 rounded-[14px] border border-[var(--line-divider)] subtle-band p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
-            Overall progress across all 500 U.S. public companies: {globalScore.avgOpenPct}% of 100% open
+            Why 70% code-open is a trap unless the last 30% is penetrable
           </h3>
           <span className="font-mono text-[12.5px] font-semibold tabular-nums text-[var(--blue-deep)]">
-            {globalScore.unlockedPieces.toLocaleString()} / {globalScore.totalPieces.toLocaleString()} pieces open
+            {moatBreakdown.paperMoats + moatBreakdown.localCrewMoats} of 500 companies penetrable without IP deals
           </span>
         </div>
 
         <p className="mt-1 text-[13.5px] text-[var(--ink-body)]">
-          Across all 500 companies, {globalScore.avgOpenPct}% of workflows are already automated by free open-source tools today, leaving {globalScore.avgSoftwarePct}% in missing software modules and {globalScore.avgHardwarePct}% in local equipment and patent guides to reach 100%.
+          Across the S&amp;P 500, {moatBreakdown.paperMoats} companies are pure Paper Moats held together by CSV and workflow switching habits, {moatBreakdown.localCrewMoats} are local equipment businesses with expired 20-year patents, {moatBreakdown.regulatedOrHabit} sit behind government charters or retail shelf habits, and {moatBreakdown.ipOrPhysicsFortresses} are guarded by exclusive catalog contracts, beloved characters, two-sided networks, or active 20-year physics patents.
         </p>
 
         <div
@@ -178,22 +193,18 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
           className="mt-3.5 flex h-4 w-full overflow-hidden rounded-[7px] border border-[var(--line-divider)] bg-[var(--bg-surface)]"
         >
           <div
-            style={{
-              width: `${globalScore.avgOpenPct}%`,
-              background: 'var(--bar-open-gradient)'
-            }}
-            className="transition-all duration-300 ease-out"
+            style={{ width: `${moatBreakdown.paperPct}%`, background: 'var(--bar-open-gradient)' }}
           />
           <div
-            style={{
-              width: `${globalScore.avgSoftwarePct}%`,
-              background: 'var(--bar-build-gradient)'
-            }}
-            className="transition-all duration-300 ease-out"
+            style={{ width: `${moatBreakdown.localPct}%` }}
+            className="bg-[var(--sky-series)] opacity-75"
           />
           <div
-            style={{ width: `${globalScore.avgHardwarePct}%` }}
-            className="bg-[var(--line-control)] opacity-35 transition-all duration-300 ease-out"
+            style={{ width: `${moatBreakdown.regPct}%` }}
+            className="bg-[var(--lilac-mid)] opacity-65"
+          />
+          <div
+            style={{ width: `${moatBreakdown.fortressPct}%`, background: 'var(--bar-build-gradient)' }}
           />
         </div>
 
@@ -201,72 +212,106 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
           <table className="w-full border-collapse text-left text-[12.5px]">
             <thead>
               <tr className="border-b border-[var(--line-divider)] text-[var(--ink-muted)]">
-                <th className="py-1.5 pr-3 font-medium">Stage to 100%</th>
-                <th className="py-1.5 px-3 font-medium">How the community unlocks it</th>
-                <th className="py-1.5 pl-3 text-right font-medium">Share of S&amp;P 500</th>
+                <th className="py-1.5 pr-3 font-medium">Last-mile stickiness tier</th>
+                <th className="py-1.5 px-3 font-medium">Examples &amp; how it erodes</th>
+                <th className="py-1.5 pl-3 text-right font-medium">Companies</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--line-divider)] tabular-nums">
               <tr>
                 <td className="py-1.5 pr-3 font-semibold text-[var(--blue-deep)]">
-                  Already automated &amp; open
+                  1. Paper moats (12–28/100 lock)
                 </td>
                 <td className="py-1.5 px-3 text-[var(--ink-body)]">
-                  Free MIT/Apache-2.0 software and expired public-domain patents ready today
+                  Intuit, Paychex, ADP, Tyler Tech, Workday, Salesforce — zero beloved IP; 1-click CSV export + free code hits 100%
                 </td>
                 <td className="py-1.5 pl-3 text-right font-semibold text-[var(--blue-deep)]">
-                  {globalScore.avgOpenPct}%
+                  {moatBreakdown.paperMoats} ({moatBreakdown.paperPct}%)
                 </td>
               </tr>
               <tr>
-                <td className="py-1.5 pr-3 font-semibold text-[var(--rose-deep)]">
-                  Missing software modules
+                <td className="py-1.5 pr-3 font-semibold text-[var(--blue-deep)]">
+                  2. Expired patents &amp; local gear (28–45/100)
                 </td>
                 <td className="py-1.5 px-3 text-[var(--ink-body)]">
-                  Link existing free tools or ship small brand-free code modules with tests
+                  Sysco, Fastenal, John Deere pre-2006 fleet — 4–5 person local crews unlock county by county
                 </td>
-                <td className="py-1.5 pl-3 text-right font-semibold text-[var(--rose-deep)]">
-                  {globalScore.avgSoftwarePct}%
+                <td className="py-1.5 pl-3 text-right font-semibold text-[var(--blue-deep)]">
+                  {moatBreakdown.localCrewMoats} ({moatBreakdown.localPct}%)
                 </td>
               </tr>
               <tr>
                 <td className="py-1.5 pr-3 font-semibold text-[var(--ink-primary)]">
-                  Local gear &amp; patent guides
+                  3. Charters &amp; shelf habits (46–74/100)
                 </td>
                 <td className="py-1.5 px-3 text-[var(--ink-body)]">
-                  Log expired 20-year patents and price off-the-shelf equipment for 4–5 person crews
+                  Moody’s SEC bond stamp, utilities, consumer staples — code is easy, charters or shelf space guard the final mile
                 </td>
                 <td className="py-1.5 pl-3 text-right font-semibold text-[var(--ink-primary)]">
-                  {globalScore.avgHardwarePct}%
+                  {moatBreakdown.regulatedOrHabit} ({moatBreakdown.regPct}%)
+                </td>
+              </tr>
+              <tr>
+                <td className="py-1.5 pr-3 font-semibold text-[var(--rose-deep)]">
+                  4. IP deals, character love &amp; physics (75–95/100)
+                </td>
+                <td className="py-1.5 px-3 text-[var(--ink-body)]">
+                  Spotify music deals, Disney characters, Visa network, Lilly drug patents — immune to code clones; erodes only via better open experiences or patent expiry
+                </td>
+                <td className="py-1.5 pl-3 text-right font-semibold text-[var(--rose-deep)]">
+                  {moatBreakdown.ipOrPhysicsFortresses} ({moatBreakdown.fortressPct}%)
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--line-divider)] pt-3.5">
-          <span className="text-[12.5px] font-semibold text-[var(--ink-primary)]">
-            Closest to 100% right now:
-          </span>
-          {topClimbers.map((c, idx) => {
-            const pct = Math.min(100, c.moatSplit.alreadyOpenPct + (boostsByTicker[c.ticker] || 0));
-            return (
-              <button
-                key={c.ticker}
-                type="button"
-                onClick={() => onSelectCompany(c.ticker)}
-                className="min-h-9 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-2.5 py-1 text-[12px] font-medium tabular-nums text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
-              >
-                <span className="font-mono text-[11px] font-semibold text-[var(--blue-deep)]">
-                  #{idx + 1}
-                </span>
-                <span>{c.ticker}</span>
-                <span className="rounded-[5px] bg-[var(--bg-sky-soft)] px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[var(--blue-deep)]">
-                  {pct}%
-                </span>
-              </button>
-            );
-          })}
+        <div className="mt-4 grid grid-cols-1 gap-3 border-t border-[var(--line-divider)] pt-3.5 lg:grid-cols-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[12px] font-semibold text-[var(--blue-deep)]">
+              Top Paper Moats (#1 targets):
+            </span>
+            {topPaperMoats.map((c, idx) => {
+              const p = computeCompanyPieces(c, boostsByTicker[c.ticker] || 0);
+              return (
+                <button
+                  key={c.ticker}
+                  type="button"
+                  onClick={() => onSelectCompany(c.ticker)}
+                  className="min-h-9 inline-flex items-center gap-1 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11.5px] font-medium tabular-nums text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  <span className="font-mono text-[11px] font-semibold text-[var(--blue-deep)]">
+                    #{idx + 1} {c.ticker}
+                  </span>
+                  <span className="text-[var(--ink-muted)]">{p.trueUnlockScore}/100</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[12px] font-semibold text-[var(--rose-deep)]">
+              70% Open IP Traps (inspect why):
+            </span>
+            {famousIpTraps.map((c) => {
+              const p = computeCompanyPieces(c, boostsByTicker[c.ticker] || 0);
+              return (
+                <button
+                  key={c.ticker}
+                  type="button"
+                  onClick={() => onSelectCompany(c.ticker)}
+                  className="min-h-9 inline-flex items-center gap-1 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11.5px] font-medium tabular-nums text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  <span className="font-mono text-[11px] font-semibold text-[var(--rose-deep)]">
+                    {c.ticker}
+                  </span>
+                  <span className="text-[var(--ink-muted)]">
+                    {p.alreadyOpenPct}% code, {p.stickinessScore} lock
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
 
@@ -274,10 +319,10 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
         <div className="flex flex-col gap-3">
           <div>
             <h3 className="text-[18px] font-semibold text-[var(--ink-primary)]">
-              Pick a concrete piece to push a company closer to 100%
+              Pick a concrete piece on a low-stickiness target to push it toward 100%
             </h3>
             <p className="mt-0.5 text-[13.5px] text-[var(--ink-body)]">
-              Filter by what you know—no GPU cluster or computer-hour math required.
+              We focus community effort where open code, 1-click data exporters, expired patents, and local shop gear genuinely break the lock-in.
             </p>
           </div>
 
@@ -316,8 +361,11 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
           <div className="space-y-2.5" role="listbox" aria-label="Open company quests">
             {visibleQuests.map((q) => {
               const entry = entries.find((e) => e.ticker === q.ticker);
-              const basePct = entry ? entry.moatSplit.alreadyOpenPct : 55;
-              const nowPct = Math.min(100, basePct + (boostsByTicker[q.ticker] || 0));
+              const pNow = entry ? computeCompanyPieces(entry, boostsByTicker[q.ticker] || 0) : null;
+              const pNext =
+                entry && !completedQuestIds.includes(q.id)
+                  ? computeCompanyPieces(entry, (boostsByTicker[q.ticker] || 0) + q.boostPct)
+                  : pNow;
               const done = completedQuestIds.includes(q.id);
               const selected = activeQuest.id === q.id;
               const meta = QUEST_TRACKS[q.track];
@@ -357,7 +405,9 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                           : 'bg-[var(--bg-surface)] text-[var(--blue-deep)]'
                       )}
                     >
-                      {done ? `Unlocked (${nowPct}%)` : `${nowPct}% -> ${Math.min(100, nowPct + q.boostPct)}% (+${q.boostPct}%)`}
+                      {done
+                        ? `Unlocked (${pNow?.trueUnlockScore ?? 80}/100)`
+                        : `Unlock ${pNow?.trueUnlockScore ?? 75} -> ${pNext?.trueUnlockScore ?? 82}`}
                     </span>
                   </div>
 
@@ -390,12 +440,12 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
             <div className="mt-3 rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-3">
               <div className="flex items-center justify-between text-[12.5px] font-medium tabular-nums">
                 <span className="text-[var(--ink-body)]">
-                  {activeQuest.companyName} completion bar
+                  True 100% Unlock Score ({activePieces?.stickinessScore ?? 15}/100 IP stickiness)
                 </span>
                 <span className="font-semibold text-[var(--blue-deep)]">
                   {activeCompleted
-                    ? `${currentCompanyOpenPct}% / 100% (includes your +${activeQuest.boostPct}%)`
-                    : `${currentCompanyOpenPct}% now -> ${projectedOpenPct}% after this piece`}
+                    ? `${currentUnlockScore} / 100`
+                    : `${currentUnlockScore} -> ${projectedUnlockScore} / 100`}
                 </span>
               </div>
               <div
@@ -404,7 +454,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
               >
                 <div
                   style={{
-                    width: `${currentCompanyOpenPct}%`,
+                    width: `${currentUnlockScore}%`,
                     background: 'var(--bar-open-gradient)'
                   }}
                   className="transition-all duration-300 ease-out"
@@ -412,7 +462,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                 {!activeCompleted && (
                   <div
                     style={{
-                      width: `${Math.max(0, projectedOpenPct - currentCompanyOpenPct)}%`,
+                      width: `${Math.max(0, projectedUnlockScore - currentUnlockScore)}%`,
                       background: 'var(--bar-build-gradient)'
                     }}
                     className="transition-all duration-300 ease-out"
@@ -424,7 +474,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                 {activeQuest.deliverable}
               </p>
               <p className="mt-1 text-[12px] text-[var(--ink-muted)]">
-                <strong className="font-medium text-[var(--ink-primary)]">Done when:</strong>{' '}
+                <strong className="font-medium text-[var(--ink-primary)]">Why it breaks the moat:</strong>{' '}
                 {activeQuest.acceptanceCheck}
               </p>
             </div>
@@ -493,7 +543,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                     type="text"
                     value={refInput}
                     onChange={(e) => setRefInput(e.target.value)}
-                    placeholder="e.g. https://github.com/org/open-module or US6128574A"
+                    placeholder="e.g. https://github.com/org/open-importer or US6128574A"
                     className="min-h-11 w-full rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3 text-[13px] text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)]"
                   />
                 </div>
@@ -537,7 +587,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                     }
                     className="min-h-11 rounded-[10px] bg-[var(--blue-action)] px-4 text-[13px] font-medium text-white transition duration-150 hover:opacity-95 disabled:opacity-45"
                   >
-                    Test +{activeQuest.boostPct}% unlock on leaderboard
+                    Test unlock boost on leaderboard
                   </button>
                 ) : (
                   <button
@@ -545,7 +595,7 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                     onClick={() => onUndoQuestPreview(activeQuest)}
                     className="min-h-11 rounded-[10px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-4 text-[13px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
                   >
-                    Undo +{activeQuest.boostPct}% preview
+                    Undo preview boost
                   </button>
                 )}
 

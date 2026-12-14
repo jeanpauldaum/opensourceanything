@@ -24,6 +24,35 @@ export interface MoatSplit {
   hardAtomsAndPatentsPct: number;
 }
 
+export type StickinessBarrierType =
+  | 'WORKFLOW_SWITCHING_FRICTION'
+  | 'EXPIRED_PATENTS_LOCAL_FLEET'
+  | 'BRAND_HABIT_DISTRIBUTION'
+  | 'REGULATORY_CHARTER_GATE'
+  | 'TWO_SIDED_NETWORK_DEFAULT'
+  | 'EXCLUSIVE_LICENSES_CATALOG'
+  | 'CULTURAL_IP_CHARACTER_LOVE'
+  | 'ACTIVE_PATENTS_EXTREME_PHYSICS';
+
+export type ErosionHorizon =
+  | 'NOW_WITH_CODE_AND_IMPORT'
+  | '1_3_YR_LOCAL_CREW_ROLLOUT'
+  | '3_7_YR_BETTER_EXPERIENCE'
+  | 'HARD_PATENT_OR_TREATY_WALL';
+
+export interface LastMileStickiness {
+  barrierType: StickinessBarrierType;
+  /** 0..100 score of how impenetrable the remaining non-open slice is (0 = paper wall, 100 = impenetrable fortress) */
+  stickinessScore: number;
+  /** Short plain-English name of what guards the remaining %, e.g. "Major-label music contracts" or "CSV & workflow habits" */
+  barrierHeadline: string;
+  /** Plain-English explanation of why code alone does or doesn't break it, and what erodes it over time */
+  erosionMechanism: string;
+  erosionHorizon: ErosionHorizon;
+  /** 0..100 multiplicative score of realistic unlockability once bottlenecked by last-mile stickiness */
+  trueUnlockScore: number;
+}
+
 export interface SP500IndexEntry {
   ticker: string;
   legalName: string;
@@ -36,6 +65,7 @@ export interface SP500IndexEntry {
   operatingMarginPct: number;
   estimatedAnnualRentBillions: number;
   moatSplit: MoatSplit;
+  lastMileStickiness?: LastMileStickiness;
   /** Estimated consumer RTX 4090-class local GPU hours to clean-room specify, build & verify missing software/automation stack */
   homeGpuHoursToReplicate: number;
   electricityCostUsd: number;

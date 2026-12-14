@@ -14,6 +14,14 @@
     "cleanRoomGapPct": 33,
     "hardAtomsAndPatentsPct": 33
   },
+  "lastMileStickiness": {
+    "barrierType": "EXPIRED_PATENTS_LOCAL_FLEET",
+    "stickinessScore": 36,
+    "barrierHeadline": "Dealer ECU pairing + post-2015 patents",
+    "erosionMechanism": "1996–2005 GPS autosteer & mechanical planter patents expired into the public domain, allowing 4-person county shops to retrofit older tractors today.",
+    "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
+    "trueUnlockScore": 45
+  },
   "homeGpuHoursToReplicate": 6400,
   "electricityCostUsd": 358,
   "isPhysicalHeavy": true,

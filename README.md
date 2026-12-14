@@ -16,13 +16,17 @@ If you ran an independent clinic, a machine shop, a family farm, or a regional f
 
 That wall is gone.
 
-Across the S&P 500—**$54.38 trillion** in market value—public financial filings point to roughly **$2.20 trillion a year** in recurring software fees, dealer lock-in, and middleman markups. When you rank all 500 companies by how much of their work is already automated by free open-source tools today:
+Across the S&P 500—**$54.38 trillion** in market value—public financial filings point to roughly **$2.20 trillion a year** in recurring software fees, dealer lock-in, and middleman markups.
 
-- **42.1% of the S&P 500 is already open today** (`3,019` of `6,691` concrete business pieces covered by permissive `PostgreSQL`, `Linux`, `Moov ACH`, `OR-Tools`, `ROS2`, `FreeCAD`, and `AgOpenGPS`).
-- **Top software incumbents are already 62%–67% open** (`#1 Trimble` at `67%`, `#2 PTC` at `67%`, `#3 Synopsys` at `66%`, `#10 Microsoft` at `64%`, `#20 Salesforce` at `62%`), leaving just **4 to 5 missing pieces** to push them to **100% open**.
-- **Even physical industries open up** once 20-year patents expire into the public domain and pair with off-the-shelf sensors, open robotics, and a four-to-five-person local crew.
+### Why "70% Code-Open" Is a Trap Without a Last-Mile Stickiness Test
 
-OpenSourceAnything (`osa`) turns the S&P 500 into a public completion game toward **100% open**—ranking every company from highest-automated down and breaking the rest into bite-sized pieces anyone can help unlock.
+Measuring raw software openness alone lies to you:
+
+- **Spotify (`SPOT`)** is **65% open-sourceable in code**—audio players, codecs, and playlist databases are commodity software. Yet its remaining slice is guarded by **exclusive major-label master recording contracts** (`89/100` stickiness). Clone 100% of the app tomorrow and you still have an empty jukebox (`21/100` True Unlock Score, **Rank #378**).
+- **Walt Disney (`DIS`)** runs on commodity streaming and ticketing software, yet its remaining slice is **95 years of beloved characters and human nostalgia** (`88/100` stickiness, **Rank #428**). Cloning code touches 0% of that bond; it erodes over **3–7+ years** only as open creator tools deliver a dramatically better, more personal entertainment experience.
+- **Paper Moats (`#1 Intuit`, `#2 GoDaddy`, `#3 Paychex`, `#4 Tyler Tech`, `#10 Workday`, `#11 Salesforce`, `#14 ADP`)** combine **54%–66% existing open-source coverage** with **near-zero IP stickiness (`12–19/100`)**. Nobody has childhood affection for tax forms or HR portals, and IRS tax brackets are public law. Their last 30% is held together purely by **CSV export & workflow switching friction**—meaning a 1-click open data importer plus free modules genuinely pushes them to **100% open**.
+
+OpenSourceAnything (`osa`) ranks all 500 U.S. public companies by their **True 100% Unlock Score**—combining technical openness with how penetrable the remaining IP, contract, network, or patent wall actually is—and breaks every penetrable target into bite-sized quests anyone can help finish.
 
 ---
 

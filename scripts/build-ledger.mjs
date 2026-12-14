@@ -714,15 +714,510 @@ const FLAGSHIP_OVERRIDES = {
   }
 };
 
+const STICKINESS_TICKER_OVERRIDES = {
+  INTU: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 12,
+    barrierHeadline: 'Tax form & CSV export habits',
+    erosionMechanism: 'IRS & state tax brackets are public law and zero customers have emotional love for tax software; 1-click prior-year return & ledger importers dissolve the lock-in immediately.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 66,
+    gapOverride: 28
+  },
+  PAYX: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 13,
+    barrierHeadline: 'Small-business payroll CSV habits',
+    erosionMechanism: 'Federal & state withholding tables and 94-byte NACHA bank files are public specifications; open migration scripts replace per-employee tolls cleanly.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 62,
+    gapOverride: 30
+  },
+  ADP: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 15,
+    barrierHeadline: 'HR & paycheck switching inertia',
+    erosionMechanism: 'IRS Publication 15-T tax math is public law with zero copyright or character IP; open W-2/ACH importers unlock the remaining workflow gap.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT'
+  },
+  TYL: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 15,
+    barrierHeadline: 'County & city municipal form inertia',
+    erosionMechanism: 'Public-sector permitting, court dockets, and property tax ledgers run on public statutes; open-source civic schemas eliminate single-vendor lock-in.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 63,
+    gapOverride: 29
+  },
+  GDDY: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 14,
+    barrierHeadline: 'DNS dashboard & hosting renewal inertia',
+    erosionMechanism: 'Domain transfers (EPP auth codes), Let’s Encrypt TLS, and static/VPS hosting are 100% open standards with zero proprietary IP lock.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 65,
+    gapOverride: 29
+  },
+  IT: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 16,
+    barrierHeadline: 'Procurement benchmark habit',
+    erosionMechanism: 'Vendor comparison matrices and public benchmark telemetry can be compiled openly from public filings, GitHub activity, and verified buyer surveys.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 61,
+    gapOverride: 30
+  },
+  WDAY: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 18,
+    barrierHeadline: 'HR & general-ledger schema migration',
+    erosionMechanism: 'Zero beloved IP—employees actively dislike legacy HR portals. Automated schema migrators + open double-entry accounting unlock switching.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 61,
+    gapOverride: 30
+  },
+  CRM: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 19,
+    barrierHeadline: 'Custom CRM fields & consultant inertia',
+    erosionMechanism: 'No exclusive content or active patents—only custom relational schemas and webhook glue that an open Postgres importer + state machine replaces.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT'
+  },
+  NOW: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 19,
+    barrierHeadline: 'IT ticket & approval workflow scripts',
+    erosionMechanism: 'Internal help-desk queues and RBAC forms have zero consumer brand attachment; open workflow engines + ticket importers break the seat toll.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 61,
+    gapOverride: 30
+  },
+  HUBS: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 17,
+    barrierHeadline: 'Email sequence & CRM contact export',
+    erosionMechanism: 'SMTP/IMAP, contact graphs, and landing pages run on open web standards; 1-click contact & sequence importers remove switching cost.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT',
+    openOverride: 63,
+    gapOverride: 29
+  },
+  PTC: {
+    barrierType: 'WORKFLOW_SWITCHING_FRICTION',
+    stickinessScore: 24,
+    barrierHeadline: 'Native parametric CAD file history',
+    erosionMechanism: 'ISO 10303-242 (STEP AP242) and open geometric constraint solvers (FreeCAD/SolveSpace) steadily erode proprietary CAD file-format lock-in.',
+    erosionHorizon: 'NOW_WITH_CODE_AND_IMPORT'
+  },
+  TRMB: {
+    barrierType: 'EXPIRED_PATENTS_LOCAL_FLEET',
+    stickinessScore: 27,
+    barrierHeadline: 'Jobsite GNSS hardware + file formats',
+    erosionMechanism: 'Foundational RTK-GPS patents expired and RTCM 3.3 correction streams are open standards, letting $1,200 off-the-shelf receivers replace closed kits.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  SYY: {
+    barrierType: 'EXPIRED_PATENTS_LOCAL_FLEET',
+    stickinessScore: 31,
+    barrierHeadline: 'Regional cold-storage trucks & depot',
+    erosionMechanism: 'Zero exclusive IP—moat is local freezer warehouse density, which a 5-person crew with $221k of off-the-shelf cold gear + open routing can match regionally.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  FAST: {
+    barrierType: 'EXPIRED_PATENTS_LOCAL_FLEET',
+    stickinessScore: 28,
+    barrierHeadline: 'Shop-floor fastener vending & vans',
+    erosionMechanism: 'Standard ANSI/ISO bolts and industrial supplies carry zero IP lock; open weight-scale bins + local courier vans replicate replenishment.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  GWW: {
+    barrierType: 'EXPIRED_PATENTS_LOCAL_FLEET',
+    stickinessScore: 29,
+    barrierHeadline: 'MRO catalog & regional parts warehouse',
+    erosionMechanism: 'Off-the-shelf industrial maintenance parts can be pooled across regional co-op warehouses using open barcode & part cross-reference catalogs.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  DE: {
+    barrierType: 'EXPIRED_PATENTS_LOCAL_FLEET',
+    stickinessScore: 36,
+    barrierHeadline: 'Dealer ECU pairing + post-2015 patents',
+    erosionMechanism: '1996–2005 GPS autosteer & mechanical planter patents expired into the public domain, allowing 4-person county shops to retrofit older tractors today.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  MCO: {
+    barrierType: 'REGULATORY_CHARTER_GATE',
+    stickinessScore: 58,
+    barrierHeadline: 'SEC NRSRO bond-rating charter mandate',
+    erosionMechanism: '100% of the credit math can be open-sourced from SEC XBRL filings today, but institutional bond funds face statutory mandates requiring a chartered stamp.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL'
+  },
+  SPGI: {
+    barrierType: 'REGULATORY_CHARTER_GATE',
+    stickinessScore: 60,
+    barrierHeadline: 'NRSRO credit mandate & index licensing',
+    erosionMechanism: 'Underlying balance-sheet data is public on SEC EDGAR, but institutional fund benchmarks and bond charters legally reference licensed tickers.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL'
+  },
+  FICO: {
+    barrierType: 'REGULATORY_CHARTER_GATE',
+    stickinessScore: 64,
+    barrierHeadline: 'Fannie/Freddie mortgage score mandate',
+    erosionMechanism: 'Logistic credit-default math is trivial to write openly, yet federal mortgage underwriting rules historically hard-coded FICO thresholds.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL'
+  },
+  VRSN: {
+    barrierType: 'REGULATORY_CHARTER_GATE',
+    stickinessScore: 78,
+    barrierHeadline: 'Exclusive ICANN .com registry contract',
+    erosionMechanism: 'Running an authoritative DNS root takes commodity open-source BIND/NSD code, but VeriSign holds the exclusive federal/ICANN .com charter.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL'
+  },
+  V: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 81,
+    barrierHeadline: 'Global merchant + cardholder reward loop',
+    erosionMechanism: 'Ledger clearing software is simple, but billions of cardholders and merchants sit on both sides; erodes via instant public bank rails (FedNow / Pix / open ACH).',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  MA: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 81,
+    barrierHeadline: 'Two-sided merchant & issuing bank rail',
+    erosionMechanism: 'Software clearing is commodity, but bank reward loops keep consumers locked in until zero-fee instant account-to-account checkout offers instant merchant discounts.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  MSFT: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 54,
+    barrierHeadline: 'Enterprise Active Directory & .xlsx habits',
+    erosionMechanism: 'Linux, PostgreSQL, Keycloak, and LibreOffice/Collabora already cover the core stack, though enterprise Excel macro & AD fleet inertia takes staged rollout.',
+    erosionHorizon: '1_3_YR_LOCAL_CREW_ROLLOUT'
+  },
+  AAPL: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 82,
+    barrierHeadline: 'iOS App Store gate & custom silicon fab',
+    erosionMechanism: 'Locked hardware bootloaders, iMessage social graph, and TSMC 3nm silicon make drop-in software replacement impossible without open hardware adoption.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  GOOGL: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 76,
+    barrierHeadline: 'Default browser placement & YouTube creators',
+    erosionMechanism: 'Local AI answer engines bypass search ads quickly, while YouTube’s creator archive remains sticky via two-sided audience & ad-revenue sharing.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  META: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 79,
+    barrierHeadline: '3-billion-person social & ad graph',
+    erosionMechanism: 'Cloning a photo feed takes hours, but moving everyone’s friends at once requires open social protocols (ActivityPub/ATProto) + better ad-free user control.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  SPOT: {
+    barrierType: 'EXCLUSIVE_LICENSES_CATALOG',
+    stickinessScore: 89,
+    barrierHeadline: 'Major-label master music recording deals',
+    erosionMechanism: '65% of the streaming player & recommendation code is easy to open-source, but Universal, Sony & Warner control the music catalog—erodes only via direct artist-to-fan rails & open AI music experiences.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  LYV: {
+    barrierType: 'EXCLUSIVE_LICENSES_CATALOG',
+    stickinessScore: 86,
+    barrierHeadline: 'Exclusive stadium & amphitheater venue leases',
+    erosionMechanism: 'Ticketing software is trivial to build openly, but exclusive 10-year venue contracts lock major tours until antitrust enforcement or independent venue coalitions break exclusivity.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL'
+  },
+  NFLX: {
+    barrierType: 'EXCLUSIVE_LICENSES_CATALOG',
+    stickinessScore: 79,
+    barrierHeadline: 'Exclusive streaming catalog & studio slate',
+    erosionMechanism: 'Video player & CDN code are commodity open source, but proprietary show libraries keep subscribers until open AI filmmaking empowers independent studios.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  DIS: {
+    barrierType: 'CULTURAL_IP_CHARACTER_LOVE',
+    stickinessScore: 88,
+    barrierHeadline: 'Beloved 95-year characters & theme parks',
+    erosionMechanism: 'Humans love Mickey, Marvel, Pixar & Star Wars—cloning Disney+ code unlocks 0% of that bond. Erodes slowly over 3–7+ years only as open creator tools deliver more compelling interactive entertainment.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE',
+    openOverride: 44,
+    gapOverride: 22
+  },
+  WBD: {
+    barrierType: 'CULTURAL_IP_CHARACTER_LOVE',
+    stickinessScore: 83,
+    barrierHeadline: 'HBO, DC & Harry Potter franchise copyrights',
+    erosionMechanism: 'Streaming code is 100% open-sourceable, but multi-decade emotional attachment to prestige franchises only erodes when open creators build better worlds.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  EA: {
+    barrierType: 'CULTURAL_IP_CHARACTER_LOVE',
+    stickinessScore: 84,
+    barrierHeadline: 'Exclusive NFL/FIFA/FC sports league licenses',
+    erosionMechanism: 'Open game engines (Godot) exist today, but official pro-league team & roster trademarks lock sports fans unless open modding + superior gameplay win players over.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  TTWO: {
+    barrierType: 'CULTURAL_IP_CHARACTER_LOVE',
+    stickinessScore: 86,
+    barrierHeadline: 'GTA & 2K cultural franchise gravity',
+    erosionMechanism: 'Multiplayer servers and physics engines are buildable, but cultural event franchises hold players until local AI world-models generate richer playable worlds.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  NVDA: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 91,
+    barrierHeadline: 'TSMC leading-edge silicon + CUDA ecosystem',
+    erosionMechanism: 'Open compilers (Triton/MLIR/ROCm) erode CUDA software lock-in, while physical 3nm reticle-limit GPU lithography remains gated by multi-billion-dollar fabs.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 32,
+    gapOverride: 26
+  },
+  AMD: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 86,
+    barrierHeadline: 'x86/GPU chiplet lithography & foundry physics',
+    erosionMechanism: 'Open-source RISC-V cores challenge instruction-set licensing over time, but leading-edge silicon wafer fabrication requires extreme EUV fab capex.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 34,
+    gapOverride: 26
+  },
+  LRCX: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 92,
+    barrierHeadline: 'Atomic wafer plasma-etch physics & active patents',
+    erosionMechanism: 'Control software is a small fraction of value; sub-nanometer vacuum plasma chambers sit behind active utility patents and extreme cleanroom physics.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 26,
+    gapOverride: 20
+  },
+  AMAT: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 92,
+    barrierHeadline: 'Wafer deposition physics & active fab patents',
+    erosionMechanism: 'Sub-nanometer thin-film semiconductor equipment is locked behind active utility patents and extreme materials engineering.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 26,
+    gapOverride: 20
+  },
+  KLAC: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 91,
+    barrierHeadline: 'Optical wafer defect metrology physics & patents',
+    erosionMechanism: 'Deep-UV laser inspection optics for leading-edge fabs require proprietary precision optics and active patent portfolios.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 28,
+    gapOverride: 22
+  },
+  SNPS: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 68,
+    barrierHeadline: 'Foundry-certified PDK chip sign-off rules',
+    erosionMechanism: 'OpenROAD and Yosys prove open chip synthesis works on older nodes, but TSMC/Samsung 2nm–5nm sign-off rules remain tied to certified EDA contracts.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  CDNS: {
+    barrierType: 'TWO_SIDED_NETWORK_DEFAULT',
+    stickinessScore: 68,
+    barrierHeadline: 'Foundry-certified analog/digital PDK sign-off',
+    erosionMechanism: 'Open-source EDA tools cover mature nodes, while leading-edge foundry PDK certification creates a sticky two-sided gate.',
+    erosionHorizon: '3_7_YR_BETTER_EXPERIENCE'
+  },
+  LLY: {
+    barrierType: 'ACTIVE_PATENTS_EXTREME_PHYSICS',
+    stickinessScore: 94,
+    barrierHeadline: 'Active 20-year drug patents & FDA clinical trials',
+    erosionMechanism: 'Protected by composition-of-matter patents and billion-dollar Phase III trials; completely off-limits until statutory patent expiration dates unlock generic biosynthesis.',
+    erosionHorizon: 'HARD_PATENT_OR_TREATY_WALL',
+    openOverride: 20,
+    gapOverride: 16
+  }
+};
+
+function classifyLastMileStickiness(ticker, sector, subIndustry, alreadyOpenPct, cleanRoomGapPct, r5) {
+  const ov = STICKINESS_TICKER_OVERRIDES[ticker];
+  if (ov) {
+    const oPct = ov.openOverride ?? alreadyOpenPct;
+    const gPct = ov.gapOverride ?? cleanRoomGapPct;
+    const rawTech = oPct + gPct * 0.85;
+    const penalty = Math.pow(ov.stickinessScore / 100, 1.15) * 0.88;
+    const trueUnlockScore = Math.max(8, Math.min(96, Math.round(rawTech * (1 - penalty))));
+    return {
+      openOverride: ov.openOverride,
+      gapOverride: ov.gapOverride,
+      stickiness: {
+        barrierType: ov.barrierType,
+        stickinessScore: ov.stickinessScore,
+        barrierHeadline: ov.barrierHeadline,
+        erosionMechanism: ov.erosionMechanism,
+        erosionHorizon: ov.erosionHorizon,
+        trueUnlockScore
+      }
+    };
+  }
+
+  let barrierType = 'EXPIRED_PATENTS_LOCAL_FLEET';
+  let baseRange = [32, 46];
+  let barrierHeadline = 'Regional equipment & fleet logistics';
+  let erosionMechanism = 'Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.';
+  let erosionHorizon = '1_3_YR_LOCAL_CREW_ROLLOUT';
+  let openClamp = null;
+
+  if (
+    subIndustry === 'Application Software' ||
+    subIndustry === 'IT Consulting & Services' ||
+    subIndustry === 'Human Resource & Employment Services' ||
+    subIndustry === 'Data Processing & Outsourced Services' ||
+    subIndustry === 'Research & Consulting Services' ||
+    subIndustry === 'Advertising' ||
+    subIndustry === 'Insurance Brokers' ||
+    subIndustry === 'Technology Distributors' ||
+    subIndustry === 'Real Estate Services'
+  ) {
+    barrierType = 'WORKFLOW_SWITCHING_FRICTION';
+    baseRange = [15, 27];
+    barrierHeadline = 'CSV export & enterprise workflow habits';
+    erosionMechanism = 'Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.';
+    erosionHorizon = 'NOW_WITH_CODE_AND_IMPORT';
+  } else if (
+    subIndustry === 'Systems Software' ||
+    subIndustry === 'Internet Services & Infrastructure' ||
+    subIndustry === 'Communications Equipment'
+  ) {
+    barrierType = 'WORKFLOW_SWITCHING_FRICTION';
+    baseRange = [24, 38];
+    barrierHeadline = 'IT fleet config & security compliance inertia';
+    erosionMechanism = 'Linux, Postgres, OpenTelemetry, and standard RFC protocols already run underneath; open config migration tools break vendor lock-in.';
+    erosionHorizon = 'NOW_WITH_CODE_AND_IMPORT';
+  } else if (
+    subIndustry === 'Movies & Entertainment' ||
+    subIndustry === 'Interactive Home Entertainment' ||
+    subIndustry === 'Leisure Products'
+  ) {
+    barrierType = 'CULTURAL_IP_CHARACTER_LOVE';
+    baseRange = [78, 89];
+    barrierHeadline = 'Franchise copyrights & audience nostalgia';
+    erosionMechanism = 'Streaming/game code is easy to open-source, but beloved characters & catalog deals hold fans until open AI creator tools deliver a better user experience.';
+    erosionHorizon = '3_7_YR_BETTER_EXPERIENCE';
+  } else if (
+    subIndustry === 'Broadcasting' ||
+    subIndustry === 'Cable & Satellite' ||
+    subIndustry === 'Publishing'
+  ) {
+    barrierType = 'EXCLUSIVE_LICENSES_CATALOG';
+    baseRange = [72, 85];
+    barrierHeadline = 'Exclusive sports, broadcast & catalog rights';
+    erosionMechanism = 'Delivery software is commodity, but multi-year exclusive media & live-sports contracts gate distribution until direct creator/league feeds mature.';
+    erosionHorizon = '3_7_YR_BETTER_EXPERIENCE';
+  } else if (
+    subIndustry === 'Interactive Media & Services' ||
+    subIndustry === 'Transaction & Payment Processing' ||
+    subIndustry === 'Broadline Retail' ||
+    subIndustry === 'Passenger Ground Transportation'
+  ) {
+    barrierType = 'TWO_SIDED_NETWORK_DEFAULT';
+    baseRange = [68, 83];
+    barrierHeadline = 'Two-sided buyer/seller network liquidity';
+    erosionMechanism = 'Platform software is straightforward to replicate, but moving both buyers and sellers requires federated protocols or local merchant cooperatives.';
+    erosionHorizon = '3_7_YR_BETTER_EXPERIENCE';
+  } else if (
+    subIndustry === 'Semiconductors' ||
+    subIndustry === 'Semiconductor Equipment' ||
+    subIndustry === 'Pharmaceuticals' ||
+    subIndustry === 'Biotechnology' ||
+    subIndustry === 'Life Sciences Tools & Services' ||
+    subIndustry === 'Aerospace & Defense'
+  ) {
+    barrierType = 'ACTIVE_PATENTS_EXTREME_PHYSICS';
+    baseRange = [82, 94];
+    barrierHeadline = 'Active 20-year patents & extreme fab/lab capex';
+    erosionMechanism = 'Protected by active utility patents, FDA/FAA certifications, or multi-billion-dollar cleanrooms; off-limits until patent expiry unlocks open generics/hardware.';
+    erosionHorizon = 'HARD_PATENT_OR_TREATY_WALL';
+    openClamp = [22, 38];
+  } else if (
+    sector === 'Utilities' ||
+    subIndustry.includes('Banks') ||
+    subIndustry.includes('Insurance') ||
+    subIndustry === 'Reinsurance' ||
+    subIndustry === 'Financial Exchanges & Data' ||
+    subIndustry === 'Managed Health Care' ||
+    subIndustry === 'Telecom Tower REITs' ||
+    subIndustry.includes('Telecommunication') ||
+    subIndustry === 'Rail Transportation'
+  ) {
+    barrierType = 'REGULATORY_CHARTER_GATE';
+    baseRange = [56, 74];
+    barrierHeadline = 'Statutory charter, spectrum, or capital reserve';
+    erosionMechanism = 'Core software ledgers are open-sourceable today, while regulatory licenses, grid rights-of-way, or statutory capital rules guard the final mile.';
+    erosionHorizon = 'HARD_PATENT_OR_TREATY_WALL';
+  } else if (
+    sector === 'Consumer Staples' ||
+    subIndustry === 'Footwear' ||
+    subIndustry === 'Apparel, Accessories & Luxury' ||
+    subIndustry === 'Restaurants' ||
+    subIndustry === 'Hotels, Resorts & Cruise Lines' ||
+    subIndustry === 'Casinos & Gaming' ||
+    subIndustry === 'Consumer Electronics'
+  ) {
+    barrierType = 'BRAND_HABIT_DISTRIBUTION';
+    baseRange = [46, 65];
+    barrierHeadline = 'Consumer brand habit & retail shelf contracts';
+    erosionMechanism = 'Recipes, POS software, and manufacturing use off-the-shelf tools, but consumer habit and national shelf slotting fees take local co-op quality to displace.';
+    erosionHorizon = '1_3_YR_LOCAL_CREW_ROLLOUT';
+  } else if (sector === 'Energy' || sector === 'Materials') {
+    barrierType = 'ACTIVE_PATENTS_EXTREME_PHYSICS';
+    baseRange = [68, 84];
+    barrierHeadline = 'Mineral reserves, refineries & heavy process plants';
+    erosionMechanism = 'Plant SCADA software can be open-sourced, while mineral acreage, pipelines, and heavy chemical reactors remain physical capital barriers.';
+    erosionHorizon = 'HARD_PATENT_OR_TREATY_WALL';
+  }
+
+  const stickinessScore = Math.round(baseRange[0] + r5 * (baseRange[1] - baseRange[0]));
+  const adjOpen = openClamp
+    ? Math.round(openClamp[0] + r5 * (openClamp[1] - openClamp[0]))
+    : alreadyOpenPct;
+  const rawTech = adjOpen + cleanRoomGapPct * 0.85;
+  const penalty = Math.pow(stickinessScore / 100, 1.15) * 0.88;
+  const trueUnlockScore = Math.max(8, Math.min(96, Math.round(rawTech * (1 - penalty))));
+
+  return {
+    openOverride: openClamp ? adjOpen : undefined,
+    gapOverride: undefined,
+    stickiness: {
+      barrierType,
+      stickinessScore,
+      barrierHeadline,
+      erosionMechanism,
+      erosionHorizon,
+      trueUnlockScore
+    }
+  };
+}
+
 const sp500Index = RAW_CONSTITUENTS.map(([ticker, legalName, sector, subIndustry, cikNum, mcap, rev]) => {
   const prof = SECTOR_PROFILES[sector];
   const r1 = hashFloat(ticker, 1);
   const r2 = hashFloat(ticker, 2);
   const r3 = hashFloat(ticker, 3);
   const r4 = hashFloat(ticker, 4);
+  const r5 = hashFloat(ticker, 6);
 
-  const openPct = Math.round(prof.open[0] + r1 * (prof.open[1] - prof.open[0]));
-  const gapPct = Math.round(prof.gap[0] + r2 * (prof.gap[1] - prof.gap[0]));
+  let openPct = Math.round(prof.open[0] + r1 * (prof.open[1] - prof.open[0]));
+  let gapPct = Math.round(prof.gap[0] + r2 * (prof.gap[1] - prof.gap[0]));
+
+  if (FLAGSHIP_OVERRIDES[ticker]) {
+    openPct = FLAGSHIP_OVERRIDES[ticker].alreadyOpenPct;
+    gapPct = FLAGSHIP_OVERRIDES[ticker].cleanRoomGapPct;
+  }
+
+  const stickinessResult = classifyLastMileStickiness(ticker, sector, subIndustry, openPct, gapPct, r5);
+  if (stickinessResult.openOverride !== undefined && !FLAGSHIP_OVERRIDES[ticker]) {
+    openPct = stickinessResult.openOverride;
+  }
+  if (stickinessResult.gapOverride !== undefined && !FLAGSHIP_OVERRIDES[ticker]) {
+    gapPct = stickinessResult.gapOverride;
+  }
+
   const clampedGap = Math.min(gapPct, 94 - openPct);
   const hardPct = 100 - openPct - clampedGap;
 
@@ -752,6 +1247,7 @@ const sp500Index = RAW_CONSTITUENTS.map(([ticker, legalName, sector, subIndustry
       cleanRoomGapPct: clampedGap,
       hardAtomsAndPatentsPct: hardPct
     },
+    lastMileStickiness: stickinessResult.stickiness,
     homeGpuHoursToReplicate: gpuHours,
     electricityCostUsd: Math.round(((gpuHours * 350) / 1000) * 0.16),
     isPhysicalHeavy: isPhysical,
