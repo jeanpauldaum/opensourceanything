@@ -2,19 +2,43 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    /* Quartr Institutional Research Light Stage Tokens (from taste/quartr) */
+    --q-ground: #fbfcfc;
+    --q-card: #ffffff;
+    --q-clay: #f4f3f0;
+    --q-ash: #eef0f2;
+    --q-dark: #0d0d0e;
+    --q-ink: #111212;
+    --q-ink-soft: rgba(9, 10, 11, 0.65);
+    --q-ink-muted: rgba(9, 10, 11, 0.49);
+    --q-line: rgba(9, 10, 11, 0.12);
+    --q-blue: #3c79a2;
+    --q-amber: #d98200;
+
+    /* Oxide Machined CAD & Compute Stage Tokens (from taste/oxide) */
+    --ox-ground: #0b0e12;
+    --ox-surface: #131519;
+    --ox-panel: #181a1d;
+    --ox-line: #1f2124;
+    --ox-line-strong: #303235;
+    --ox-ink: #dedede;
+    --ox-ink-soft: #a3a4a5;
+    --ox-ink-muted: #818284;
+    --ox-phosphor: #00d892;
+    --ox-phosphor-fill: #002923;
+
+    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-serif: "EB Garamond", Georgia, serif;
+    --font-mono: "IBM Plex Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+    --taste-ease: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #06090f;
-    color: #e2e8f0;
-  }
-
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+    background-color: var(--q-ground);
+    color: var(--q-ink);
+    font-weight: 450;
+    font-variation-settings: "wght" 450;
   }
 
   code, pre, .font-mono {
@@ -22,9 +46,96 @@
   }
 }
 
-.cyber-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
-  background-size: 32px 32px;
+/* Quartr tight 550 display & section weights (never bold 700) */
+.q-head-hero {
+  font-family: var(--font-sans);
+  font-weight: 550;
+  font-variation-settings: "wght" 550;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.q-head {
+  font-family: var(--font-sans);
+  font-weight: 550;
+  font-variation-settings: "wght" 550;
+  letter-spacing: -0.032em;
+}
+
+.q-body {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-variation-settings: "wght" 450;
+  letter-spacing: 0.003em;
+}
+
+/* Oxide book-400 Swiss display & tracked technical mono */
+.ox-display {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-variation-settings: "wght" 400;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.ox-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+}
+
+.ox-fig-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+  color: var(--ox-ink-muted);
+  border: 1px solid var(--ox-line-strong);
+  border-radius: 1px;
+  padding: 1px 6px;
+}
+
+.ox-dot-matrix {
+  background-image: radial-gradient(rgba(222, 222, 222, 0.08) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.ox-btn-phosphor {
+  height: 32px;
+  border-radius: 2px;
+  background-color: #002923;
+  color: #00d892;
+  box-shadow: inset 0 0 0 1px rgba(0, 216, 146, 0.24);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+  transition: background-color 150ms var(--taste-ease), box-shadow 150ms var(--taste-ease);
+}
+
+.ox-btn-phosphor:hover {
+  background-color: #003830;
+  box-shadow: inset 0 0 0 1px rgba(0, 216, 146, 0.48);
+}
+
+.ox-btn-ghost {
+  height: 32px;
+  border-radius: 2px;
+  background-color: #131519;
+  color: #dedede;
+  box-shadow: inset 0 0 0 1px #303235;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.053em;
+  text-transform: uppercase;
+  transition: background-color 150ms var(--taste-ease), box-shadow 150ms var(--taste-ease);
+}
+
+.ox-btn-ghost:hover {
+  background-color: #181a1d;
+  box-shadow: inset 0 0 0 1px #52555a;
 }

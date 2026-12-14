@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { HARDWARE_PROFILES, calculateGpuEquivalence } from '@osa/shared';
-import { Zap, Cpu, DollarSign, Clock } from 'lucide-react';
 import { cn, formatBillions, formatUsd } from '../lib/utils';
 
 interface HomeGpuSimulatorProps {
@@ -11,7 +10,7 @@ interface HomeGpuSimulatorProps {
 }
 
 export const HomeGpuSimulator: React.FC<HomeGpuSimulatorProps> = ({
-  title = 'Home GPU vs. S&P 500 Rent Equivalence Simulator',
+  title = 'Local Open-Weight Solution Economics vs. Incumbent Pricing Power',
   baseGpuHours,
   annualRentBillions,
   compact = false
@@ -28,24 +27,30 @@ export const HomeGpuSimulator: React.FC<HomeGpuSimulatorProps> = ({
         : `${(eq.wallClockDays / 365).toFixed(1)} yrs`;
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/75 p-4 sm:p-5">
+    <section className="rounded-[10px] border border-[rgba(9,10,11,0.12)] bg-[#ffffff] p-5 sm:p-6">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <div className="font-mono text-[11px] uppercase text-cyan-400">LOCAL OPEN-WEIGHT ECONOMICS</div>
-          <h2 className="font-display text-lg font-bold text-balance text-slate-100">{title}</h2>
+          <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[rgba(9,10,11,0.49)]">
+            SOLUTION ECONOMICS // CONSUMER HARDWARE EQUIVALENCE
+          </div>
+          <h2 className="mt-0.5 q-head text-[20px] leading-[1.3] text-balance text-[#111212]">{title}</h2>
         </div>
 
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Select consumer GPU cluster size">
+        <div
+          className="inline-flex flex-wrap gap-1 rounded-[8px] border border-[rgba(9,10,11,0.10)] bg-[#f4f3f0] p-1"
+          role="group"
+          aria-label="Select consumer GPU cluster size"
+        >
           {HARDWARE_PROFILES.map((p) => (
             <button
               key={p.id}
               type="button"
               onClick={() => setProfileId(p.id)}
               className={cn(
-                'rounded-lg border px-2.5 py-1.5 font-mono text-xs transition duration-150',
+                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
                 p.id === profile.id
-                  ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200'
-                  : 'border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                  ? 'bg-[#0d0d0e] text-[#fcfdfd] q-head'
+                  : 'text-[rgba(9,10,11,0.65)] hover:text-[#111212]'
               )}
             >
               {p.shortLabel}
@@ -54,55 +59,55 @@ export const HomeGpuSimulator: React.FC<HomeGpuSimulatorProps> = ({
         </div>
       </div>
 
-      {!compact && <p className="mt-2 text-xs text-pretty text-slate-400">{profile.description}</p>}
+      {!compact && (
+        <p className="mt-2 text-[13.5px] leading-[1.45] text-pretty text-[rgba(9,10,11,0.65)]">
+          {profile.description}
+        </p>
+      )}
 
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <div className="rounded-lg border border-slate-800/90 bg-slate-950/80 p-3">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-            <Clock className="size-3.5 text-cyan-400" />
-            <span>CLEAN-ROOM BUILD TIME</span>
+        <div className="rounded-[6px] border border-[rgba(9,10,11,0.10)] bg-[#f4f3f0] p-3.5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[rgba(9,10,11,0.49)]">
+            CLEAN-ROOM BUILD TIME
           </div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-cyan-300">{timeDisplay}</div>
-          <div className="mt-0.5 font-mono text-[11px] tabular-nums text-slate-500">
+          <div className="mt-1 q-head text-[24px] tabular-nums text-[#111212]">{timeDisplay}</div>
+          <div className="mt-0.5 font-mono text-[11.5px] tabular-nums text-[rgba(9,10,11,0.49)]">
             {baseGpuHours.toLocaleString()} base GPU-hrs
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800/90 bg-slate-950/80 p-3">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-            <Zap className="size-3.5 text-emerald-400" />
-            <span>HOME ELECTRICITY COST</span>
+        <div className="rounded-[6px] border border-[rgba(9,10,11,0.10)] bg-[#f4f3f0] p-3.5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[rgba(9,10,11,0.49)]">
+            ELECTRICITY COST
           </div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-emerald-300">
+          <div className="mt-1 q-head text-[24px] tabular-nums text-[#046c4e]">
             {formatUsd(eq.electricityCostUsd)}
           </div>
-          <div className="mt-0.5 font-mono text-[11px] tabular-nums text-slate-500">
+          <div className="mt-0.5 font-mono text-[11.5px] tabular-nums text-[rgba(9,10,11,0.49)]">
             {eq.totalKwh.toLocaleString()} kWh @ $0.16/kWh
           </div>
         </div>
 
-        <div className="rounded-lg border border-slate-800/90 bg-slate-950/80 p-3">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-            <DollarSign className="size-3.5 text-amber-400" />
-            <span>INCUMBENT ANNUAL RENT</span>
+        <div className="rounded-[6px] border border-[rgba(9,10,11,0.10)] bg-[#f4f3f0] p-3.5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[rgba(9,10,11,0.49)]">
+            INCUMBENT ANNUAL RENT
           </div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-amber-300">
+          <div className="mt-1 q-head text-[24px] tabular-nums text-[#111212]">
             {formatBillions(annualRentBillions)}/yr
           </div>
-          <div className="mt-0.5 font-mono text-[11px] text-slate-500">Pricing power above commodity cost</div>
+          <div className="mt-0.5 text-[12px] text-[rgba(9,10,11,0.49)]">Margin above commodity cost</div>
         </div>
 
-        <div className="rounded-lg border border-slate-800/90 bg-slate-950/80 p-3">
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-            <Cpu className="size-3.5 text-cyan-300" />
-            <span>RENT / ELECTRICITY RATIO</span>
+        <div className="rounded-[6px] border border-[rgba(9,10,11,0.10)] bg-[#eef0f2] p-3.5">
+          <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#3c79a2]">
+            VALUE UNLOCK RATIO
           </div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-slate-100">
-            {eq.rentToElectricityRatio.toLocaleString()}x
+          <div className="mt-1 q-head text-[24px] tabular-nums text-[#111212]">
+            {eq.rentToElectricityRatio.toLocaleString()}×
           </div>
-          <div className="mt-0.5 font-mono text-[11px] text-slate-500">Annual rent per $1 of local compute</div>
+          <div className="mt-0.5 text-[12px] text-[rgba(9,10,11,0.65)]">Annual savings per $1 compute</div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };

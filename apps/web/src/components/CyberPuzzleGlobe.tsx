@@ -92,7 +92,6 @@ function buildPuzzleTiles(): TileDef[] {
       const lon0 = ((c * 36 - 180) * Math.PI) / 180;
       const lon1 = (((c + 1) * 36 - 180) * Math.PI) / 180;
 
-      // Wikipedia's signature unfinished upper-crown jigsaw cutaway
       const isUpperCutaway =
         (r === 0 && (c === 1 || c === 2 || c === 3 || c === 7 || c === 8)) ||
         (r === 1 && (c === 2 || c === 3));
@@ -102,19 +101,19 @@ function buildPuzzleTiles(): TileDef[] {
       let customGlyph: [string, string] | undefined;
 
       if (r === 0 && c === 2) {
-        floatingOffset = 1.38;
+        floatingOffset = 1.36;
         lockPct = 94;
-        customGlyph = ['LLAMA', 'Local open-weight GPU inference snapping in'];
+        customGlyph = ['LLAMA', 'Local open-weight GPU inference solution'];
       } else if (r === 1 && c === 3) {
-        floatingOffset = 1.3;
+        floatingOffset = 1.29;
         lockPct = 88;
         customGlyph = ['ROS2', 'Physical supply-chain robotics blueprint'];
       } else if (r === 0 && c === 8) {
-        floatingOffset = 1.27;
+        floatingOffset = 1.26;
         lockPct = 91;
-        customGlyph = ['EDGAR', 'SEC 10-K & expired patent clean-room feed'];
+        customGlyph = ['EDGAR', 'Audited SEC 10-K & expired patent feed'];
       } else if (r === 0 && c === 1) {
-        floatingOffset = 1.33;
+        floatingOffset = 1.32;
         lockPct = 79;
         customGlyph = ['RISC-V', 'Open silicon & sovereign hardware BOM'];
       }
@@ -181,15 +180,12 @@ function rotatePoint(p: Vec3, yaw: number, pitch: number, roll: number): Vec3 {
   };
 }
 
-/**
- * Generates pronounced interlocking rounded jigsaw tabs & sockets along each spherical plate edge
- */
 function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
   const pts: Vec3[] = [];
   const dLat = tile.lat1 - tile.lat0;
   const dLon = tile.lon1 - tile.lon0;
-  const tabLat = Math.abs(dLat) * 0.175;
-  const tabLon = Math.abs(dLon) * 0.175;
+  const tabLat = Math.abs(dLat) * 0.17;
+  const tabLon = Math.abs(dLon) * 0.17;
 
   const pushSph = (lat: number, lon: number) => pts.push(sphToCart(lat, lon, radius));
   const steps = 12;
@@ -200,7 +196,6 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
     return bulb - shoulder;
   };
 
-  // Top edge
   const topDir = (tile.row + tile.col) % 2 === 0 ? 1 : -1;
   for (let i = 0; i <= steps; i++) {
     const t = i / steps;
@@ -214,7 +209,6 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
     pushSph(tile.lat0 + bump, tile.lon0 + dLon * t + neckShift);
   }
 
-  // Right edge
   const rightDir = (tile.row + tile.col + 1) % 2 === 0 ? 1 : -1;
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
@@ -228,7 +222,6 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
     pushSph(tile.lat0 + dLat * t + neckShift, tile.lon1 + bump);
   }
 
-  // Bottom edge
   const botDir = (tile.row + 1 + tile.col) % 2 === 0 ? 1 : -1;
   for (let i = 1; i <= steps; i++) {
     const t = 1 - i / steps;
@@ -242,7 +235,6 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
     pushSph(tile.lat1 + bump, tile.lon0 + dLon * t + neckShift);
   }
 
-  // Left edge
   const leftDir = (tile.row + tile.col) % 2 === 0 ? 1 : -1;
   for (let i = 1; i < steps; i++) {
     const t = 1 - i / steps;
@@ -262,8 +254,8 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
 export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
   highlightedPillarIndex,
   size = 360,
-  verifiedCount = 10,
-  localGpuHours = 13.8
+  verifiedCount = 13,
+  localGpuHours = 14.0
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const highlightRef = useRef<number | null>(highlightedPillarIndex);
@@ -278,7 +270,7 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
     lastY: 0,
     yaw: 0.44,
     pitch: 0.24,
-    autoVelocity: 0.0042
+    autoVelocity: 0.0036
   });
 
   useEffect(() => {
@@ -310,11 +302,11 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
       centerPt: sphToCart((t.lat0 + t.lat1) / 2, (t.lon0 + t.lon1) / 2, 1.02)
     }));
 
-    const drawCornerBrackets = (w: number, h: number) => {
-      const m = 10;
-      const len = 14;
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
-      ctx.lineWidth = 1.2;
+    const drawCadCrosshairs = (w: number, h: number) => {
+      const m = 12;
+      const len = 10;
+      ctx.strokeStyle = '#303235';
+      ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(m, m + len);
       ctx.lineTo(m, m);
@@ -337,17 +329,17 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, size, size);
 
-        drawCornerBrackets(size, size);
+        drawCadCrosshairs(size, size);
 
         const cx = size / 2;
         const cy = size / 2 + 12;
-        const R = size * 0.325;
-        const focal = size * 1.42;
+        const R = size * 0.322;
+        const focal = size * 1.44;
         const roll = -0.19;
 
         if (!dragState.current.dragging && !reducedMotion) {
           dragState.current.yaw += dragState.current.autoVelocity;
-          time += 0.032;
+          time += 0.028;
         }
 
         const yaw = dragState.current.yaw;
@@ -362,49 +354,51 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           };
         };
 
-        // Outer HUD degree ring & orbital loop
+        // Machined monochrome CAD datum ring & degree Vernier ticks (Oxide style)
         ctx.save();
         ctx.translate(cx, cy);
         ctx.beginPath();
-        ctx.arc(0, 0, R * 1.18, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+        ctx.arc(0, 0, R * 1.17, 0, Math.PI * 2);
+        ctx.strokeStyle = '#1f2124';
         ctx.lineWidth = 1;
         ctx.stroke();
 
         for (let deg = 0; deg < 360; deg += 15) {
-          const rad = ((deg - time * 8) * Math.PI) / 180;
-          const inner = deg % 45 === 0 ? R * 1.13 : R * 1.16;
-          const outer = R * 1.195;
+          const rad = ((deg - time * 6) * Math.PI) / 180;
+          const inner = deg % 45 === 0 ? R * 1.125 : R * 1.155;
+          const outer = R * 1.185;
           ctx.beginPath();
           ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
           ctx.lineTo(Math.cos(rad) * outer, Math.sin(rad) * outer);
-          ctx.strokeStyle = deg % 45 === 0 ? 'rgba(16, 245, 160, 0.48)' : 'rgba(34, 211, 238, 0.18)';
-          ctx.lineWidth = deg % 45 === 0 ? 1.3 : 0.8;
+          ctx.strokeStyle = deg % 90 === 0 ? '#00d892' : deg % 45 === 0 ? '#818284' : '#303235';
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
 
         ctx.rotate(-0.24);
         ctx.beginPath();
-        ctx.ellipse(0, 0, R * 1.26, R * 0.38, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.25)';
-        ctx.setLineDash([4, 6]);
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-        ctx.restore();
-
-        // Inner sovereign core reactor + geodesic lattice (visible through missing crown sockets!)
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.22, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16, 245, 160, 0.08)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+        ctx.ellipse(0, 0, R * 1.25, R * 0.37, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(222, 222, 222, 0.14)';
+        ctx.setLineDash([3, 5]);
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
 
-        ctx.lineWidth = 0.9;
-        ctx.strokeStyle = 'rgba(34, 211, 238, 0.26)';
+        // Inner geodesic CAD wireframe skeleton (visible through missing upper crown!)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#00d892';
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 0.2, 0, Math.PI * 2);
+        ctx.strokeStyle = '#303235';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = 'rgba(222, 222, 222, 0.16)';
         for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
           const latRad = (latDeg * Math.PI) / 180;
           ctx.beginPath();
@@ -458,18 +452,18 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
                 else ctx.lineTo(pr.sx, pr.sy);
               });
               ctx.closePath();
-              ctx.fillStyle = 'rgba(16, 245, 160, 0.06)';
+              ctx.fillStyle = 'rgba(0, 216, 146, 0.04)';
               ctx.fill();
-              ctx.setLineDash([3, 3]);
-              ctx.strokeStyle = 'rgba(16, 245, 160, 0.58)';
-              ctx.lineWidth = 1.2;
+              ctx.setLineDash([2, 3]);
+              ctx.strokeStyle = 'rgba(0, 216, 146, 0.48)';
+              ctx.lineWidth = 1;
               ctx.stroke();
               ctx.setLineDash([]);
 
               const sp = project(rotatedCenter);
               ctx.beginPath();
-              ctx.arc(sp.sx, sp.sy, 2.4, 0, Math.PI * 2);
-              ctx.fillStyle = '#10f5a0';
+              ctx.arc(sp.sx, sp.sy, 2, 0, Math.PI * 2);
+              ctx.fillStyle = '#00d892';
               ctx.fill();
             }
             continue;
@@ -484,29 +478,26 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           ctx.closePath();
 
           if (!isFront) {
-            ctx.fillStyle = 'rgba(12, 20, 38, 0.82)';
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.24)';
-            ctx.lineWidth = 0.85;
+            // Machined interior anodized shell visible through top cutaway
+            ctx.fillStyle = 'rgba(19, 21, 25, 0.86)';
+            ctx.strokeStyle = '#25282c';
+            ctx.lineWidth = 0.8;
             ctx.fill();
             ctx.stroke();
             continue;
           }
 
+          // Oxide anodized titanium/slate hull shading (#131519 -> #24272c) + single #00d892 highlight
           const light = Math.max(0, rotatedCenter.z * 0.78 - rotatedCenter.y * 0.34 + rotatedCenter.x * 0.18);
           if (isHighlighted) {
-            ctx.fillStyle = `rgba(6, 68, 84, ${0.9 + light * 0.1})`;
-            ctx.strokeStyle = '#10f5a0';
-            ctx.lineWidth = 1.9;
+            ctx.fillStyle = '#002923';
+            ctx.strokeStyle = '#00d892';
+            ctx.lineWidth = 1.6;
           } else {
-            const isAccentTile = (tile.row + tile.col) % 5 === 0;
-            const baseR = Math.round((isAccentTile ? 8 : 11) + light * 18);
-            const baseG = Math.round((isAccentTile ? 30 : 21) + light * 38);
-            const baseB = Math.round((isAccentTile ? 48 : 38) + light * 58);
-            ctx.fillStyle = `rgba(${baseR}, ${baseG}, ${baseB}, 0.95)`;
-            ctx.strokeStyle = isAccentTile
-              ? `rgba(16, 245, 160, ${0.36 + light * 0.44})`
-              : `rgba(34, 211, 238, ${0.38 + light * 0.48})`;
-            ctx.lineWidth = 1.15;
+            const lum = Math.round(19 + light * 19);
+            ctx.fillStyle = `rgba(${lum}, ${lum + 2}, ${lum + 6}, 0.96)`;
+            ctx.strokeStyle = `rgba(163, 164, 165, ${0.22 + light * 0.32})`;
+            ctx.lineWidth = 1.05;
           }
 
           ctx.fill();
@@ -523,23 +514,23 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             });
             const alpha = Math.min(1, (rotatedCenter.z - 0.18) * 1.65);
             ctx.save();
-            ctx.font = `600 ${Math.round(8.6 * cProj.scale)}px "IBM Plex Mono", monospace`;
+            ctx.font = `400 ${Math.round(8.4 * cProj.scale)}px "IBM Plex Mono", monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillStyle = isHighlighted
-              ? `rgba(16, 245, 160, ${alpha})`
-              : `rgba(224, 242, 254, ${alpha * 0.93})`;
+              ? `rgba(0, 216, 146, ${alpha})`
+              : `rgba(222, 222, 222, ${alpha * 0.88})`;
             ctx.fillText(tile.glyph, cProj.sx, cProj.sy);
             ctx.restore();
           }
         }
 
-        // 4 Floating Crown Pieces + Assembly Laser Beams + Photon Compute Packets
+        // 4 Floating Crown Pieces with Stepped CAD Leader Traces & Phosphor Lock Dots
         for (const item of drawableItems) {
           const { tile } = item;
           if (!tile.floatingOffset) continue;
 
-          const wave = reducedMotion ? 0 : Math.sin(time * 1.2 + tile.col * 1.3) * 0.045;
+          const wave = reducedMotion ? 0 : Math.sin(time * 1.1 + tile.col * 1.3) * 0.038;
           const lift = tile.floatingOffset + wave;
           const verticalLift = -0.1;
 
@@ -556,34 +547,29 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           const socketProj = project(item.rotatedCenter);
           const floatProj = project(floatCenter);
 
+          // Precision CAD assembly vector + phosphor sync pulse
           ctx.save();
           ctx.beginPath();
           ctx.moveTo(floatProj.sx, floatProj.sy);
           ctx.lineTo(socketProj.sx, socketProj.sy);
-          ctx.strokeStyle = 'rgba(34, 211, 238, 0.36)';
-          ctx.lineWidth = 2.6;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(floatProj.sx, floatProj.sy);
-          ctx.lineTo(socketProj.sx, socketProj.sy);
-          ctx.setLineDash([3, 3]);
-          ctx.strokeStyle = '#10f5a0';
-          ctx.lineWidth = 1.25;
+          ctx.setLineDash([2, 3]);
+          ctx.strokeStyle = 'rgba(0, 216, 146, 0.65)';
+          ctx.lineWidth = 1.1;
           ctx.stroke();
           ctx.setLineDash([]);
 
           if (!reducedMotion) {
-            const packetT = (time * 0.55 + tile.col * 0.27) % 1;
+            const packetT = (time * 0.5 + tile.col * 0.27) % 1;
             const px = floatProj.sx + (socketProj.sx - floatProj.sx) * packetT;
             const py = floatProj.sy + (socketProj.sy - floatProj.sy) * packetT;
             ctx.beginPath();
-            ctx.arc(px, py, 2.8, 0, Math.PI * 2);
-            ctx.fillStyle = '#10f5a0';
+            ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+            ctx.fillStyle = '#00d892';
             ctx.fill();
           }
           ctx.restore();
 
+          // Floating Oxide phosphor-rimmed puzzle plate (#002923 fill, #00d892 hairline)
           ctx.beginPath();
           floatPts.forEach((p, idx) => {
             const pr = project(p);
@@ -591,9 +577,9 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             else ctx.lineTo(pr.sx, pr.sy);
           });
           ctx.closePath();
-          ctx.fillStyle = 'rgba(6, 58, 74, 0.94)';
-          ctx.strokeStyle = '#22d3ee';
-          ctx.lineWidth = 1.75;
+          ctx.fillStyle = 'rgba(0, 41, 35, 0.94)';
+          ctx.strokeStyle = '#00d892';
+          ctx.lineWidth = 1.35;
           ctx.fill();
           ctx.stroke();
 
@@ -606,27 +592,27 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           });
 
           ctx.save();
-          ctx.font = '600 9.5px "IBM Plex Mono", monospace';
+          ctx.font = '500 9px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#10f5a0';
+          ctx.fillStyle = '#00d892';
           ctx.fillText(tile.glyph, floatProj.sx, floatProj.sy);
 
-          ctx.font = '500 7.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = 'rgba(34, 211, 238, 0.92)';
-          ctx.fillText(`SYNC ${tile.lockPct ?? 90}%`, floatProj.sx, floatProj.sy - 15);
+          ctx.font = '400 7.5px "IBM Plex Mono", monospace';
+          ctx.fillStyle = '#a3a4a5';
+          ctx.fillText(`[${tile.lockPct ?? 90}%]`, floatProj.sx, floatProj.sy - 14);
           ctx.restore();
         }
 
-        // Top HUD telemetry overlay inside canvas corners
+        // Oxide CAD figure caption bar inside top of schematic frame
         ctx.save();
-        ctx.font = '500 9px "IBM Plex Mono", monospace';
-        ctx.fillStyle = 'rgba(34, 211, 238, 0.82)';
+        ctx.font = '400 9.5px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#818284';
         ctx.textAlign = 'left';
-        ctx.fillText('OSA.COMMONS // SPHERE_v1', 18, 22);
-        ctx.fillStyle = 'rgba(16, 245, 160, 0.88)';
+        ctx.fillText('FIG. 1 // COMMONS SPHERE', 20, 23);
+        ctx.fillStyle = '#00d892';
         ctx.textAlign = 'right';
-        ctx.fillText(`43/50 PLATES · ${verifiedCount} QUORUM`, size - 18, 22);
+        ctx.fillText(`43/50 · ${verifiedCount} QUORUM`, size - 20, 23);
         ctx.restore();
 
         screenCentersRef.current = nextScreenCenters;
@@ -692,18 +678,18 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={() => setHoveredGlyph(null)}
-        aria-label="Interactive 3D Cyberpunk OpenSourceAnything Wikipedia-style Puzzle Globe showing open-source primitives locking into the global economy"
+        aria-label="Interactive 3D CAD schematic puzzle globe showing open-source software and hardware solutions locking into every economic sector"
         role="img"
-        className="cursor-grab rounded-2xl border border-cyan-500/25 bg-slate-950/85 shadow-xl active:cursor-grabbing touch-none"
+        className="cursor-grab rounded-[4px] border border-[#303235] bg-[#131519] active:cursor-grabbing touch-none"
       />
-      <div className="mt-2 flex w-full max-w-[360px] items-center justify-between rounded-lg border border-cyan-500/35 bg-slate-950/95 px-3 py-1.5 font-mono text-[10px]">
+      <div className="mt-2 flex w-full max-w-[360px] items-center justify-between rounded-[2px] border border-[#1f2124] bg-[#131519] px-3 py-1.5 font-mono text-[10.5px] tracking-[0.04em] uppercase">
         {hoveredGlyph ? (
-          <div className="truncate text-emerald-300">
-            <span className="font-bold text-cyan-300">[{hoveredGlyph.glyph}]</span> {hoveredGlyph.desc}
+          <div className="truncate text-[#dedede]">
+            <span className="text-[#00d892]">[{hoveredGlyph.glyph}]</span> {hoveredGlyph.desc}
           </div>
         ) : (
-          <div className="truncate text-cyan-300/90">
-            DRAG SPHERE · HOVER TILES · {localGpuHours.toFixed(1)} LOCAL GPU HRS
+          <div className="truncate text-[#818284]">
+            DRAG SPHERE · HOVER PLATES · <span className="text-[#dedede]">{localGpuHours.toFixed(1)} GPU HRS</span>
           </div>
         )}
       </div>

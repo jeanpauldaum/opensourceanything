@@ -6,7 +6,6 @@ import type {
   NetworkTelemetry,
   SP500IndexEntry
 } from '@osa/shared';
-import { Globe, FileCode, BookOpen, Cpu } from 'lucide-react';
 import {
   fetchCompanyTearDown,
   fetchOpenTasks,
@@ -105,7 +104,7 @@ export const App: React.FC = () => {
         es?.close();
       };
     } catch {
-      // Static fallback
+      // Static mode fallback
     }
     return () => es?.close();
   }, []);
@@ -132,25 +131,36 @@ export const App: React.FC = () => {
   }, [entries]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-slate-950 text-slate-100">
-      {/* Persistent Top Terminal Bar */}
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/95">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+    <div className="min-h-dvh flex flex-col bg-[#fbfcfc] text-[#111212]">
+      {/* Quartr Signature Top Institutional Announcement Bar (#0d0d0e) */}
+      <div className="border-b border-[#1f2124] bg-[#0d0d0e] px-4 py-1.5 text-center text-[11.5px] text-[#fcfdfd]">
+        <span className="q-head">OpenSourceAnything Atlas</span>{' '}
+        <span className="text-[rgba(252,253,253,0.70)]">
+          maps 500 S&amp;P registrants ($54.38T) into deployable open-source stacks &amp; regional hardware BOMs.
+        </span>{' '}
+        <button
+          type="button"
+          onClick={() => navigate({ view: 'thesis' })}
+          className="ml-1.5 q-head text-[#00d892] hover:underline"
+        >
+          Read briefing ›
+        </button>
+      </div>
+
+      {/* Machined Oxide Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#1f2124] bg-[#0b0e12] text-[#dedede]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => navigate({ view: 'atlas' })}
-            className="flex items-center gap-2 text-left"
+            className="flex items-center gap-2.5 text-left"
           >
-            <div className="flex size-7 items-center justify-center rounded-md border border-cyan-400/40 bg-cyan-500/15 font-mono text-xs font-bold text-cyan-300">
-              OSA
-            </div>
-            <div>
-              <div className="font-display text-sm font-bold text-slate-100">
-                OPENSOURCE<span className="text-cyan-400">ANYTHING</span>
-                <span className="text-slate-500">.COM</span>
-              </div>
-              <div className="font-mono text-[10px] text-slate-400">THERE IS NO MORE MOAT</div>
-            </div>
+            <span className="flex size-6 items-center justify-center rounded-[2px] border border-[#303235] bg-[#181a1d] font-mono text-[10.5px] text-[#00d892]">
+              0x
+            </span>
+            <span className="font-mono text-[13px] tracking-[0.04em] uppercase text-[#dedede]">
+              OPENSOURCEANYTHING<span className="text-[#818284]">.COM</span>
+            </span>
           </button>
 
           <nav className="flex items-center gap-1.5" aria-label="Primary sections">
@@ -158,55 +168,50 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => navigate({ view: 'atlas' })}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition duration-150',
+                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
                 route.view === 'atlas' || route.view === 'company'
-                  ? 'border border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
+                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
               )}
             >
-              <Globe className="size-3.5" />
-              <span>S&amp;P 500 Globe Atlas</span>
+              SOLUTIONS ATLAS
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'primitives' })}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition duration-150',
+                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
                 route.view === 'primitives'
-                  ? 'border border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
+                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
               )}
             >
-              <FileCode className="size-3.5" />
-              <span>Clean-Room Primitives ({primitives.length})</span>
+              CLEAN-ROOM PRIMITIVES ({primitives.length})
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'thesis' })}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs transition duration-150',
+                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
                 route.view === 'thesis'
-                  ? 'border border-cyan-500/40 bg-cyan-500/15 text-cyan-200'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
+                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
               )}
             >
-              <BookOpen className="size-3.5" />
-              <span>Why Local AI Matters</span>
+              RESEARCH BRIEF
             </button>
           </nav>
 
-          {telemetry && (
-            <div className="hidden items-center gap-2 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-[11px] tabular-nums lg:flex">
-              <Cpu className="size-3.5 text-emerald-400" />
-              <span className="text-emerald-300">{telemetry.localOpenWeightGpuHours.toFixed(2)} Local GPU hrs</span>
-              <span className="text-slate-600">|</span>
-              <span className="text-amber-300">{telemetry.provisionalArtifacts} Provisional</span>
-              <span className="text-slate-600">|</span>
-              <span className="text-cyan-300">{telemetry.quorumVerifiedArtifacts} Quorum 2/2</span>
-            </div>
-          )}
+          <div className="hidden items-center gap-2.5 rounded-[2px] border border-[#1f2124] bg-[#131519] px-3 py-1 font-mono text-[11px] tabular-nums lg:flex">
+            <span className="inline-block size-1.5 rounded-full bg-[#00d892]" />
+            <span className="text-[#dedede]">{telemetry.localOpenWeightGpuHours.toFixed(2)} GPU HRS</span>
+            <span className="text-[#303235]">/</span>
+            <span className="text-[#a3a4a5]">{telemetry.provisionalArtifacts} PROVISIONAL</span>
+            <span className="text-[#303235]">/</span>
+            <span className="text-[#00d892]">{telemetry.quorumVerifiedArtifacts} QUORUM 2/2</span>
+          </div>
         </div>
       </header>
 
@@ -218,9 +223,9 @@ export const App: React.FC = () => {
               entries={entries}
               searchQuery={searchQuery}
               selectedSector={selectedSector}
-              verifiedCount={telemetry?.quorumVerifiedArtifacts ?? 10}
-              localGpuHours={telemetry?.localOpenWeightGpuHours ?? 13.8}
-              gitCommits={telemetry?.gitCommitsRecorded ?? 5}
+              verifiedCount={telemetry.quorumVerifiedArtifacts}
+              localGpuHours={telemetry.localOpenWeightGpuHours}
+              gitCommits={telemetry.gitCommitsRecorded}
               onSearchChange={setSearchQuery}
               onSectorChange={setSelectedSector}
               onSelectCompany={(ticker) => navigate({ view: 'company', ticker })}
@@ -228,21 +233,19 @@ export const App: React.FC = () => {
             />
 
             <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-              {telemetry && (
-                <ComputeLeaderboard
-                  telemetry={telemetry}
-                  tasks={tasks}
-                  liveConnected={liveConnected}
-                />
-              )}
-
               {entries.length > 0 && (
                 <HomeGpuSimulator
-                  title="Macro S&P 500 Clean-Room Replication: Consumer GPUs vs. $2.20T/yr Incumbent Rent"
+                  title="Macro S&P 500 Solution Economics: Consumer Hardware vs. $2.20T/yr Incumbent Margin Pool"
                   baseGpuHours={macroTotals.totalGpuHours}
                   annualRentBillions={macroTotals.totalRentT * 1000}
                 />
               )}
+
+              <ComputeLeaderboard
+                telemetry={telemetry}
+                tasks={tasks}
+                liveConnected={liveConnected}
+              />
 
               <Sp500AtlasTable
                 entries={entries}
@@ -275,18 +278,17 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Legal & Clean-Room Footer */}
-      <footer className="border-t border-slate-800/90 bg-slate-950 py-6">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-4 text-xs text-slate-500 sm:flex-row sm:items-center sm:px-6">
-          <p className="max-w-3xl text-pretty">
-            <strong className="text-slate-300">First-Amendment Public Research &amp; Nominative Fair-Use Notice:</strong>{' '}
-            OpenSourceAnything (`osa`) is an independent macroeconomic and open-engineering research atlas. All company names and stock tickers identify publicly traded SEC registrants strictly for comparative economic analysis; no affiliation or endorsement exists. All clean-room primitives in `ledger/primitives/` are vendor-blind MIT / Apache-2.0 works derived from public statutes, standards, and expired patents.
+      {/* Institutional Legal & Forkable Ledger Footer */}
+      <footer className="border-t border-[rgba(9,10,11,0.12)] bg-[#f4f3f0] py-7">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-[rgba(9,10,11,0.65)] sm:flex-row sm:items-center sm:px-6">
+          <p className="max-w-3xl leading-relaxed text-pretty">
+            <strong className="q-head text-[#111212]">
+              Public-Interest Research &amp; Nominative Fair-Use Disclosure:
+            </strong>{' '}
+            OpenSourceAnything (`osa`) is an independent macroeconomic and open-engineering research terminal. All corporate names and stock tickers identify publicly traded SEC registrants strictly for comparative economic analysis; no affiliation or endorsement exists. All clean-room primitives in `ledger/primitives/` are vendor-blind MIT / Apache-2.0 works derived from public statutes, standards, and expired patents.
           </p>
-          <div className="shrink-0 font-mono text-[11px] text-slate-400">
-            <a
-              href="https://opensourceanything.com"
-              className="text-cyan-300 hover:underline"
-            >
+          <div className="shrink-0 font-mono text-[11px] text-[#111212]">
+            <a href="https://opensourceanything.com" className="hover:underline">
               opensourceanything.com
             </a>
             {' · '}
@@ -294,11 +296,10 @@ export const App: React.FC = () => {
               href="https://github.com/jeanpauldaum/opensourceanything"
               target="_blank"
               rel="noreferrer"
-              className="text-emerald-300 hover:underline"
+              className="text-[#046c4e] hover:underline"
             >
               Fork `ledger/` on GitHub
             </a>
-            {' · '}MIT / Apache-2.0
           </div>
         </div>
       </footer>

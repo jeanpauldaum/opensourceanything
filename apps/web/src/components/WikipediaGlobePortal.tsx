@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { GLOBE_PILLARS, type SP500IndexEntry } from '@osa/shared';
-import { Search, ArrowUpRight, Cpu, ShieldAlert, Zap, GitBranch } from 'lucide-react';
+import { Search, ArrowUpRight } from 'lucide-react';
 import { CyberPuzzleGlobe } from './CyberPuzzleGlobe';
 import { cn, formatBillions } from '../lib/utils';
 
@@ -32,8 +32,8 @@ const SECTORS = [
   'Real Estate'
 ];
 
-const ARC_OFFSETS_LEFT = ['md:pr-3', 'md:pr-10', 'md:pr-14', 'md:pr-10', 'md:pr-3'];
-const ARC_OFFSETS_RIGHT = ['md:pl-3', 'md:pl-10', 'md:pl-14', 'md:pl-10', 'md:pl-3'];
+const ARC_OFFSETS_LEFT = ['md:pr-2', 'md:pr-8', 'md:pr-12', 'md:pr-8', 'md:pr-2'];
+const ARC_OFFSETS_RIGHT = ['md:pl-2', 'md:pl-8', 'md:pl-12', 'md:pl-8', 'md:pl-2'];
 
 export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
   entries,
@@ -77,102 +77,93 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
       : [];
 
   return (
-    <section className="relative border-b border-slate-800/90 cyber-grid-bg pt-5 pb-10">
+    <section className="border-b border-[#1f2124] bg-[#0b0e12] text-[#dedede] ox-dot-matrix pt-7 pb-10">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* COMMANDING THESIS VISUAL BANNER: "THERE IS NO MORE MOAT" */}
-        <div className="mb-7 overflow-hidden rounded-2xl border border-cyan-400/40 bg-slate-950/95 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-slate-900/90 px-4 py-2 font-mono text-[11px]">
-            <div className="flex items-center gap-2 text-emerald-300">
-              <span className="inline-block size-2 rounded-full bg-emerald-400" />
-              <span>OPENSOURCEANYTHING.COM // SOVEREIGN LOCAL AI COMMONS</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-3 tabular-nums text-slate-300">
-              <span className="text-cyan-300">500 S&amp;P REGISTRANTS INDEXED</span>
-              <span className="text-slate-600">|</span>
-              <span className="text-emerald-300">{verifiedCount} QUORUM 2/2 ARTIFACTS</span>
-              <span className="text-slate-600">|</span>
-              <span className="inline-flex items-center gap-1 text-slate-300">
-                <GitBranch className="size-3 text-cyan-400" />
-                {gitCommits} SIGNED LEDGER COMMITS
+        {/* Oxide Machined Institutional Thesis & Solution Masthead */}
+        <div className="rounded-[4px] border border-[#1f2124] bg-[#131519] p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1f2124] pb-3">
+            <div className="flex items-center gap-2.5">
+              <span className="ox-fig-tag">FIG. 01</span>
+              <span className="ox-label text-[#a3a4a5]">
+                OPENSOURCEANYTHING.COM // S&amp;P 500 OPEN SOLUTIONS &amp; AUTOMATION ATLAS
               </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] tracking-[0.04em] uppercase tabular-nums text-[#818284]">
+              <span>500 SEC REGISTRANTS</span>
+              <span className="text-[#303235]">/</span>
+              <span className="text-[#00d892]">{verifiedCount} QUORUM 2/2 VERIFIED</span>
+              <span className="text-[#303235]">/</span>
+              <span>{gitCommits} LEDGER COMMITS</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 items-center gap-4 p-4 sm:p-5 lg:grid-cols-[1.35fr_1fr]">
+          <div className="mt-5 grid grid-cols-1 items-end gap-6 lg:grid-cols-[1.35fr_1fr]">
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded border border-amber-400/35 bg-amber-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
-                <ShieldAlert className="size-3.5" />
-                <span>WHY INCUMBENTS LOBBY AGAINST LOCAL OPEN-WEIGHT AI</span>
-              </div>
-              <h1 className="mt-2 font-display text-3xl font-bold text-balance text-slate-50 sm:text-4xl">
-                THERE IS NO MORE MOAT.
+              <h1 className="ox-display text-3xl text-balance text-[#dedede] sm:text-[42px]">
+                There is no more moat.{' '}
+                <span className="text-[#818284]">
+                  Deployable open solutions for every S&amp;P 500 business model.
+                </span>
               </h1>
-              <p className="mt-1.5 text-sm text-pretty text-slate-300">
-                $2.20 trillion/yr of S&amp;P 500 pricing power sits behind closed software workflows, statutory compliance forms, and dealer-locked machinery. Distributed local GPUs running open-weight models can clean-room specify, verify, and open-source those building blocks for the cost of household electricity.
+              <p className="mt-3 max-w-2xl text-[15px] leading-[22px] tracking-[0.01em] text-pretty text-[#a3a4a5]">
+                An audited public-filings research terminal mapping $54.38T of corporate market cap into permissive software you can run today, clean-room local-AI specifications, expired public-domain utility patents, and regional supply-chain bills of materials.
               </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href="#live-verification-console"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/50 bg-emerald-500/15 px-3 py-1.5 font-mono text-xs font-semibold text-emerald-200 transition duration-150 hover:bg-emerald-500/25"
+                  className="ox-btn-phosphor inline-flex items-center gap-2 px-3.5"
                 >
-                  <Zap className="size-3.5 text-emerald-400" />
-                  <span>Commit Compute / Live Quorum Log</span>
+                  <span>~&gt; Commit Local Compute</span>
                 </a>
                 <button
                   type="button"
                   onClick={onOpenThesis}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-slate-900 px-3 py-1.5 font-mono text-xs text-cyan-200 transition duration-150 hover:border-cyan-400"
+                  className="ox-btn-ghost inline-flex items-center gap-1.5 px-3.5"
                 >
-                  <span>Read Full Open-Weight Thesis</span>
-                  <ArrowUpRight className="size-3.5" />
+                  <span>Read Economic Research Brief</span>
+                  <ArrowUpRight className="size-3.5 text-[#818284]" />
                 </button>
               </div>
             </div>
 
-            {/* Stark 4-Cell Macro Contrast Readout */}
+            {/* 4 Machined Oxide Spec Cells (4px radius, 1px #1f2124 hairlines, zero drop shadow) */}
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-3">
-                <div className="font-mono text-[10px] text-slate-400">S&amp;P 500 VALUATION</div>
-                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-slate-50">$54.38T</div>
-                <div className="font-mono text-[10px] text-slate-500">11 GICS Sectors X-Rayed</div>
+              <div className="rounded-[4px] border border-[#1f2124] bg-[#181a1d] p-3.5">
+                <div className="ox-label text-[#818284]">S&amp;P 500 COVERAGE</div>
+                <div className="mt-1 font-mono text-2xl font-normal tabular-nums text-[#dedede]">$54.38T</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#818284]">11 GICS Sectors Audited</div>
               </div>
-              <div className="rounded-xl border border-amber-500/30 bg-slate-900/90 p-3">
-                <div className="font-mono text-[10px] text-amber-300">COMPLEXITY RENT / YR</div>
-                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-amber-300">$2.20T/yr</div>
-                <div className="font-mono text-[10px] text-slate-500">Gatekeeping &amp; SaaS tollbooths</div>
+              <div className="rounded-[4px] border border-[#1f2124] bg-[#181a1d] p-3.5">
+                <div className="ox-label text-[#00d892]">OPEN SOLUTION DELTA</div>
+                <div className="mt-1 font-mono text-2xl font-normal tabular-nums text-[#00d892]">~$112K</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#818284]">Home GPU power @ $0.16/kWh</div>
               </div>
-              <div className="rounded-xl border border-emerald-500/35 bg-slate-900/90 p-3">
-                <div className="font-mono text-[10px] text-emerald-300">HOME GPU ELECTRICITY</div>
-                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-emerald-300">~$112K</div>
-                <div className="font-mono text-[10px] text-slate-500">Clean-room delta @ $0.16/kWh</div>
+              <div className="rounded-[4px] border border-[#1f2124] bg-[#181a1d] p-3.5">
+                <div className="ox-label text-[#818284]">INCUMBENT RENT / YR</div>
+                <div className="mt-1 font-mono text-2xl font-normal tabular-nums text-[#dedede]">$2.20T/yr</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#818284]">Replaceable margin pool</div>
               </div>
-              <div className="rounded-xl border border-cyan-500/35 bg-slate-900/90 p-3">
-                <div className="font-mono text-[10px] text-cyan-300">LEGAL CLEAN-ROOM</div>
-                <div className="mt-0.5 font-mono text-xl font-bold tabular-nums text-cyan-300">2-ROOM</div>
-                <div className="font-mono text-[10px] text-slate-500">SEC/USPTO + Expired Patents</div>
+              <div className="rounded-[4px] border border-[#1f2124] bg-[#181a1d] p-3.5">
+                <div className="ox-label text-[#818284]">CLEAN-ROOM PROTOCOL</div>
+                <div className="mt-1 font-mono text-2xl font-normal tabular-nums text-[#dedede]">2-ROOM</div>
+                <div className="mt-0.5 font-mono text-[11px] text-[#818284]">SEC/USPTO + Expired Patents</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Wikipedia-inspired Centered Portal Wordmark above Puzzle Sphere */}
-        <div className="text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-slate-900/90 px-3 py-1 font-mono text-xs text-cyan-300">
-            <Cpu className="size-3.5 text-emerald-400" />
-            <span>THE FREE OPEN-ARCHITECTURE COMMONS</span>
+        {/* Centered Portal Sub-Masthead above CAD Wikipedia Puzzle Sphere */}
+        <div className="mt-7 text-center">
+          <div className="inline-flex items-center gap-2">
+            <span className="ox-fig-tag">COMMONS INDEX</span>
+            <span className="ox-label text-[#818284]">10 INDUSTRY SOLUTION STACKS</span>
           </div>
-          <h2 className="mt-2 font-display text-2xl font-bold text-balance text-slate-50 sm:text-4xl">
-            OPENSOURCE<span className="text-cyan-400">ANYTHING</span>
-          </h2>
-          <p className="mx-auto mt-1 max-w-lg font-mono text-xs text-slate-400">
-            Select an economic sector arc or drag the open-commons puzzle sphere below
-          </p>
         </div>
 
-        {/* Wikipedia Portal Radial Globe + 10 Symmetric Economic Pillars (5 Left, 5 Right) */}
-        <div className="mt-5 grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_368px_1fr]">
-          {/* Left Arc: Software, Financial & Data Moats */}
-          <div className="order-2 flex flex-col gap-2.5 md:order-1">
+        {/* Wikipedia-Style Radial CAD Sphere + 10 Symmetric Solution Stacks */}
+        <div className="mt-4 grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_368px_1fr]">
+          {/* Left Arc: Software, Financial & Data Solution Stacks */}
+          <div className="order-2 flex flex-col gap-2 md:order-1">
             {leftPillars.map((pillar, idx) => {
               const stats = getPillarStats(pillar.id, pillar.sectorFilter);
               return (
@@ -190,32 +181,30 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     }
                   }}
                   className={cn(
-                    'group flex flex-col items-start rounded-lg border border-slate-800/90 bg-slate-900/75 px-3.5 py-2 text-left transition duration-150 hover:border-cyan-400/70 hover:bg-slate-900 md:items-end md:text-right',
+                    'group flex flex-col items-start rounded-[4px] border border-[#1f2124] bg-[#131519] px-3.5 py-2.5 text-left transition duration-150 hover:border-[#303235] hover:bg-[#181a1d] md:items-end md:text-right',
                     ARC_OFFSETS_LEFT[idx]
                   )}
                 >
-                  <div className="flex items-center gap-1.5 font-display text-sm font-semibold text-cyan-300 group-hover:text-emerald-300">
+                  <div className="flex items-center gap-2 text-[13.5px] font-normal text-[#dedede] group-hover:text-[#00d892]">
                     <span>{pillar.title}</span>
                     {pillar.flagshipTicker && (
-                      <span className="rounded bg-cyan-500/15 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200">
-                        {pillar.flagshipTicker}
-                      </span>
+                      <span className="ox-fig-tag text-[#dedede]">{pillar.flagshipTicker}</span>
                     )}
-                    <ArrowUpRight className="size-3.5 opacity-60 group-hover:opacity-100" />
+                    <span className="font-mono text-xs text-[#818284] group-hover:text-[#00d892]">▸</span>
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] tabular-nums text-slate-400">
-                    <span className="text-emerald-400">{stats.avgOpenable}% open</span>
+                  <div className="mt-1 truncate font-mono text-[11px] tabular-nums text-[#818284]">
+                    <span className="text-[#00d892]">{stats.avgOpenable}% open</span>
                     {' · '}
-                    <span>{formatBillions(stats.totalCap)}</span>
+                    <span className="text-[#a3a4a5]">{formatBillions(stats.totalCap)}</span>
                     {' · '}
-                    <span className="text-slate-500">{pillar.glyph.replace(' // ', '/')}</span>
+                    <span>{pillar.glyph.replace(' // ', '/')}</span>
                   </div>
                 </button>
               );
             })}
           </div>
 
-          {/* Center: Cyberpunk Incomplete Jigsaw Puzzle Globe */}
+          {/* Center: Machined Monochrome CAD Wikipedia Puzzle Globe */}
           <div className="order-1 flex flex-col items-center justify-center md:order-2">
             <CyberPuzzleGlobe
               highlightedPillarIndex={hoveredPillarIdx}
@@ -225,8 +214,8 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
             />
           </div>
 
-          {/* Right Arc: Physical Supply Chains, Expired Patents & Robotics */}
-          <div className="order-3 flex flex-col gap-2.5">
+          {/* Right Arc: Physical Supply Chains, Expired Patents & Robotics Solutions */}
+          <div className="order-3 flex flex-col gap-2">
             {rightPillars.map((pillar, idx) => {
               const stats = getPillarStats(pillar.id, pillar.sectorFilter);
               const globalIdx = idx + 5;
@@ -245,25 +234,23 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     }
                   }}
                   className={cn(
-                    'group flex flex-col items-start rounded-lg border border-slate-800/90 bg-slate-900/75 px-3.5 py-2 text-left transition duration-150 hover:border-emerald-400/70 hover:bg-slate-900',
+                    'group flex flex-col items-start rounded-[4px] border border-[#1f2124] bg-[#131519] px-3.5 py-2.5 text-left transition duration-150 hover:border-[#303235] hover:bg-[#181a1d]',
                     ARC_OFFSETS_RIGHT[idx]
                   )}
                 >
-                  <div className="flex items-center gap-1.5 font-display text-sm font-semibold text-emerald-300 group-hover:text-cyan-200">
+                  <div className="flex items-center gap-2 text-[13.5px] font-normal text-[#dedede] group-hover:text-[#00d892]">
                     <span>{pillar.title}</span>
                     {pillar.flagshipTicker && (
-                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-200">
-                        {pillar.flagshipTicker}
-                      </span>
+                      <span className="ox-fig-tag text-[#dedede]">{pillar.flagshipTicker}</span>
                     )}
-                    <ArrowUpRight className="size-3.5 opacity-60 group-hover:opacity-100" />
+                    <span className="font-mono text-xs text-[#818284] group-hover:text-[#00d892]">▸</span>
                   </div>
-                  <div className="mt-0.5 truncate font-mono text-[11px] tabular-nums text-slate-400">
-                    <span className="text-cyan-300">{stats.avgOpenable}% open</span>
+                  <div className="mt-1 truncate font-mono text-[11px] tabular-nums text-[#818284]">
+                    <span className="text-[#00d892]">{stats.avgOpenable}% open</span>
                     {' · '}
-                    <span>{formatBillions(stats.totalCap)}</span>
+                    <span className="text-[#a3a4a5]">{formatBillions(stats.totalCap)}</span>
                     {' · '}
-                    <span className="text-slate-500">{pillar.glyph.replace(' // ', '/')}</span>
+                    <span>{pillar.glyph.replace(' // ', '/')}</span>
                   </div>
                 </button>
               );
@@ -271,26 +258,26 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           </div>
         </div>
 
-        {/* Wikipedia-Style Centered Portal Search Bar & Sector Selector */}
+        {/* Unified Portal Search & Sector Selector underneath Sphere */}
         <div className="relative mx-auto mt-6 max-w-2xl">
-          <div className="flex flex-col overflow-hidden rounded-xl border border-cyan-500/45 bg-slate-900/95 shadow-lg sm:flex-row">
+          <div className="flex flex-col overflow-hidden rounded-[4px] border border-[#303235] bg-[#131519] sm:flex-row">
             <div className="relative flex flex-1 items-center">
-              <Search className="pointer-events-none ml-3.5 size-4 text-cyan-400" />
+              <Search className="pointer-events-none ml-3.5 size-4 text-[#818284]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Decompile any S&P 500 ticker, company, or supply chain (e.g. CRM, DE, SYY, ADP, NVDA)..."
-                aria-label="Search S&P 500 companies and open-source capabilities"
-                className="w-full bg-transparent px-3 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
+                placeholder="Search 500 tickers, open solution stacks, or supply chains (CRM, DE, SYY, ADP)..."
+                aria-label="Search S&P 500 companies and open-source solutions"
+                className="w-full bg-transparent px-3 py-2.5 text-[13.5px] text-[#dedede] placeholder:text-[#818284] focus:outline-none"
               />
             </div>
-            <div className="flex items-center border-t border-slate-800 sm:border-t-0 sm:border-l">
+            <div className="flex items-center border-t border-[#1f2124] sm:border-t-0 sm:border-l">
               <select
                 value={selectedSector}
                 onChange={(e) => onSectorChange(e.target.value)}
                 aria-label="Filter by GICS Sector"
-                className="h-full w-full bg-slate-950/80 px-3 py-2.5 font-mono text-xs text-cyan-300 focus:outline-none sm:w-48"
+                className="h-full w-full bg-[#181a1d] px-3 py-2.5 font-mono text-[11px] tracking-[0.04em] uppercase text-[#dedede] focus:outline-none sm:w-52"
               >
                 {SECTORS.map((s) => (
                   <option key={s} value={s}>
@@ -302,9 +289,9 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           </div>
 
           {quickMatches.length > 0 && (
-            <div className="mt-2 rounded-xl border border-slate-800 bg-slate-900/95 p-1.5 shadow-xl">
-              <div className="px-2.5 py-1 font-mono text-[10px] text-slate-400">
-                DIRECT X-RAY MATCHES ({quickMatches.length})
+            <div className="mt-1.5 rounded-[4px] border border-[#303235] bg-[#131519] p-1.5">
+              <div className="px-2.5 py-1 ox-label text-[#818284]">
+                MATCHED REGISTRANTS ({quickMatches.length})
               </div>
               <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                 {quickMatches.map((m) => (
@@ -312,40 +299,40 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                     key={m.ticker}
                     type="button"
                     onClick={() => onSelectCompany(m.ticker)}
-                    className="flex items-center justify-between rounded-lg px-2.5 py-2 text-left transition duration-150 hover:bg-slate-800/90"
+                    className="flex items-center justify-between rounded-[2px] px-2.5 py-2 text-left transition duration-150 hover:bg-[#181a1d]"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs font-semibold text-cyan-300">{m.ticker}</span>
-                        <span className="truncate text-xs font-medium text-slate-200">{m.legalName}</span>
+                        <span className="font-mono text-xs text-[#00d892]">{m.ticker}</span>
+                        <span className="truncate text-xs text-[#dedede]">{m.legalName}</span>
                         {m.flagship && (
-                          <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 font-mono text-[9px] text-emerald-300">
-                            DEEP X-RAY
+                          <span className="rounded-[1px] bg-[#002923] px-1.5 py-0.5 font-mono text-[9.5px] text-[#00d892]">
+                            SOLUTION BLUEPRINT
                           </span>
                         )}
                       </div>
-                      <div className="truncate font-mono text-[10px] text-slate-400">
-                        {m.moatSplit.alreadyOpenPct}% Open OSS + {m.moatSplit.cleanRoomGapPct}% Gap ·{' '}
+                      <div className="truncate font-mono text-[10.5px] text-[#818284]">
+                        {m.moatSplit.alreadyOpenPct}% Open OSS + {m.moatSplit.cleanRoomGapPct}% Spec ·{' '}
                         {m.homeGpuHoursToReplicate.toLocaleString()} GPU hrs
                       </div>
                     </div>
-                    <ArrowUpRight className="ml-2 size-3.5 shrink-0 text-cyan-400" />
+                    <ArrowUpRight className="ml-2 size-3.5 shrink-0 text-[#818284]" />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 font-mono text-xs">
-            <span className="text-slate-500">Flagship Full Tear-Downs:</span>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
+            <span className="ox-label text-[#818284]">Flagship Solution Blueprints:</span>
             {(['CRM', 'ADP', 'MCO', 'SYY', 'DE'] as const).map((ticker) => (
               <button
                 key={ticker}
                 type="button"
                 onClick={() => onSelectCompany(ticker)}
-                className="rounded-md border border-slate-800 bg-slate-900/90 px-2.5 py-1 text-cyan-300 transition duration-150 hover:border-cyan-400/60 hover:text-emerald-300"
+                className="rounded-[2px] border border-[#303235] bg-[#131519] px-2.5 py-1 text-[#dedede] transition duration-150 hover:border-[#00d892] hover:bg-[#002923] hover:text-[#00d892]"
               >
-                ${ticker}
+                {ticker} ▸
               </button>
             ))}
           </div>
