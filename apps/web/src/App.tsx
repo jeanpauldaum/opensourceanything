@@ -22,6 +22,7 @@ import {
   INITIAL_TELEMETRY
 } from './lib/initial-ledger';
 import { WikipediaGlobePortal } from './components/WikipediaGlobePortal';
+import { MovementManifestoSection } from './components/MovementManifestoSection';
 import { HomeGpuSimulator } from './components/HomeGpuSimulator';
 import { ComputeLeaderboard } from './components/ComputeLeaderboard';
 import { Sp500AtlasTable } from './components/Sp500AtlasTable';
@@ -254,6 +255,10 @@ export const App: React.FC = () => {
             />
 
             <div className="mx-auto max-w-6xl space-y-8 px-4 py-9 sm:px-6">
+              <MovementManifestoSection
+                onOpenThesis={() => navigate({ view: 'thesis' })}
+              />
+
               {entries.length > 0 && (
                 <HomeGpuSimulator
                   heading="How fast home computers could write the missing software across all 500 companies"
