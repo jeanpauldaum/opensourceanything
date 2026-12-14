@@ -6,6 +6,7 @@ import type {
   NetworkTelemetry,
   SP500IndexEntry
 } from '@osa/shared';
+import { Sun, Moon } from 'lucide-react';
 import {
   fetchCompanyTearDown,
   fetchOpenTasks,
@@ -51,6 +52,8 @@ function parseHashRoute(): ActiveRoute {
 }
 
 export const App: React.FC = () => {
+  // Strictly starts in Light Mode across the entire site by default
+  const [isDark, setIsDark] = useState<boolean>(false);
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
   const [entries, setEntries] = useState<SP500IndexEntry[]>(INITIAL_SP500);
   const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>(INITIAL_PRIMITIVES);
@@ -63,6 +66,10 @@ export const App: React.FC = () => {
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState('ALL');
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
 
   const navigate = (next: ActiveRoute) => {
     if (next.view === 'atlas') window.location.hash = '/';
@@ -131,35 +138,35 @@ export const App: React.FC = () => {
   }, [entries]);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#fbfcfc] text-[#111212]">
-      {/* Quartr Signature Top Institutional Announcement Bar (#0d0d0e) */}
-      <div className="border-b border-[#1f2124] bg-[#0d0d0e] px-4 py-1.5 text-center text-[11.5px] text-[#fcfdfd]">
+    <div className="min-h-dvh flex flex-col bg-[var(--bg-page)] text-[var(--ink-primary)]">
+      {/* Light-Mode Top Institutional Announcement Strip */}
+      <div className="border-b border-[var(--line-soft)] bg-[var(--bg-well)] px-4 py-1.5 text-center text-[11.5px] text-[var(--ink-primary)]">
         <span className="q-head">OpenSourceAnything Atlas</span>{' '}
-        <span className="text-[rgba(252,253,253,0.70)]">
+        <span className="text-[var(--ink-secondary)]">
           maps 500 S&amp;P registrants ($54.38T) into deployable open-source stacks &amp; regional hardware BOMs.
         </span>{' '}
         <button
           type="button"
           onClick={() => navigate({ view: 'thesis' })}
-          className="ml-1.5 q-head text-[#00d892] hover:underline"
+          className="ml-1.5 q-head text-[var(--accent-green)] hover:underline"
         >
           Read briefing ›
         </button>
       </div>
 
-      {/* Machined Oxide Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#1f2124] bg-[#0b0e12] text-[#dedede]">
+      {/* Unified Light-First Navigation Header */}
+      <header className="sticky top-0 z-30 border-b border-[var(--line-soft)] bg-[var(--bg-surface)]/95">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             type="button"
             onClick={() => navigate({ view: 'atlas' })}
             className="flex items-center gap-2.5 text-left"
           >
-            <span className="flex size-6 items-center justify-center rounded-[2px] border border-[#303235] bg-[#181a1d] font-mono text-[10.5px] text-[#00d892]">
+            <span className="flex size-6 items-center justify-center rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-well)] font-mono text-[10.5px] text-[var(--accent-green)]">
               0x
             </span>
-            <span className="font-mono text-[13px] tracking-[0.04em] uppercase text-[#dedede]">
-              OPENSOURCEANYTHING<span className="text-[#818284]">.COM</span>
+            <span className="q-head text-[14px] text-[var(--ink-primary)]">
+              OpenSourceAnything<span className="text-[var(--ink-muted)]">.com</span>
             </span>
           </button>
 
@@ -168,49 +175,58 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => navigate({ view: 'atlas' })}
               className={cn(
-                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
+                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
                 route.view === 'atlas' || route.view === 'company'
-                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
-                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
+                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
               )}
             >
-              SOLUTIONS ATLAS
+              Solutions Atlas
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'primitives' })}
               className={cn(
-                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
+                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
                 route.view === 'primitives'
-                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
-                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
+                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
               )}
             >
-              CLEAN-ROOM PRIMITIVES ({primitives.length})
+              Clean-Room Primitives ({primitives.length})
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'thesis' })}
               className={cn(
-                'rounded-[2px] px-3 py-1.5 ox-label transition duration-150',
+                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
                 route.view === 'thesis'
-                  ? 'bg-[#002923] text-[#00d892] ring-1 ring-inset ring-[#00d892]/30'
-                  : 'text-[#a3a4a5] hover:bg-[#181a1d] hover:text-[#dedede]'
+                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
               )}
             >
-              RESEARCH BRIEF
+              Research Brief
             </button>
           </nav>
 
-          <div className="hidden items-center gap-2.5 rounded-[2px] border border-[#1f2124] bg-[#131519] px-3 py-1 font-mono text-[11px] tabular-nums lg:flex">
-            <span className="inline-block size-1.5 rounded-full bg-[#00d892]" />
-            <span className="text-[#dedede]">{telemetry.localOpenWeightGpuHours.toFixed(2)} GPU HRS</span>
-            <span className="text-[#303235]">/</span>
-            <span className="text-[#a3a4a5]">{telemetry.provisionalArtifacts} PROVISIONAL</span>
-            <span className="text-[#303235]">/</span>
-            <span className="text-[#00d892]">{telemetry.quorumVerifiedArtifacts} QUORUM 2/2</span>
+          <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] px-3 py-1 font-mono text-[11px] tabular-nums lg:flex">
+              <span className="inline-block size-1.5 rounded-full bg-[var(--accent-green)]" />
+              <span className="text-[var(--ink-primary)]">{telemetry.localOpenWeightGpuHours.toFixed(2)} GPU HRS</span>
+              <span className="text-[var(--ink-muted)]">/</span>
+              <span className="text-[var(--accent-green)]">{telemetry.quorumVerifiedArtifacts} QUORUM 2/2</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsDark((d) => !d)}
+              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="flex size-8 items-center justify-center rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition duration-150 hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]"
+            >
+              {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            </button>
           </div>
         </div>
       </header>
@@ -226,6 +242,7 @@ export const App: React.FC = () => {
               verifiedCount={telemetry.quorumVerifiedArtifacts}
               localGpuHours={telemetry.localOpenWeightGpuHours}
               gitCommits={telemetry.gitCommitsRecorded}
+              isDark={isDark}
               onSearchChange={setSearchQuery}
               onSectorChange={setSelectedSector}
               onSelectCompany={(ticker) => navigate({ view: 'company', ticker })}
@@ -279,15 +296,15 @@ export const App: React.FC = () => {
       </main>
 
       {/* Institutional Legal & Forkable Ledger Footer */}
-      <footer className="border-t border-[rgba(9,10,11,0.12)] bg-[#f4f3f0] py-7">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-[rgba(9,10,11,0.65)] sm:flex-row sm:items-center sm:px-6">
+      <footer className="border-t border-[var(--line-soft)] bg-[var(--bg-well)] py-7">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:px-6">
           <p className="max-w-3xl leading-relaxed text-pretty">
-            <strong className="q-head text-[#111212]">
+            <strong className="q-head text-[var(--ink-primary)]">
               Public-Interest Research &amp; Nominative Fair-Use Disclosure:
             </strong>{' '}
             OpenSourceAnything (`osa`) is an independent macroeconomic and open-engineering research terminal. All corporate names and stock tickers identify publicly traded SEC registrants strictly for comparative economic analysis; no affiliation or endorsement exists. All clean-room primitives in `ledger/primitives/` are vendor-blind MIT / Apache-2.0 works derived from public statutes, standards, and expired patents.
           </p>
-          <div className="shrink-0 font-mono text-[11px] text-[#111212]">
+          <div className="shrink-0 font-mono text-[11px] text-[var(--ink-primary)]">
             <a href="https://opensourceanything.com" className="hover:underline">
               opensourceanything.com
             </a>
@@ -296,7 +313,7 @@ export const App: React.FC = () => {
               href="https://github.com/jeanpauldaum/opensourceanything"
               target="_blank"
               rel="noreferrer"
-              className="text-[#046c4e] hover:underline"
+              className="text-[var(--accent-green)] hover:underline"
             >
               Fork `ledger/` on GitHub
             </a>
