@@ -66,14 +66,27 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
         </p>
 
         <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
-          2. Why running AI on your own computer matters
+          2. From corporate hierarchy to open intelligence at the edge
+        </h2>
+        <p>
+          In his November 2026 Harvard Business Review interview (&ldquo;Building a Company Around Intelligence&rdquo;), Jack Dorsey observed that &ldquo;a company itself is a technology.&rdquo; Since Rome and the railroads, departments and layers of middle management existed as a manual information-routing system—passing status updates, rules, and accountability up and down a pyramid because human bandwidth could not put everyone in the same room.
+        </p>
+        <p>
+          Once a live central intelligence system and shared operational model hold the records, workflows, and context directly, that middle routing pyramid becomes obsolete. Humans move out to the edge—acting as builders, directly responsible owners, and craft coaches where the work meets customers, ethics, and physical craft. Because AI makes generating software cheap, human judgment at the edge becomes the true scarce resource.
+        </p>
+        <p>
+          OpenSourceAnything takes that structural shift beyond any single corporation: when the core intelligence layer and business software are open source and run on local hardware, communities no longer need a $100 billion corporate middleman at all. Five people at the edge in a regional food depot, county repair shop, or independent clinic get the full operational nervous system of an S&amp;P 500 incumbent, paired with local judgment and direct accountability.
+        </p>
+
+        <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
+          3. Why running AI on your own computer matters
         </h2>
         <p>
           If capable AI models are only allowed behind three or four metered cloud services, monthly software rent never goes away. It simply moves from old software subscriptions to per-message cloud bills with remote shutoff switches. When open-weight AI models run directly on a home desktop, a farm workshop computer, or a small office server, there is no monthly toll and nobody can turn your tools off remotely.
         </p>
 
         <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
-          3. Physical businesses and expired 20-year patents
+          4. Physical businesses and expired 20-year patents
         </h2>
         <p>
           Physical industries are opening up too. Under U.S. patent law, utility patents expire into the public domain after twenty years, free for anyone to manufacture and improve. Foundational 1990s patents on GPS tractor steering and multi-zone cold-warehouse staging have already expired. Combining those public-domain mechanical designs with off-the-shelf sensors and free routing software lets a four- or five-person local team run services that once required a national conglomerate.

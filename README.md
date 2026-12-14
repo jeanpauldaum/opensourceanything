@@ -26,6 +26,24 @@ OpenSourceAnything (`osa`) is an open public ledger—and a volunteer home-compu
 
 ---
 
+## A Company Is Just an Old Routing Technology
+
+In his November 2026 *Harvard Business Review* interview (*"Building a Company Around Intelligence"*), Jack Dorsey named what corporate org charts have actually been since Rome and the railroads:
+
+> *"A company itself is a technology. The way we organize, the way we build into departments, how we meet..."*
+
+For centuries, corporate hierarchy was a manual information-routing protocol. Companies needed layers of middle managers—and bloated enterprise software built to mirror those layers—to pass context, tasks, and accountability up and down a pyramid because everyone couldn't stand in the same room.
+
+Replace that manual routing pyramid with a live **core intelligence system**—a shared operational model that holds the records, rules, workflows, and state of the business directly—and the middle layers lose their reason to exist. As Dorsey put it: *"You have this core central intelligence within the company that represents everything that we're doing, and around the edge you have the humans."* When AI makes building software cheap, execution stops being the bottleneck. **Human judgment at the edge**—taste, local trust, accountability, and deciding what is actually worth building and standing behind—becomes the scarce resource.
+
+Inside a giant firm, moving from hierarchy to intelligence lets one company run with a fraction of its old headcount. **OpenSourceAnything takes that insight to its logical conclusion across the entire S&P 500:**
+
+If a corporation is an information-routing machine wrapped around a core intelligence system, **what happens when that core intelligence system is open source and runs on a $4,800 computer in your own shop?**
+
+You don't need the $100 billion corporation in the middle anymore. Four mechanics in a county tractor shop, five people running an 80-restaurant cold-storage depot, or three doctors in an independent clinic *are* the edge. They get the same live operational nervous system as a Fortune 500 headquarters—paired with the local judgment and skin in the game that no distant bureaucracy can ever automate.
+
+---
+
 ## Why Local Open-Source AI Is the Whole Fight
 
 If capable AI is only allowed to live behind three metered cloud APIs, software rent never goes away. You just trade old per-seat subscriptions for a per-message cloud landlord with a price dial and a remote off-switch.
