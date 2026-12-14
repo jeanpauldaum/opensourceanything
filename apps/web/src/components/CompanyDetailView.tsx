@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { AutomationHorizon, CompanyTearDown, SupplyChainStage } from '@osa/shared';
-import { ArrowLeft, ExternalLink, Lock, Unlock, Copy, Check } from 'lucide-react';
+import { ExternalLink, Lock, Unlock, Copy, Check } from 'lucide-react';
 import { HomeGpuSimulator } from './HomeGpuSimulator';
 import { cn, formatBillions, formatUsd } from '../lib/utils';
 
@@ -11,30 +11,50 @@ interface CompanyDetailViewProps {
 }
 
 const STAGE_LABELS: Record<SupplyChainStage, string> = {
-  RAW_INPUTS: '01 // RAW INPUTS & TIER-2 PROCUREMENT',
-  MANUFACTURING_PROCESSING: '02 // MANUFACTURING, PROCESSING & WORKCELLS',
-  LOGISTICS_DISTRIBUTION: '03 // WAREHOUSING, RETROFIT & STAGING',
-  LAST_MILE_FIELD: '04 // LAST-MILE DELIVERY & FIELD AUTONOMY'
+  RAW_INPUTS: 'Stage 1: Raw materials and parts sourcing',
+  MANUFACTURING_PROCESSING: 'Stage 2: Workshop, factory, and processing',
+  LOGISTICS_DISTRIBUTION: 'Stage 3: Warehouses, cold storage, and staging',
+  LAST_MILE_FIELD: 'Stage 4: Delivery trucks and field equipment'
 };
 
 const HORIZON_BADGE: Record<AutomationHorizon, { label: string; classes: string }> = {
   AUTOMATABLE_TODAY: {
-    label: 'READY TODAY · COTS + OPEN AI',
-    classes: 'bg-[var(--accent-green-bg)] text-[var(--accent-green)] ring-1 ring-inset ring-[var(--accent-green-ring)]'
+    label: 'Ready today with off-the-shelf parts',
+    classes: 'bg-[var(--bg-sky-soft)] text-[var(--blue-deep)]'
   },
   EXPIRED_PATENT_UNLOCK: {
-    label: 'PUBLIC DOMAIN · EXPIRED PATENT',
-    classes: 'bg-[var(--accent-green-bg)] text-[var(--accent-green)] ring-1 ring-inset ring-[var(--accent-green-ring)]'
+    label: 'Free to build (expired patent)',
+    classes: 'bg-[var(--bg-sky-soft)] text-[var(--blue-deep)]'
   },
   ROBOTICS_FRONTIER_1_3YR: {
-    label: '1–3 YR DEXTERITY FRONTIER',
-    classes: 'border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+    label: '1 to 3 year robotics upgrade',
+    classes: 'border border-[var(--line-divider)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
   },
   HARD_ATOMS_OR_PATENT_LOCKED: {
-    label: 'QUARANTINED PATENT / HARD CAPEX',
-    classes: 'bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]'
+    label: 'Heavy factory or active patent',
+    classes: 'bg-[var(--bg-rose-soft)] text-[var(--rose-deep)]'
   }
 };
+
+const PLAIN_CAPABILITY_LAYER: Record<string, string> = {
+  DATA_MODEL: 'Database & records',
+  DATA_SCHEMA: 'Database & records',
+  SOFTWARE_LOGIC: 'Core software rules',
+  WORKFLOW_ENGINE: 'Daily business workflows',
+  WORKFLOW_ORCHESTRATION: 'Daily business workflows',
+  COMPLIANCE_REGULATORY: 'Public tax & legal rules',
+  REGULATORY_RESIDUAL: 'Heavy equipment, credit, or licenses',
+  API_INTEGRATION: 'Connections & data feeds',
+  PHYSICAL_ROBOTICS: 'Physical machines & automation',
+  PHYSICAL_AUTOMATION: 'Physical machines & automation',
+  NETWORK_LIQUIDITY: 'Marketplace & shared network'
+};
+
+function formatPlainLayer(layer: string): string {
+  if (PLAIN_CAPABILITY_LAYER[layer]) return PLAIN_CAPABILITY_LAYER[layer];
+  const lower = layer.replace(/_/g, ' ').toLowerCase();
+  return lower.charAt(0).toUpperCase() + lower.slice(1);
+}
 
 export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
   company,
@@ -50,189 +70,248 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const openAndBuildablePct = company.moatSplit.alreadyOpenPct + company.moatSplit.cleanRoomGapPct;
+
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-7 sm:px-6">
+    <div className="mx-auto max-w-6xl space-y-7 px-4 py-8 sm:px-6">
+      {/* Top Navigation Row: No arrow on internal back button; external link icon ONLY on external sec.gov link */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 self-start rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-[12.5px] q-head text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-well)]"
+          className="min-h-11 self-start rounded-[10px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-4 text-[13.5px] font-medium text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
         >
-          <ArrowLeft className="size-3.5" />
-          Back to S&amp;P 500 Solutions Ledger
+          Back to all 500 companies
         </button>
 
         <a
           href={company.edgar10kUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+          className="min-h-11 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--blue-deep)] underline-offset-4 hover:underline"
         >
-          <span className="inline-block size-1.5 rounded-full bg-[var(--accent-blue)]" />
-          <span>SEC EDGAR PRIMARY FILINGS · CIK {company.cik}</span>
-          <ExternalLink className="size-3.5" />
+          <span>View public SEC 10-K financial report (ID {company.cik})</span>
+          <ExternalLink strokeWidth={1.75} className="size-3.5" aria-hidden="true" />
         </a>
       </div>
 
-      {/* Executive Summary Card */}
-      <section className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-6">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
+      {/* Company Overview Surface (flat OKLCH atmosphere band) */}
+      <section className="rounded-[20px] border border-[var(--line-divider)] atmosphere-band p-6 sm:p-7">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-well)] px-2.5 py-0.5 font-mono text-xs font-medium text-[var(--ink-primary)]">
+            <div className="flex flex-wrap items-center gap-2 text-[13px]">
+              <span className="rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-[var(--blue-deep)]">
                 {company.ticker}
               </span>
-              <span className="text-[13px] text-[var(--ink-secondary)]">
-                {company.sector} · {company.subIndustry}
+              <span className="text-[var(--ink-body)]">
+                {company.sector}, {company.subIndustry}
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10.5px] text-[var(--ink-primary)]">
-                <span
-                  className={cn(
-                    'inline-block size-1.5 rounded-full',
-                    company.verificationTier === 'QUORUM_VERIFIED'
-                      ? 'bg-[var(--accent-green)]'
-                      : 'bg-[var(--accent-amber)]'
-                  )}
-                />
-                {company.verificationTier === 'QUORUM_VERIFIED' ? 'QUORUM VERIFIED (2/2)' : company.verificationTier}
+              <span
+                className={cn(
+                  'rounded-[6px] px-2.5 py-0.5 text-[12px] font-medium',
+                  company.verificationTier === 'QUORUM_VERIFIED'
+                    ? 'bg-[var(--bg-surface)] text-[var(--blue-deep)]'
+                    : 'bg-[var(--bg-rose-soft)] text-[var(--rose-deep)]'
+                )}
+              >
+                {company.verificationTier === 'QUORUM_VERIFIED'
+                  ? 'Hand-audited blueprint (verified by 2 computers)'
+                  : 'Sector estimate from public SEC filings'}
               </span>
             </div>
-            <h1 className="mt-2.5 q-head-hero text-3xl text-balance text-[var(--ink-primary)] sm:text-[38px]">
+
+            <h1 className="mt-3 text-3xl text-balance sm:text-[40px]">
               {company.legalName}
             </h1>
-            <p className="mt-3 max-w-3xl text-[15px] leading-[1.5] text-pretty text-[var(--ink-secondary)]">
+            <p className="mt-3 text-[15.5px] leading-[1.55] text-[var(--ink-body)]">
               {company.executiveXRay}
             </p>
           </div>
 
-          <div className="grid shrink-0 grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-2">
-            <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3.5">
-              <div className="ox-label text-[var(--ink-muted)]">MARKET CAP</div>
-              <div className="mt-1 q-head text-[20px] tabular-nums text-[var(--ink-primary)]">
+          {/* 4 Financial Figures separated by alpha hairlines */}
+          <dl className="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-4 sm:min-w-[300px]">
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Market value</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
                 {formatBillions(company.marketCapBillions)}
-              </div>
+              </dd>
             </div>
-            <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3.5">
-              <div className="ox-label text-[var(--ink-muted)]">ANNUAL REVENUE</div>
-              <div className="mt-1 q-head text-[20px] tabular-nums text-[var(--ink-primary)]">
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Yearly sales</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
                 {formatBillions(company.annualRevenueBillions)}
-              </div>
+              </dd>
             </div>
-            <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3.5">
-              <div className="ox-label text-[var(--ink-muted)]">OP. MARGIN</div>
-              <div className="mt-1 q-head text-[20px] tabular-nums text-[var(--ink-primary)]">
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Profit margin</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
                 {company.operatingMarginPct}%
-              </div>
+              </dd>
             </div>
-            <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-subtle)] p-3.5">
-              <div className="ox-label text-[var(--accent-blue)]">MARGIN POOL</div>
-              <div className="mt-1 q-head text-[20px] tabular-nums text-[var(--ink-primary)]">
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Est. yearly markup</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--rose-deep)]">
                 {formatBillions(company.estimatedAnnualRentBillions)}/yr
-              </div>
+              </dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div className="mt-5 rounded-[8px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11.5px]">
-            <span className="text-[var(--accent-green)]">
-              ■ {company.moatSplit.alreadyOpenPct}% Deployable Permissive Open Source Today
-            </span>
-            <span className="text-[var(--accent-blue)]">
-              ■ {company.moatSplit.cleanRoomGapPct}% Clean-Room Spec Delta ({company.homeGpuHoursToReplicate.toLocaleString()} GPU hrs)
-            </span>
-            <span className="text-[var(--ink-secondary)]">
-              ■ {company.moatSplit.hardAtomsAndPatentsPct}% Physical Capex / Active Patents / Charters
-            </span>
-          </div>
-          <div className="mt-2 flex h-2.5 w-full overflow-hidden rounded-[2px] bg-[var(--bg-subtle)]">
-            <div style={{ width: `${company.moatSplit.alreadyOpenPct}%` }} className="bg-[var(--accent-green)]" />
-            <div style={{ width: `${company.moatSplit.cleanRoomGapPct}%` }} className="bg-[var(--accent-blue)]" />
-            <div style={{ width: `${company.moatSplit.hardAtomsAndPatentsPct}%` }} className="bg-[#c7c2b6]" />
+        {/* Chart + 1-sentence summary + accessible table of the same data */}
+        <div className="mt-6 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
+          <h2 className="text-[18px]">
+            How much of {company.legalName} can be replaced with open tools
+          </h2>
+          <p className="mt-1 text-[14px] text-[var(--ink-body)]">
+            Roughly {openAndBuildablePct}% of this business model is covered by free open-source software that already exists today or missing software that home computers can write, while {company.moatSplit.hardAtomsAndPatentsPct}% involves physical equipment, active patents, or government charters.
+          </p>
+
+          <div
+            aria-hidden="true"
+            className="mt-3.5 flex h-3.5 w-full overflow-hidden rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-mist)]"
+          >
+            <div
+              style={{
+                width: `${company.moatSplit.alreadyOpenPct}%`,
+                background: 'var(--bar-open-gradient)'
+              }}
+            />
+            <div
+              style={{
+                width: `${company.moatSplit.cleanRoomGapPct}%`,
+                background: 'var(--bar-build-gradient)'
+              }}
+            />
+            <div
+              style={{ width: `${company.moatSplit.hardAtomsAndPatentsPct}%` }}
+              className="bg-[var(--line-control)] opacity-35"
+            />
           </div>
 
-          <div className="mt-3.5 grid grid-cols-1 gap-4 border-t border-[var(--line-soft)] pt-3.5 text-[13px] leading-[1.45] md:grid-cols-2">
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[13px]">
+              <thead>
+                <tr className="border-b border-[var(--line-divider)] text-[var(--ink-muted)]">
+                  <th className="py-2 pr-3 font-medium">Part of the business</th>
+                  <th className="py-2 px-3 font-medium">What it means in plain English</th>
+                  <th className="py-2 pl-3 text-right font-medium">Share</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line-divider)] tabular-nums">
+                <tr>
+                  <td className="py-2 pr-3 font-medium text-[var(--blue-deep)]">Free open-source today</td>
+                  <td className="py-2 px-3 text-[var(--ink-body)]">
+                    Already available as free MIT or Apache-2.0 software anyone can download
+                  </td>
+                  <td className="py-2 pl-3 text-right font-semibold text-[var(--blue-deep)]">
+                    {company.moatSplit.alreadyOpenPct}%
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-3 font-medium text-[var(--rose-deep)]">Missing software to write</td>
+                  <td className="py-2 px-3 text-[var(--ink-body)]">
+                    Estimated at {company.homeGpuHoursToReplicate.toLocaleString()} hours of home computer time ({formatUsd(company.electricityCostUsd)} of electricity)
+                  </td>
+                  <td className="py-2 pl-3 text-right font-semibold text-[var(--rose-deep)]">
+                    {company.moatSplit.cleanRoomGapPct}%
+                  </td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-3 font-medium text-[var(--ink-primary)]">Physical equipment or licenses</td>
+                  <td className="py-2 px-3 text-[var(--ink-body)]">
+                    Trucks, warehouses, machines, active 20-year patents, or government licenses
+                  </td>
+                  <td className="py-2 pl-3 text-right font-semibold text-[var(--ink-primary)]">
+                    {company.moatSplit.hardAtomsAndPatentsPct}%
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-4 grid grid-cols-1 gap-5 border-t border-[var(--line-divider)] pt-4 text-[13.5px] leading-[1.5] md:grid-cols-2">
             <div>
-              <div className="ox-label text-[var(--ink-muted)]">INCUMBENT TOLLBOOTH MECHANISM</div>
-              <p className="mt-1 text-[var(--ink-primary)]">{company.rentExtractionMechanism}</p>
+              <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                How customers get locked in today
+              </h3>
+              <p className="mt-1 text-[var(--ink-body)]">{company.rentExtractionMechanism}</p>
             </div>
             <div>
-              <div className="ox-label text-[var(--ink-muted)]">RESIDUAL NON-CODE BARRIER</div>
-              <p className="mt-1 text-[var(--ink-primary)]">{company.residualMoatAnalysis}</p>
+              <h3 className="text-[14px] font-semibold text-[var(--ink-primary)]">
+                What still requires physical equipment or licenses
+              </h3>
+              <p className="mt-1 text-[var(--ink-body)]">{company.residualMoatAnalysis}</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Deployable Open Solution Blueprint (Minimum Viable Local Scale) */}
+      {/* Small Local Team Blueprint */}
       {company.minimumViableLocalScale && (
-        <section className="rounded-[10px] border border-[var(--accent-green-ring)] bg-[var(--bg-surface)] p-6">
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
+        <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-[4px] bg-[var(--accent-green-bg)] px-2.5 py-1 ox-label text-[var(--accent-green)]">
-                <span>DEPLOYABLE OPEN SOLUTION // MINIMUM VIABLE LOCAL SCALE</span>
-              </div>
-              <h2 className="mt-2 q-head text-[24px] text-[var(--ink-primary)]">
-                {company.minimumViableLocalScale.headline}
+              <h2 className="text-[22px] sm:text-[24px]">
+                What it costs a small local team: {company.minimumViableLocalScale.headline}
               </h2>
-              <p className="mt-1 max-w-3xl text-[14px] leading-[1.45] text-[var(--ink-secondary)]">
+              <p className="mt-2 text-[14.5px] leading-[1.5] text-[var(--ink-body)]">
                 {company.minimumViableLocalScale.regionalUnitDescription}
               </p>
             </div>
 
-            <div className="grid shrink-0 grid-cols-3 gap-2.5">
-              <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3">
-                <div className="ox-label text-[var(--ink-muted)]">TEAM</div>
-                <div className="mt-0.5 q-head text-[18px] tabular-nums text-[var(--ink-primary)]">
+            <dl className="grid shrink-0 grid-cols-3 gap-4 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-sky-soft)] px-4 py-3 text-left">
+              <div>
+                <dt className="text-[12px] text-[var(--ink-muted)]">Team size</dt>
+                <dd className="mt-0.5 text-[18px] font-semibold tabular-nums text-[var(--ink-primary)]">
                   {company.minimumViableLocalScale.teamSize}{' '}
                   {company.minimumViableLocalScale.teamSize === 1 ? 'person' : 'people'}
-                </div>
+                </dd>
               </div>
-              <div className="rounded-[6px] border border-[var(--accent-green-ring)] bg-[var(--accent-green-bg)] p-3">
-                <div className="ox-label text-[var(--accent-green)]">TOTAL CAPEX</div>
-                <div className="mt-0.5 q-head text-[18px] tabular-nums text-[var(--accent-green)]">
+              <div>
+                <dt className="text-[12px] text-[var(--ink-muted)]">Startup equipment</dt>
+                <dd className="mt-0.5 text-[18px] font-semibold tabular-nums text-[var(--blue-deep)]">
                   {formatUsd(company.minimumViableLocalScale.totalCapexUsd)}
-                </div>
+                </dd>
               </div>
-              <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3">
-                <div className="ox-label text-[var(--ink-muted)]">PAYBACK</div>
-                <div className="mt-0.5 q-head text-[18px] tabular-nums text-[var(--ink-primary)]">
-                  {company.minimumViableLocalScale.estimatedPaybackMonths} mo
-                </div>
+              <div>
+                <dt className="text-[12px] text-[var(--ink-muted)]">Est. payback</dt>
+                <dd className="mt-0.5 text-[18px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                  {company.minimumViableLocalScale.estimatedPaybackMonths} months
+                </dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          <div className="mt-4 rounded-[6px] bg-[var(--bg-subtle)] px-4 py-3 text-[13px] text-[var(--ink-primary)]">
-            <strong className="q-head">Regional Output &amp; Savings:</strong>{' '}
+          <div className="mt-4 rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] px-4 py-3 text-[13.5px] text-[var(--ink-primary)]">
+            <strong className="font-semibold">Expected local output and savings:</strong>{' '}
             {company.minimumViableLocalScale.annualThroughputDescription}
           </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
-            <span className="ox-label text-[var(--ink-muted)]">READY OPEN STACK:</span>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-[13px] font-medium text-[var(--ink-muted)]">Free software used:</span>
             {company.minimumViableLocalScale.openStackSummary.map((item) => (
               <span
                 key={item}
-                className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--bg-page)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]"
+                className="rounded-[7px] border border-[var(--line-divider)] bg-[var(--bg-mist)] px-2.5 py-1 text-[12px] font-medium text-[var(--ink-primary)]"
               >
                 {item}
               </span>
             ))}
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
+          <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
             {company.minimumViableLocalScale.equipmentBreakdown.map((eq) => (
               <div
                 key={eq.label}
-                className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-3.5"
+                className="rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="q-head text-[13px] text-[var(--ink-primary)]">{eq.label}</span>
-                  <span className="font-mono text-[12.5px] tabular-nums text-[var(--accent-green)]">
+                  <h3 className="text-[14.5px] font-semibold text-[var(--ink-primary)]">{eq.label}</h3>
+                  <span className="font-semibold tabular-nums text-[var(--blue-deep)]">
                     {formatUsd(eq.costUsd)}
                   </span>
                 </div>
-                <p className="mt-1 text-[12px] leading-[1.4] text-[var(--ink-secondary)]">{eq.notes}</p>
+                <p className="mt-1.5 text-[13px] leading-[1.45] text-[var(--ink-body)]">{eq.notes}</p>
               </div>
             ))}
           </div>
@@ -240,41 +319,43 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
       )}
 
       <HomeGpuSimulator
-        title={`Consumer GPU Time to Clean-Room Replicate ${company.ticker}'s Software & Spec Delta`}
+        heading={`How fast home computers could write the missing software for ${company.legalName}`}
         baseGpuHours={company.homeGpuHoursToReplicate}
         annualRentBillions={company.estimatedAnnualRentBillions}
         compact
       />
 
-      {/* Capability Dependency Graph */}
-      <section className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-6">
-        <div className="ox-label text-[var(--ink-muted)]">
-          OPEN ARCHITECTURE MAPPING // EXISTING PERMISSIVE REPOS FIRST
-        </div>
-        <h2 className="mt-0.5 q-head text-[20px] text-[var(--ink-primary)]">
-          Capability Dependency Graph &amp; Deployable Open Alternatives
+      {/* Capability Breakdown: 1 separate module per card */}
+      <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+        <h2 className="text-[22px]">
+          Free open-source tools that already cover parts of {company.legalName}
         </h2>
+        <p className="mt-1.5 text-[14px] text-[var(--ink-body)]">
+          Each block below shows an existing open-source project you can download today, plus any expired or active patents on that part of the business.
+        </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {company.capabilities.map((cap) => (
             <div
               key={cap.id}
-              className="flex flex-col justify-between rounded-[8px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4"
+              className="flex flex-col justify-between rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
-                  <span className="text-[var(--accent-blue)]">{cap.layer}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+                  <span className="font-medium text-[var(--blue-deep)]">
+                    {formatPlainLayer(cap.layer)}
+                  </span>
                   <span className="tabular-nums text-[var(--ink-muted)]">
-                    {cap.incumbentRevenueSharePct}% revenue share
+                    {cap.incumbentRevenueSharePct}% of company revenue
                   </span>
                 </div>
-                <h3 className="mt-1 q-head text-[16px] text-[var(--ink-primary)]">{cap.title}</h3>
-                <p className="mt-1 text-[13px] leading-[1.45] text-[var(--ink-secondary)]">{cap.description}</p>
+                <h3 className="mt-1.5 text-[17px] text-[var(--ink-primary)]">{cap.title}</h3>
+                <p className="mt-1.5 text-[13.5px] leading-[1.5] text-[var(--ink-body)]">{cap.description}</p>
 
                 {cap.existingOss.length > 0 && (
-                  <div className="mt-3.5 space-y-1.5">
-                    <div className="ox-label text-[var(--accent-green)]">
-                      DEPLOYABLE OPEN-SOURCE FOUNDATION ({cap.alreadyOpenPct}% COVERAGE)
+                  <div className="mt-4 space-y-2">
+                    <div className="text-[12.5px] font-medium text-[var(--blue-deep)]">
+                      Free open-source tools available today ({cap.alreadyOpenPct}% ready)
                     </div>
                     {cap.existingOss.map((oss) => (
                       <a
@@ -282,14 +363,18 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                         href={oss.repoUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center justify-between rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-surface)] px-3 py-2 text-xs transition duration-150 hover:border-[var(--line-strong)]"
+                        className="min-h-11 flex items-center justify-between rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-3.5 py-2.5 text-[13px] transition duration-150 hover:border-[var(--line-control)]"
                       >
                         <div>
-                          <span className="q-head text-[var(--ink-primary)]">{oss.name}</span>{' '}
-                          <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">({oss.license})</span>
-                          <div className="mt-0.5 text-[11.5px] text-[var(--ink-secondary)]">{oss.role}</div>
+                          <span className="font-semibold text-[var(--ink-primary)]">{oss.name}</span>{' '}
+                          <span className="text-[12px] text-[var(--ink-muted)]">({oss.license} license)</span>
+                          <div className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">{oss.role}</div>
                         </div>
-                        <ExternalLink className="size-3.5 shrink-0 text-[var(--ink-muted)]" />
+                        <ExternalLink
+                          strokeWidth={1.75}
+                          className="ml-2 size-4 shrink-0 text-[var(--blue-deep)]"
+                          aria-hidden="true"
+                        />
                       </a>
                     ))}
                   </div>
@@ -298,46 +383,51 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                 {cap.patentLock && (
                   <div
                     className={cn(
-                      'mt-3 rounded-[6px] border p-3 text-xs',
+                      'mt-3.5 rounded-[8px] border border-[var(--line-divider)] p-3.5 text-[13px]',
                       cap.patentLock.status === 'EXPIRED_PUBLIC_DOMAIN'
-                        ? 'border-[var(--accent-green-ring)] bg-[var(--accent-green-bg)] text-[var(--ink-primary)]'
-                        : 'border-[var(--accent-amber)]/30 bg-[var(--accent-amber-bg)] text-[var(--ink-primary)]'
+                        ? 'bg-[var(--bg-sky-soft)] text-[var(--ink-primary)]'
+                        : 'bg-[var(--bg-rose-soft)] text-[var(--ink-primary)]'
                     )}
                   >
-                    <div className="flex items-center gap-1.5 font-mono text-[11px]">
+                    <div className="flex flex-wrap items-center gap-2 font-medium">
                       {cap.patentLock.status === 'EXPIRED_PUBLIC_DOMAIN' ? (
-                        <Unlock className="size-3.5 text-[var(--accent-green)]" />
+                        <Unlock strokeWidth={1.75} className="size-4 text-[var(--blue-deep)]" aria-hidden="true" />
                       ) : (
-                        <Lock className="size-3.5 text-[var(--accent-amber)]" />
+                        <Lock strokeWidth={1.75} className="size-4 text-[var(--rose-deep)]" aria-hidden="true" />
                       )}
-                      <a href={cap.patentLock.url} target="_blank" rel="noreferrer" className="underline">
-                        {cap.patentLock.patentNumber}
+                      <a
+                        href={cap.patentLock.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 underline"
+                      >
+                        <span>Patent {cap.patentLock.patentNumber}</span>
+                        <ExternalLink strokeWidth={1.75} className="size-3" aria-hidden="true" />
                       </a>
                       <span>
-                        ·{' '}
                         {cap.patentLock.status === 'EXPIRED_PUBLIC_DOMAIN'
-                          ? `EXPIRED ${cap.patentLock.expirationDate} (PUBLIC DOMAIN)`
-                          : `QUARANTINED UNTIL ${cap.patentLock.expirationDate}`}
+                          ? `Expired on ${cap.patentLock.expirationDate} (free for anyone to build)`
+                          : `Active patent, off-limits until ${cap.patentLock.expirationDate}`}
                       </span>
                     </div>
-                    <p className="mt-1 text-[11.5px] text-[var(--ink-secondary)]">{cap.patentLock.unlockImpact}</p>
+                    <p className="mt-1.5 text-[12.5px] text-[var(--ink-body)]">{cap.patentLock.unlockImpact}</p>
                   </div>
                 )}
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-soft)] pt-3">
-                <div className="font-mono text-[11px] tabular-nums text-[var(--ink-muted)]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-divider)] pt-3">
+                <div className="text-[12.5px] tabular-nums text-[var(--ink-muted)]">
                   {cap.gpuHoursRequired > 0
-                    ? `Clean-room spec: ${cap.gpuHoursCompleted.toLocaleString()} / ${cap.gpuHoursRequired.toLocaleString()} GPU hrs`
-                    : 'Non-software physical or statutory charter layer'}
+                    ? `Missing code progress: ${cap.gpuHoursCompleted.toLocaleString()} of ${cap.gpuHoursRequired.toLocaleString()} computer-hours`
+                    : 'Physical equipment or government license'}
                 </div>
                 {cap.targetPrimitiveSlug && (
                   <button
                     type="button"
                     onClick={() => onSelectPrimitive(cap.targetPrimitiveSlug!)}
-                    className="rounded-[6px] bg-[var(--cta-bg)] px-3 py-1.5 text-[12px] q-head text-[var(--cta-ink)] transition duration-150 hover:opacity-90"
+                    className="min-h-11 rounded-[8px] bg-[var(--blue-action)] px-3.5 text-[13px] font-medium text-white transition duration-150 hover:opacity-95"
                   >
-                    Open Clean-Room Spec ▸
+                    Inspect brand-free code module
                   </button>
                 )}
               </div>
@@ -346,58 +436,65 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </div>
       </section>
 
-      {/* Physical Supply-Chain DAG & Hardware BOMs in Light Technical Schematic Style */}
+      {/* Step-by-Step Physical Supply Chain & Parts Price List */}
       {company.supplyChain.length > 0 && (
-        <section className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-4">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="ox-fig-tag">FIG. 03</span>
-                <span className="ox-label text-[var(--ink-secondary)]">
-                  PHYSICAL SUPPLY-CHAIN DAG &amp; PATH TO FULL AUTOMATION
-                </span>
-              </div>
-              <h2 className="mt-1.5 q-head text-[20px] text-[var(--ink-primary)]">
-                Hardware Bills of Materials, Expired Patents &amp; ROS2 Workcells
-              </h2>
-            </div>
+        <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5 sm:p-6">
+          <div className="border-b border-[var(--line-divider)] pb-4">
+            <h2 className="text-[22px]">
+              Step-by-step physical supply chain and parts price list
+            </h2>
+            <p className="mt-1.5 text-[14px] text-[var(--ink-body)]">
+              Where manual work slows things down today, how off-the-shelf sensors and open robotics automate each stage, and what every part costs.
+            </p>
           </div>
 
-          <div className="mt-4 space-y-4">
+          <div className="mt-5 space-y-4">
             {company.supplyChain.map((node) => {
               const badge = HORIZON_BADGE[node.horizon];
               return (
                 <div
                   key={node.id}
-                  className="rounded-[8px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4"
+                  className="rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4 sm:p-5"
                 >
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                    <div className="ox-label text-[var(--ink-muted)]">{STAGE_LABELS[node.stage]}</div>
-                    <span className={cn('self-start rounded-[4px] px-2 py-0.5 font-mono text-[10px]', badge.classes)}>
+                    <div className="text-[13px] font-medium text-[var(--blue-deep)]">
+                      {STAGE_LABELS[node.stage]}
+                    </div>
+                    <span className={cn('self-start rounded-[6px] px-2.5 py-1 text-[12px] font-medium', badge.classes)}>
                       {badge.label}
                     </span>
                   </div>
 
-                  <h3 className="mt-1.5 q-head text-[17px] text-[var(--ink-primary)]">{node.title}</h3>
+                  <h3 className="mt-1.5 text-[18px] text-[var(--ink-primary)]">{node.title}</h3>
 
-                  <div className="mt-3 grid grid-cols-1 gap-3 text-[13px] md:grid-cols-2">
-                    <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3">
-                      <div className="ox-label text-[var(--ink-muted)]">INCUMBENT / LABOR BOTTLENECK</div>
-                      <p className="mt-1 leading-[19px] text-[var(--ink-secondary)]">{node.currentLaborBottleneck}</p>
+                  <div className="mt-3.5 grid grid-cols-1 gap-3.5 text-[13.5px] md:grid-cols-2">
+                    <div className="rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-3.5">
+                      <div className="text-[12.5px] font-semibold text-[var(--rose-deep)]">
+                        Manual bottleneck today
+                      </div>
+                      <p className="mt-1 leading-[1.5] text-[var(--ink-body)]">
+                        {node.currentLaborBottleneck}
+                      </p>
                     </div>
-                    <div className="rounded-[6px] border border-[var(--accent-green-ring)] bg-[var(--accent-green-bg)] p-3">
-                      <div className="ox-label text-[var(--accent-green)]">DEPLOYABLE AUTOMATION SOLUTION</div>
-                      <p className="mt-1 leading-[19px] text-[var(--ink-primary)]">{node.automationPath}</p>
+                    <div className="rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-sky-soft)] p-3.5">
+                      <div className="text-[12.5px] font-semibold text-[var(--blue-deep)]">
+                        Open automation solution
+                      </div>
+                      <p className="mt-1 leading-[1.5] text-[var(--ink-primary)]">
+                        {node.automationPath}
+                      </p>
                     </div>
                   </div>
 
                   {node.ros2OrOpenStack.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center gap-1.5">
-                      <span className="ox-label text-[var(--ink-muted)]">OPEN STACK:</span>
+                    <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                      <span className="text-[12.5px] font-medium text-[var(--ink-muted)]">
+                        Open robotics &amp; control software:
+                      </span>
                       {node.ros2OrOpenStack.map((pkg) => (
                         <span
                           key={pkg}
-                          className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-primary)]"
+                          className="rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[12px] text-[var(--ink-primary)]"
                         >
                           {pkg}
                         </span>
@@ -406,27 +503,23 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                   )}
 
                   {node.bom.length > 0 && (
-                    <div className="mt-3 overflow-x-auto rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-surface)]">
-                      <table className="w-full text-left text-xs">
-                        <thead className="border-b border-[var(--line-soft)] bg-[var(--bg-well)] font-mono text-[10.5px] uppercase tracking-[0.04em] text-[var(--ink-muted)]">
+                    <div className="mt-4 overflow-x-auto rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-surface)]">
+                      <table className="w-full border-collapse text-left text-[13px]">
+                        <thead className="border-b border-[var(--line-divider)] bg-[var(--bg-mist)] text-[12px] text-[var(--ink-muted)]">
                           <tr>
-                            <th className="px-3.5 py-2 font-normal">BOM COMPONENT</th>
-                            <th className="px-3.5 py-2 font-normal">ENGINEERING SPEC</th>
-                            <th className="px-3.5 py-2 font-normal">PROCUREMENT CLASS</th>
-                            <th className="px-3.5 py-2 text-right font-normal">UNIT COST</th>
+                            <th className="px-3.5 py-2.5 font-medium">Part or equipment</th>
+                            <th className="px-3.5 py-2.5 font-medium">Details</th>
+                            <th className="px-3.5 py-2.5 font-medium">Availability</th>
+                            <th className="px-3.5 py-2.5 text-right font-medium">Est. unit price</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--line-soft)]">
+                        <tbody className="divide-y divide-[var(--line-divider)]">
                           {node.bom.map((b) => (
                             <tr key={b.item}>
-                              <td className="px-3.5 py-2.5 q-head text-[var(--ink-primary)]">{b.item}</td>
-                              <td className="px-3.5 py-2.5 font-mono text-[11px] text-[var(--ink-secondary)]">
-                                {b.spec}
-                              </td>
-                              <td className="px-3.5 py-2.5 font-mono text-[11px] text-[var(--accent-green)]">
-                                {b.openHardwareOrCots}
-                              </td>
-                              <td className="px-3.5 py-2.5 text-right font-mono tabular-nums text-[var(--ink-primary)]">
+                              <td className="px-3.5 py-2.5 font-medium text-[var(--ink-primary)]">{b.item}</td>
+                              <td className="px-3.5 py-2.5 text-[var(--ink-body)]">{b.spec}</td>
+                              <td className="px-3.5 py-2.5 text-[var(--blue-deep)]">{b.openHardwareOrCots}</td>
+                              <td className="px-3.5 py-2.5 text-right font-medium tabular-nums text-[var(--ink-primary)]">
                                 {formatUsd(b.estimatedUnitCostUsd)}
                               </td>
                             </tr>
@@ -442,45 +535,68 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </section>
       )}
 
-      <section className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
-        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-          <div className="text-xs text-[var(--ink-secondary)]">
-            <span className="ox-label text-[var(--accent-green)]">CONTRIBUTE VERIFICATION COMPUTE: </span>
-            Audit public SEC 10-K disclosures or run Room B blind primitive assertions locally.
+      {/* Help Verify This Company */}
+      <section className="rounded-[20px] border border-[var(--line-divider)] subtle-band p-5">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div>
+            <h2 className="text-[18px]">Help verify {company.legalName} on your computer</h2>
+            <p className="mt-1 text-[13.5px] text-[var(--ink-body)]">
+              Run this terminal command to check public SEC filings and test the brand-free open-source modules locally.
+            </p>
           </div>
-          <div className="flex items-center gap-2 rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-surface)] px-3 py-1.5">
-            <span className="font-mono text-xs text-[var(--accent-green)]">~&gt;</span>
-            <code className="font-mono text-xs text-[var(--ink-primary)] select-all">{tickerCmd}</code>
+          <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--line-control)] bg-[var(--bg-surface)] p-1.5 pl-3.5">
+            <code className="font-mono text-[12.5px] text-[var(--ink-primary)] select-all">{tickerCmd}</code>
             <button
               type="button"
               onClick={copyCmd}
-              aria-label="Copy company contribute CLI command"
-              className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-1 text-[var(--ink-secondary)] hover:text-[var(--accent-green)]"
+              aria-label={copied ? 'Command copied' : 'Copy company verification command'}
+              className="min-h-11 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-mist)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
             >
-              {copied ? <Check className="size-3.5 text-[var(--accent-green)]" /> : <Copy className="size-3.5" />}
+              <span className="icon-swap-wrap" aria-hidden="true">
+                <Check
+                  strokeWidth={1.75}
+                  className={cn(
+                    'icon-swap-item size-4 text-[var(--blue-deep)]',
+                    copied ? 'icon-swap-in' : 'icon-swap-out'
+                  )}
+                />
+                <Copy
+                  strokeWidth={1.75}
+                  className={cn(
+                    'icon-swap-item size-4 text-[var(--ink-body)]',
+                    !copied ? 'icon-swap-in' : 'icon-swap-out'
+                  )}
+                />
+              </span>
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
         </div>
       </section>
 
-      <section className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5">
-        <div className="ox-label text-[var(--ink-muted)]">
-          PRIMARY REGULATORY &amp; PATENT PROVENANCE (CLEAN-ROOM ROOM A)
-        </div>
-        <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+      {/* Public Records & Patent Sources */}
+      <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+        <h2 className="text-[18px]">Public government filings and patent records cited</h2>
+        <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
           {company.citations.map((cit, i) => (
             <a
               key={`${cit.url}-${i}`}
               href={cit.url}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] px-3.5 py-2.5 text-xs transition duration-150 hover:border-[var(--line-strong)]"
+              className="min-h-11 flex items-center justify-between rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] px-4 py-2.5 text-[13px] transition duration-150 hover:border-[var(--line-control)]"
             >
               <div className="min-w-0">
-                <div className="font-mono text-[10px] text-[var(--accent-blue)]">{cit.sourceType}</div>
-                <div className="truncate q-head text-[var(--ink-primary)]">{cit.title}</div>
+                <div className="text-[11.5px] font-medium text-[var(--blue-deep)]">
+                  {cit.sourceType.replace(/_/g, ' ')}
+                </div>
+                <div className="truncate font-medium text-[var(--ink-primary)]">{cit.title}</div>
               </div>
-              <ExternalLink className="ml-2 size-3.5 shrink-0 text-[var(--ink-muted)]" />
+              <ExternalLink
+                strokeWidth={1.75}
+                className="ml-3 size-4 shrink-0 text-[var(--blue-deep)]"
+                aria-hidden="true"
+              />
             </a>
           ))}
         </div>

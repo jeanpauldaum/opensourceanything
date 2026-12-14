@@ -17,115 +17,130 @@ export const PrimitivesAuditView: React.FC<PrimitivesAuditViewProps> = ({ primit
   if (!active) return null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-7 sm:px-6">
-      <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-6">
-        <div className="ox-label text-[var(--accent-green)]">
-          LAYER B // VENDOR-BLIND MIT &amp; APACHE-2.0 SOLUTION PRIMITIVES
-        </div>
-        <h1 className="mt-1 q-head-hero text-3xl text-[var(--ink-primary)]">
-          Clean-Room Open Primitives &amp; Signed Provenance Ledger
+    <div className="mx-auto max-w-6xl space-y-7 px-4 py-8 sm:px-6">
+      <section className="rounded-[20px] border border-[var(--line-divider)] atmosphere-band p-6 sm:p-7">
+        <h1 className="text-3xl text-balance sm:text-[38px]">
+          Free, brand-free software and hardware building blocks
         </h1>
-        <p className="mt-2 max-w-3xl text-[14.5px] leading-[1.45] text-[var(--ink-secondary)]">
-          Every module and hardware BOM below is synthesized inside Room B from vendor-blind functional specifications—zero corporate trademarks, zero stock tickers, zero ToS-gated documentation, and deterministic assertion suites.
+        <p className="mt-3 text-[15.5px] leading-[1.55] text-[var(--ink-body)]">
+          None of the open-source modules below copy any company’s private code, brand name, stock ticker, or private manuals. Each building block is written from scratch using public laws, open industry standards, and expired 20-year patents, so anyone can use or modify it freely under permissive MIT or Apache-2.0 licenses.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {primitives.map((p) => (
-            <button
-              key={p.slug}
-              type="button"
-              onClick={() => setSelectedSlug(p.slug)}
-              className={cn(
-                'rounded-[6px] border px-3.5 py-2 text-left font-mono text-xs transition duration-150',
-                p.slug === active.slug
-                  ? 'border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-ink)]'
-                  : 'border-[var(--line-strong)] bg-[var(--bg-well)] text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)]'
-              )}
-            >
-              <div>osa/{p.slug}</div>
-              <div className="mt-0.5 text-[10px] opacity-75">
-                {p.license} · {p.category}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line-soft)] pb-3.5">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="ox-fig-tag">SPEC</span>
-                  <span className="font-mono text-xs text-[var(--accent-green)]">osa/{active.slug}</span>
+        <div className="mt-5 flex flex-wrap gap-2.5" role="tablist" aria-label="Select a free building block">
+          {primitives.map((p) => {
+            const selected = p.slug === active.slug;
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => setSelectedSlug(p.slug)}
+                className={cn(
+                  'min-h-11 rounded-[10px] border px-4 py-2 text-left transition duration-150',
+                  selected
+                    ? 'border-[var(--blue-action)] bg-[var(--blue-action)] text-white'
+                    : 'border-[var(--line-control)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]'
+                )}
+              >
+                <div className="text-[13.5px] font-semibold">{p.title}</div>
+                <div className={cn('text-[11.5px]', selected ? 'text-white/85' : 'text-[var(--ink-muted)]')}>
+                  {p.license} license, {p.category.toLowerCase()}
                 </div>
-                <h2 className="mt-1.5 q-head text-[20px] text-[var(--ink-primary)]">{active.title}</h2>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="space-y-5 lg:col-span-2">
+          <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-divider)] pb-4">
+              <div>
+                <div className="font-mono text-[12px] text-[var(--blue-deep)]">osa/{active.slug}</div>
+                <h2 className="mt-1 text-[22px]">{active.title}</h2>
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px]">
-                <span className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-well)] px-2 py-0.5 text-[var(--ink-primary)]">
-                  {active.license}
+              <div className="flex items-center gap-2 text-[12px] font-medium">
+                <span className="rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-mist)] px-2.5 py-1 text-[var(--ink-primary)]">
+                  {active.license} license
                 </span>
-                <span className="rounded-[4px] bg-[var(--accent-green-bg)] px-2 py-0.5 text-[var(--accent-green)]">
-                  {active.verificationTier}
+                <span className="rounded-[6px] bg-[var(--bg-sky-soft)] px-2.5 py-1 text-[var(--blue-deep)]">
+                  {active.verificationTier === 'QUORUM_VERIFIED'
+                    ? 'Verified by 2 computers'
+                    : 'Checked by 1 computer'}
                 </span>
               </div>
             </div>
 
-            <div className="mt-4 rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4 text-xs leading-relaxed whitespace-pre-wrap text-[var(--ink-secondary)]">
-              {active.functionalSpecMarkdown}
+            <div className="mt-5">
+              <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                Plain-English specification
+              </h3>
+              <div className="mt-2 rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4 text-[13.5px] leading-[1.55] whitespace-pre-wrap text-[var(--ink-body)]">
+                {active.functionalSpecMarkdown}
+              </div>
             </div>
 
-            <div className="mt-4">
-              <div className="mb-1.5 ox-label text-[var(--ink-muted)]">INTERFACE / HARDWARE BOM SCHEMA</div>
-              <pre className="overflow-x-auto rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-4 font-mono text-xs text-[var(--accent-green)]">
+            <div className="mt-5">
+              <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                Data structure or equipment schema
+              </h3>
+              <pre className="mt-2 overflow-x-auto rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4 font-mono text-[12px] leading-[1.5] text-[var(--blue-deep)]">
                 <code>{active.interfaceOrBomCode}</code>
               </pre>
             </div>
 
-            <div className="mt-4">
-              <div className="mb-1.5 ox-label text-[var(--ink-muted)]">
-                CLEAN-ROOM REFERENCE IMPLEMENTATION ({active.license})
-              </div>
-              <pre className="overflow-x-auto rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-4 font-mono text-xs text-[var(--ink-primary)]">
+            <div className="mt-5">
+              <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                Reference open-source code ({active.license})
+              </h3>
+              <pre className="mt-2 overflow-x-auto rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4 font-mono text-[12px] leading-[1.5] text-[var(--ink-primary)]">
                 <code>{active.referenceImplementationCode}</code>
               </pre>
             </div>
 
-            <div className="mt-4">
-              <div className="mb-1.5 ox-label text-[var(--accent-green)]">DETERMINISTIC VERIFICATION SUITE</div>
-              <pre className="overflow-x-auto rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-4 font-mono text-xs text-[var(--ink-secondary)]">
+            <div className="mt-5">
+              <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+                Automated accuracy tests
+              </h3>
+              <pre className="mt-2 overflow-x-auto rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-4 font-mono text-[12px] leading-[1.5] text-[var(--ink-body)]">
                 <code>{active.deterministicTestCode}</code>
               </pre>
             </div>
-          </div>
+          </section>
         </div>
 
-        <div className="space-y-4">
-          <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5">
-            <div className="ox-label text-[var(--accent-green)]">AUTOMATED CLEAN-ROOM INVARIANTS</div>
-            <ul className="mt-3 space-y-2 text-xs">
-              <li className="flex items-center justify-between rounded-[6px] bg-[var(--bg-well)] px-3 py-2">
-                <span className="text-[var(--ink-primary)]">Brand / Ticker Token Scan</span>
-                <span className="font-mono text-[var(--accent-green)]">0 MATCHES</span>
-              </li>
-              <li className="flex items-center justify-between rounded-[6px] bg-[var(--bg-well)] px-3 py-2">
-                <span className="text-[var(--ink-primary)]">ToS-Gated SaaS URL Scan</span>
-                <span className="font-mono text-[var(--accent-green)]">0 MATCHES</span>
-              </li>
-              <li className="flex items-center justify-between rounded-[6px] bg-[var(--bg-well)] px-3 py-2">
-                <span className="text-[var(--ink-primary)]">Active Utility Patent Check</span>
-                <span className="font-mono text-[var(--accent-green)]">CLEAR</span>
-              </li>
-              <li className="flex items-center justify-between rounded-[6px] bg-[var(--bg-well)] px-3 py-2">
-                <span className="text-[var(--ink-primary)]">Deterministic Assertions</span>
-                <span className="font-mono text-[var(--accent-green)]">PASS</span>
-              </li>
-            </ul>
-          </div>
+        <div className="space-y-5">
+          <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
+            <h2 className="text-[17px]">Automated legal safety checks</h2>
+            <p className="mt-1 text-[13px] text-[var(--ink-body)]">
+              Every building block must pass all four checks before it can be saved to the public repository.
+            </p>
+            <table className="mt-3 w-full border-collapse text-left text-[13px]">
+              <tbody className="divide-y divide-[var(--line-divider)]">
+                <tr>
+                  <td className="py-2.5 pr-2 text-[var(--ink-primary)]">Company names or stock tickers</td>
+                  <td className="py-2.5 pl-2 text-right font-semibold text-[var(--blue-deep)]">0 found</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-2 text-[var(--ink-primary)]">Private login-only websites</td>
+                  <td className="py-2.5 pl-2 text-right font-semibold text-[var(--blue-deep)]">0 found</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-2 text-[var(--ink-primary)]">Active 20-year patents</td>
+                  <td className="py-2.5 pl-2 text-right font-semibold text-[var(--blue-deep)]">Clear</td>
+                </tr>
+                <tr>
+                  <td className="py-2.5 pr-2 text-[var(--ink-primary)]">Automated math &amp; logic tests</td>
+                  <td className="py-2.5 pl-2 text-right font-semibold text-[var(--blue-deep)]">Passed</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
 
-          <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5">
-            <div className="ox-label text-[var(--ink-muted)]">PUBLIC STANDARDS &amp; EXPIRED PATENTS</div>
+          <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
+            <h2 className="text-[17px]">Public laws, standards, and expired patents</h2>
             <div className="mt-3 space-y-2">
               {active.publicStandardsCited.map((c) => (
                 <a
@@ -133,45 +148,50 @@ export const PrimitivesAuditView: React.FC<PrimitivesAuditViewProps> = ({ primit
                   href={c.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] px-3 py-2 text-xs hover:border-[var(--line-strong)]"
+                  className="min-h-11 flex items-center justify-between rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] px-3.5 py-2.5 text-[13px] transition duration-150 hover:border-[var(--line-control)]"
                 >
                   <div className="min-w-0">
-                    <div className="font-mono text-[10px] text-[var(--accent-blue)]">{c.sourceType}</div>
-                    <div className="truncate q-head text-[var(--ink-primary)]">{c.title}</div>
+                    <div className="text-[11.5px] font-medium text-[var(--blue-deep)]">
+                      {c.sourceType.replace(/_/g, ' ')}
+                    </div>
+                    <div className="truncate font-medium text-[var(--ink-primary)]">{c.title}</div>
                   </div>
-                  <ExternalLink className="ml-2 size-3.5 shrink-0 text-[var(--ink-muted)]" />
+                  <ExternalLink
+                    strokeWidth={1.75}
+                    className="ml-2 size-4 shrink-0 text-[var(--blue-deep)]"
+                    aria-hidden="true"
+                  />
                 </a>
               ))}
             </div>
-          </div>
+          </section>
 
-          <div className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5">
-            <div className="ox-label text-[var(--ink-muted)]">
-              SIGNED ED25519 ATTESTATIONS ({active.attestations.length})
-            </div>
+          <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
+            <h2 className="text-[17px]">
+              Volunteer verification signatures ({active.attestations.length})
+            </h2>
             <div className="mt-3 space-y-2.5">
               {active.attestations.map((att) => (
                 <div
                   key={att.attestationId}
-                  className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-3 font-mono text-[11px]"
+                  className="rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-mist)] p-3.5 text-[12.5px]"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-[var(--ink-primary)]">{att.contributorHandle}</span>
-                    <span className="text-[10px] text-[var(--accent-green)]">DCO SIGNED</span>
+                    <span className="font-semibold text-[var(--ink-primary)]">{att.contributorHandle}</span>
+                    <span className="rounded-[5px] bg-[var(--bg-sky-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--blue-deep)]">
+                      Signed origin check
+                    </span>
                   </div>
-                  <div className="mt-1 text-[10px] text-[var(--ink-muted)]">
-                    {att.nodeId} · subnet:{att.subnetHash.slice(0, 8)}
+                  <div className="mt-1 text-[12px] text-[var(--ink-body)]">
+                    Model: {att.modelName} ({att.tokensProcessed.toLocaleString()} words checked)
                   </div>
-                  <div className="mt-0.5 text-[10px] text-[var(--ink-secondary)]">
-                    {att.modelName} ({att.tokensProcessed.toLocaleString()} tok)
-                  </div>
-                  <div className="mt-1 truncate text-[10px] text-[var(--ink-muted)]">
-                    sha256:{att.payloadSha256}
+                  <div className="mt-1 truncate font-mono text-[11px] text-[var(--ink-muted)]">
+                    File fingerprint: {att.payloadSha256}
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
         </div>
       </div>
     </div>

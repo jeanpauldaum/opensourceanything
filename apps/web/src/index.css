@@ -2,170 +2,197 @@
 
 @layer base {
   :root {
-    /* Apple Store #f5f5f7 gallery ground + crisp #ffffff floating cards + USAFacts civic accents */
-    --bg-page: #f5f5f7;
-    --bg-surface: #ffffff;
-    --bg-well: #f7f7f3;
-    --bg-subtle: #e8e8ed;
-    --bg-code: #f7f7f5;
-    --ink-primary: #1d1d1f;
-    --ink-secondary: #515154;
-    --ink-muted: #6e6e73;
-    --line-soft: rgba(0, 0, 0, 0.08);
-    --line-strong: #d2d2d7;
+    /*
+     * OKLCH Palette: Crisp White + Navy-tinted Mist + Cerulean Sky (232°) & Rose Quartz (352°)
+     * Subtle atmospheric OKLCH interpolation avoids muddy grey midpoints and avoids literal flag stripes.
+     */
+    --bg-white: oklch(1 0 0);
+    --bg-mist: oklch(0.976 0.008 244);
+    --bg-sky-soft: oklch(0.954 0.028 232);
+    --bg-rose-soft: oklch(0.956 0.028 352);
+    --bg-surface: oklch(1 0 0);
+    --bg-elevated: oklch(0.986 0.006 244);
 
-    /* Apple + USAFacts Civic Accent System */
-    --accent-blue: #0071e3;
-    --accent-blue-hover: #0077ed;
-    --accent-cobalt: #091baa;
-    --accent-sky: #68a1ff;
-    --accent-sky-wash: #d8edff;
+    /* Tinted neutrals with a hint of navy — WCAG 2.2 AA verified (>= 4.5:1 body, >= 7:1 deep blue on Mist) */
+    --ink-primary: oklch(0.205 0.024 252);
+    --ink-body: oklch(0.355 0.024 250);
+    --ink-muted: oklch(0.455 0.022 248);
 
-    --accent-green: #015341;
-    --accent-green-bright: #1b8a5a;
-    --accent-green-bg: #e6f7ef;
-    --accent-green-ring: rgba(1, 83, 65, 0.22);
+    /* Action & Accent Blues / Roses in OKLCH */
+    --blue-action: oklch(0.50 0.155 242);      /* >= 4.55:1 on white */
+    --blue-deep: oklch(0.39 0.145 244);        /* >= 7.2:1 on Mist for small text */
+    --sky-series: oklch(0.67 0.128 230);       /* Cerulean sky chart & globe fill */
+    --rose-deep: oklch(0.44 0.152 352);        /* >= 5.3:1 on white & rose-soft */
+    --rose-series: oklch(0.73 0.122 354);      /* Warm rose-blush chart & globe fill */
+    --lilac-mid: oklch(0.68 0.105 292);        /* Natural OKLCH midpoint between sky 230° and rose 354° */
 
-    --accent-magenta: #e1197a;
-    --accent-berry: #810831;
-    --accent-rose-wash: #ffe3f0;
+    /* Alpha borders only — never hex! */
+    --line-divider: rgb(15 23 42 / 0.12);      /* 1.2:1 structural divider */
+    --line-control: rgb(15 23 42 / 0.46);      /* >= 3.1:1 input & button edge per WCAG 2.2 AA */
+    --focus-ring: oklch(0.48 0.165 242);
 
-    --accent-violet: #7f2fc0;
-    --accent-violet-wash: #efe6fe;
+    /* Flat OKLCH atmospheric band gradients (never blurry hero glows, never grey midpoints) */
+    --band-atmosphere: linear-gradient(
+      118deg in oklch,
+      oklch(0.946 0.038 228) 0%,
+      oklch(0.988 0.006 255) 48%,
+      oklch(0.948 0.038 352) 100%
+    );
+    --band-subtle: linear-gradient(
+      90deg in oklch,
+      oklch(0.962 0.024 230) 0%,
+      oklch(0.992 0.003 260) 50%,
+      oklch(0.962 0.025 352) 100%
+    );
+    --bar-open-gradient: linear-gradient(
+      90deg in oklch,
+      oklch(0.56 0.135 232) 0%,
+      oklch(0.66 0.120 226) 100%
+    );
+    --bar-build-gradient: linear-gradient(
+      90deg in oklch,
+      oklch(0.71 0.125 352) 0%,
+      oklch(0.64 0.135 344) 100%
+    );
 
-    --accent-amber: #b64400;
-    --accent-amber-bg: #fff1db;
-
-    --cta-bg: #0071e3;
-    --cta-ink: #ffffff;
-    --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
-    --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.09);
-
-    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif: "EB Garamond", Georgia, serif;
-    --font-mono: "IBM Plex Mono", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-    --taste-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --font-sans: "Switzer", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   }
 
+  /* Dark mode: depth via lighter surfaces, shadows barely show, alpha borders */
   html.dark {
-    --bg-page: #0b0e12;
-    --bg-surface: #131519;
-    --bg-well: #181a1d;
-    --bg-subtle: #202329;
-    --bg-code: #0f1217;
-    --ink-primary: #f0f0f2;
-    --ink-secondary: #a8aab0;
-    --ink-muted: #81848c;
-    --line-soft: #22252a;
-    --line-strong: #32363d;
+    --bg-white: oklch(0.165 0.016 250);
+    --bg-mist: oklch(0.135 0.015 250);
+    --bg-sky-soft: oklch(0.225 0.038 232);
+    --bg-rose-soft: oklch(0.225 0.038 352);
+    --bg-surface: oklch(0.195 0.018 250);
+    --bg-elevated: oklch(0.235 0.020 250);
 
-    --accent-blue: #2997ff;
-    --accent-blue-hover: #40a3ff;
-    --accent-cobalt: #68a1ff;
-    --accent-sky: #68a1ff;
-    --accent-sky-wash: rgba(41, 151, 255, 0.16);
+    --ink-primary: oklch(0.955 0.008 245);
+    --ink-body: oklch(0.835 0.014 245);
+    --ink-muted: oklch(0.725 0.016 245);
 
-    --accent-green: #00d892;
-    --accent-green-bright: #00d892;
-    --accent-green-bg: #002923;
-    --accent-green-ring: rgba(0, 216, 146, 0.30);
+    --blue-action: oklch(0.68 0.135 232);
+    --blue-deep: oklch(0.78 0.115 230);
+    --sky-series: oklch(0.74 0.125 230);
+    --rose-deep: oklch(0.80 0.115 352);
+    --rose-series: oklch(0.76 0.122 352);
+    --lilac-mid: oklch(0.74 0.105 292);
 
-    --accent-magenta: #ff4d9e;
-    --accent-berry: #ff7ab5;
-    --accent-rose-wash: rgba(225, 25, 122, 0.18);
+    --line-divider: rgb(255 255 255 / 0.12);
+    --line-control: rgb(255 255 255 / 0.44);
+    --focus-ring: oklch(0.74 0.135 230);
 
-    --accent-violet: #b784f7;
-    --accent-violet-wash: rgba(127, 47, 192, 0.20);
-
-    --accent-amber: #f69e00;
-    --accent-amber-bg: #261a05;
-
-    --cta-bg: #0071e3;
-    --cta-ink: #ffffff;
-    --card-shadow: none;
-    --card-shadow-hover: none;
+    --band-atmosphere: linear-gradient(
+      118deg in oklch,
+      oklch(0.205 0.042 232) 0%,
+      oklch(0.165 0.018 255) 50%,
+      oklch(0.205 0.042 352) 100%
+    );
+    --band-subtle: linear-gradient(
+      90deg in oklch,
+      oklch(0.215 0.034 232) 0%,
+      oklch(0.185 0.016 255) 50%,
+      oklch(0.215 0.034 352) 100%
+    );
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--bg-page);
+    background-color: var(--bg-mist);
     color: var(--ink-primary);
-    font-weight: 450;
-    font-variation-settings: "wght" 450;
+    font-size: 15px;
+    line-height: 1.5;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    line-height: 1.1;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  h1 {
+    letter-spacing: -0.028em;
+  }
+
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 68ch;
+    text-wrap: pretty;
   }
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
   }
+
+  /* WCAG 2.2 AA Visible Focus: 2px Blue ring, offset 2px, on every control. Never remove outline. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
-.q-head-hero {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-variation-settings: "wght" 600;
-  letter-spacing: -0.03em;
-  line-height: 1.07;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.q-head {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-variation-settings: "wght" 600;
-  letter-spacing: -0.022em;
+/* Flat OKLCH gradient surfaces */
+.atmosphere-band {
+  background: var(--band-atmosphere);
 }
 
-/* Apple Store + Quartr floating surface card */
-.apple-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--line-soft);
-  box-shadow: var(--card-shadow);
-  border-radius: 18px;
+.subtle-band {
+  background: var(--band-subtle);
 }
 
-/* USAFacts inline rectangular marker highlights */
-.usa-marker-sky {
-  background-color: var(--accent-sky-wash);
-  padding: 0 0.22em;
-  border-radius: 3px;
+/* Carousel edge mask gradient: black from 15% to 85% on wide rails, soft 6%..94% on interactive card shelves */
+.carousel-edge-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 15%, black 85%, transparent 100%);
 }
 
-.usa-marker-rose {
-  background-color: var(--accent-rose-wash);
-  padding: 0 0.22em;
-  border-radius: 3px;
+/* Outgoing icon blur transition (honours prefers-reduced-motion) */
+.icon-swap-wrap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
 }
 
-.ox-label {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 16px;
-  font-weight: 500;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
+.icon-swap-item {
+  grid-area: 1 / 1;
+  transition: opacity 180ms ease-out, filter 180ms ease-out, transform 180ms ease-out;
 }
 
-.ox-fig-tag {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  line-height: 15px;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  color: var(--ink-secondary);
-  border: 1px solid var(--line-strong);
-  background-color: var(--bg-well);
-  border-radius: 5px;
-  padding: 1px 7px;
+.icon-swap-out {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(0.88);
+  pointer-events: none;
 }
 
-.cad-paper-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
-  background-size: 40px 40px;
+.icon-swap-in {
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1);
 }
 
-html.dark .cad-paper-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap-item {
+    transition: none;
+    filter: none;
+    transform: none;
+  }
 }

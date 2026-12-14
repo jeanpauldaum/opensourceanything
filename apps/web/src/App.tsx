@@ -6,7 +6,7 @@ import type {
   NetworkTelemetry,
   SP500IndexEntry
 } from '@osa/shared';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, ExternalLink } from 'lucide-react';
 import {
   fetchCompanyTearDown,
   fetchOpenTasks,
@@ -52,14 +52,14 @@ function parseHashRoute(): ActiveRoute {
 }
 
 export const App: React.FC = () => {
-  // Strictly starts in Light Mode across the entire site by default
+  // Default Light Mode across the entire site
   const [isDark, setIsDark] = useState<boolean>(false);
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
   const [entries, setEntries] = useState<SP500IndexEntry[]>(INITIAL_SP500);
   const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>(INITIAL_PRIMITIVES);
   const [tasks, setTasks] = useState<ComputeTask[]>(INITIAL_TASKS);
   const [telemetry, setTelemetry] = useState<NetworkTelemetry>(INITIAL_TELEMETRY);
-  const [liveConnected, setLiveConnected] = useState(true);
+  const [liveConnected, setLiveConnected] = useState(false);
   const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(() => {
     const initial = parseHashRoute();
     return initial.view === 'company' ? INITIAL_COMPANIES[initial.ticker] ?? null : null;
@@ -111,7 +111,7 @@ export const App: React.FC = () => {
         es?.close();
       };
     } catch {
-      // Static mode fallback
+      // Static GitHub Pages fallback
     }
     return () => es?.close();
   }, []);
@@ -137,109 +137,105 @@ export const App: React.FC = () => {
     return { totalMcapT, totalRentT, totalGpuHours };
   }, [entries]);
 
+  const latestTimestamp = useMemo(() => {
+    const raw = telemetry.recentEvents[0]?.timestamp;
+    if (!raw) return '2026-12-14 21:12 UTC';
+    return `${raw.slice(0, 10)} ${raw.slice(11, 16)} UTC`;
+  }, [telemetry]);
+
   return (
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-page)] text-[var(--ink-primary)]">
-      {/* USAFacts Signature Multi-Color Civic Top Ribbon */}
-      <div className="grid h-1.5 w-full grid-cols-4">
-        <div className="bg-[#e1197a]" />
-        <div className="bg-[#0071e3]" />
-        <div className="bg-[#015341]" />
-        <div className="bg-[#7f2fc0]" />
-      </div>
-
-      {/* Apple Store + USAFacts Light Announcement Bar */}
-      <div className="border-b border-[var(--line-soft)] bg-[var(--bg-surface)] px-4 py-2 text-center text-[12px] text-[var(--ink-primary)]">
-        <span className="q-head">OpenSourceAnything Atlas</span>{' '}
-        <span className="text-[var(--ink-secondary)]">
-          maps 500 S&amp;P registrants ($54.38T) into deployable open-source stacks &amp; regional hardware BOMs.
-        </span>{' '}
-        <button
-          type="button"
-          onClick={() => navigate({ view: 'thesis' })}
-          className="ml-1.5 font-medium text-[#0071e3] hover:underline"
-        >
-          Read briefing ›
-        </button>
-      </div>
-
-      {/* Unified Light-First Navigation Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--line-soft)] bg-[var(--bg-surface)]/95">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <div className="min-h-dvh flex flex-col bg-[var(--bg-mist)] text-[var(--ink-primary)]">
+      {/* Sticky Navigation Header: Subtle OKLCH surface, >=44px touch targets, word+timestamp status (zero pulsing dots) */}
+      <header className="sticky top-0 z-30 border-b border-[var(--line-divider)] bg-[var(--bg-surface)]">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <button
             type="button"
             onClick={() => navigate({ view: 'atlas' })}
-            className="flex items-center gap-2.5 text-left"
+            className="min-h-11 inline-flex items-center gap-2.5 rounded-[10px] px-2 text-left"
           >
-            <span className="flex size-6 items-center justify-center rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-well)] font-mono text-[10.5px] text-[var(--accent-green)]">
-              0x
+            <span
+              aria-hidden="true"
+              className="flex size-7 items-center justify-center rounded-[7px] border border-[var(--line-divider)] subtle-band font-mono text-[11px] font-semibold text-[var(--blue-deep)]"
+            >
+              osa
             </span>
-            <span className="q-head text-[14px] text-[var(--ink-primary)]">
-              OpenSourceAnything<span className="text-[var(--ink-muted)]">.com</span>
+            <span className="text-[15px] font-semibold tracking-[-0.015em] text-[var(--ink-primary)]">
+              OpenSourceAnything<span className="font-normal text-[var(--ink-muted)]">.com</span>
             </span>
           </button>
 
-          <nav className="flex items-center gap-1.5" aria-label="Primary sections">
+          <nav className="flex flex-wrap items-center gap-1.5" aria-label="Primary navigation">
             <button
               type="button"
               onClick={() => navigate({ view: 'atlas' })}
               className={cn(
-                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
+                'min-h-11 rounded-[10px] px-3.5 text-[13.5px] font-medium transition duration-150',
                 route.view === 'atlas' || route.view === 'company'
-                  ? 'bg-[var(--accent-blue)] text-white'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--blue-action)] text-white'
+                  : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              Solutions Atlas
+              All 500 companies
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'primitives' })}
               className={cn(
-                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
+                'min-h-11 rounded-[10px] px-3.5 text-[13.5px] font-medium transition duration-150',
                 route.view === 'primitives'
-                  ? 'bg-[var(--accent-blue)] text-white'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--blue-action)] text-white'
+                  : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              Clean-Room Primitives ({primitives.length})
+              Free building blocks ({primitives.length})
             </button>
 
             <button
               type="button"
               onClick={() => navigate({ view: 'thesis' })}
               className={cn(
-                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
+                'min-h-11 rounded-[10px] px-3.5 text-[13.5px] font-medium transition duration-150',
                 route.view === 'thesis'
-                  ? 'bg-[var(--accent-blue)] text-white'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--blue-action)] text-white'
+                  : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              Research Brief
+              Why local AI matters
             </button>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <div className="hidden items-center gap-2 rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] px-3 py-1 font-mono text-[11px] tabular-nums lg:flex">
-              <span className="inline-block size-1.5 rounded-full bg-[var(--accent-green)]" />
-              <span className="text-[var(--ink-primary)]">{telemetry.localOpenWeightGpuHours.toFixed(2)} GPU HRS</span>
-              <span className="text-[var(--ink-muted)]">/</span>
-              <span className="text-[var(--accent-green)]">{telemetry.quorumVerifiedArtifacts} QUORUM 2/2</span>
+          <div className="flex items-center gap-2.5">
+            {/* Status with a plain word and a timestamp — no pulsing green dot */}
+            <div className="hidden flex-col items-end text-right text-[11.5px] leading-tight tabular-nums xl:flex">
+              <span className="font-medium text-[var(--blue-deep)]">
+                {liveConnected ? 'Local coordinator connected' : 'Public ledger snapshot'}
+              </span>
+              <span className="text-[var(--ink-muted)]">Updated {latestTimestamp}</span>
             </div>
 
             <button
               type="button"
               onClick={() => setIsDark((d) => !d)}
-              aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="flex size-8 items-center justify-center rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition duration-150 hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-[10px] border border-[var(--line-control)] bg-[var(--bg-surface)] text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
             >
-              {isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+              <span className="icon-swap-wrap" aria-hidden="true">
+                <Sun
+                  strokeWidth={1.75}
+                  className={cn('icon-swap-item size-4', isDark ? 'icon-swap-in' : 'icon-swap-out')}
+                />
+                <Moon
+                  strokeWidth={1.75}
+                  className={cn('icon-swap-item size-4', !isDark ? 'icon-swap-in' : 'icon-swap-out')}
+                />
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      {/* Main Content Surface */}
+      {/* Main Content Region */}
       <main className="flex-1">
         {route.view === 'atlas' && (
           <>
@@ -257,10 +253,10 @@ export const App: React.FC = () => {
               onOpenThesis={() => navigate({ view: 'thesis' })}
             />
 
-            <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+            <div className="mx-auto max-w-6xl space-y-8 px-4 py-9 sm:px-6">
               {entries.length > 0 && (
                 <HomeGpuSimulator
-                  title="Macro S&P 500 Solution Economics: Consumer Hardware vs. $2.20T/yr Incumbent Margin Pool"
+                  heading="How fast home computers could write the missing software across all 500 companies"
                   baseGpuHours={macroTotals.totalGpuHours}
                   annualRentBillions={macroTotals.totalRentT * 1000}
                 />
@@ -303,27 +299,26 @@ export const App: React.FC = () => {
         )}
       </main>
 
-      {/* Institutional Legal & Forkable Ledger Footer */}
-      <footer className="border-t border-[var(--line-soft)] bg-[var(--bg-well)] py-7">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-[var(--ink-secondary)] sm:flex-row sm:items-center sm:px-6">
-          <p className="max-w-3xl leading-relaxed text-pretty">
-            <strong className="q-head text-[var(--ink-primary)]">
-              Public-Interest Research &amp; Nominative Fair-Use Disclosure:
+      {/* Plain-English Public Research Disclosure Footer (no middle dots, arrow only on external GitHub link) */}
+      <footer className="border-t border-[var(--line-divider)] bg-[var(--bg-surface)] py-8">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 text-[13px] text-[var(--ink-body)] sm:flex-row sm:items-start sm:px-6">
+          <p className="leading-[1.55]">
+            <strong className="font-semibold text-[var(--ink-primary)]">
+              Independent public-records research:
             </strong>{' '}
-            OpenSourceAnything (`osa`) is an independent macroeconomic and open-engineering research terminal. All corporate names and stock tickers identify publicly traded SEC registrants strictly for comparative economic analysis; no affiliation or endorsement exists. All clean-room primitives in `ledger/primitives/` are vendor-blind MIT / Apache-2.0 works derived from public statutes, standards, and expired patents.
+            OpenSourceAnything uses company names and stock tickers strictly to compare public financial filings from the U.S. Securities and Exchange Commission. We have no affiliation with any listed company. Every open-source code module and parts list in this project is written from scratch using public laws, open standards, and expired patents, without copying private code or trademarks.
           </p>
-          <div className="shrink-0 font-mono text-[11px] text-[var(--ink-primary)]">
-            <a href="https://opensourceanything.com" className="hover:underline">
-              opensourceanything.com
-            </a>
-            {' · '}
+
+          <div className="flex shrink-0 flex-col items-start gap-2 text-[13px] sm:items-end">
+            <span className="font-medium text-[var(--ink-primary)]">opensourceanything.com</span>
             <a
               href="https://github.com/jeanpauldaum/opensourceanything"
               target="_blank"
               rel="noreferrer"
-              className="text-[var(--accent-green)] hover:underline"
+              className="min-h-11 inline-flex items-center gap-1.5 font-medium text-[var(--blue-deep)] underline-offset-4 hover:underline"
             >
-              Fork `ledger/` on GitHub
+              <span>Inspect or copy the public data on GitHub</span>
+              <ExternalLink strokeWidth={1.75} className="size-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="8" fill="#0B0E12" stroke="#303235" stroke-width="2"/>
-  <circle cx="32" cy="34" r="19" stroke="#818284" stroke-width="1.5" stroke-dasharray="3 3"/>
-  <path d="M16 34C16 25.163 23.163 18 32 18C35.5 18 38.7 19.1 41.3 21" stroke="#00D892" stroke-width="2.2"/>
-  <path d="M48 34C48 42.837 40.837 50 32 50C23.163 50 16 42.837 16 34" stroke="#DEDEDE" stroke-width="2.2"/>
-  <ellipse cx="32" cy="34" rx="9" ry="19" stroke="#818284" stroke-width="1.3"/>
-  <line x1="13" y1="34" x2="51" y2="34" stroke="#818284" stroke-width="1.3"/>
-  <rect x="41" y="10" width="11" height="9" rx="1" fill="#002923" stroke="#00D892" stroke-width="1.8" transform="rotate(14 41 10)"/>
-  <line x1="38" y1="24" x2="44" y2="17" stroke="#00D892" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <rect width="64" height="64" rx="14" fill="#F4F7FB" stroke="#1E293B" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="32" cy="34" r="18" fill="#FFFFFF" stroke="#1E293B" stroke-opacity="0.25" stroke-width="1.6"/>
+  <path d="M15 34C15 24.611 22.611 17 32 17C36.2 17 40.05 18.52 43 21.05" stroke="#0B6BCB" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M49 34C49 43.389 41.389 51 32 51C22.611 51 15 43.389 15 34" stroke="#D4488E" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="32" cy="34" rx="8.5" ry="17.5" stroke="#1E293B" stroke-opacity="0.32" stroke-width="1.4"/>
+  <line x1="14.5" y1="34" x2="49.5" y2="34" stroke="#1E293B" stroke-opacity="0.32" stroke-width="1.4"/>
+  <rect x="40" y="9" width="12" height="9.5" rx="2.5" fill="#E3F2FD" stroke="#0B6BCB" stroke-width="1.8" transform="rotate(13 40 9)"/>
 </svg>

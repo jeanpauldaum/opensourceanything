@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { ComputeTask, NetworkTelemetry } from '@osa/shared';
-import { Copy, Check, GitCommit } from 'lucide-react';
+import { Copy, Check } from 'lucide-react';
 import { cn } from '../lib/utils';
 
 interface ComputeLeaderboardProps {
@@ -15,10 +15,13 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
   liveConnected
 }) => {
   const [copied, setCopied] = useState(false);
-  const cliCommand = 'npx osa contribute --accept-dco --handle @sovereign-gpu';
+  const cliCommand = 'npx osa contribute --accept-dco --handle @home-builder';
 
   const totalTokens = Math.max(1, telemetry.localOpenWeightTokens + telemetry.cloudApiTokens);
   const localSharePct = Math.round((telemetry.localOpenWeightTokens / totalTokens) * 100);
+  const latestEventTime = telemetry.recentEvents[0]?.timestamp
+    ? `${telemetry.recentEvents[0].timestamp.slice(0, 10)} ${telemetry.recentEvents[0].timestamp.slice(11, 16)} UTC`
+    : '2026-12-14 21:12 UTC';
 
   const handleCopy = () => {
     navigator.clipboard.writeText(cliCommand);
@@ -27,239 +30,253 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
   };
 
   return (
-    <section id="live-verification-console" className="apple-card p-5 text-[var(--ink-primary)] sm:p-6">
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-soft)] pb-4 lg:flex-row lg:items-center">
+    <section
+      id="contribute-computer-time"
+      className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5 text-[var(--ink-primary)] sm:p-6"
+    >
+      <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-divider)] pb-5 lg:flex-row lg:items-end">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-[#0071e3]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0071e3]">
-              FIG. 02
-            </span>
-            <span
-              className={cn(
-                'inline-block size-2 rounded-full',
-                liveConnected ? 'bg-[#1b8a5a]' : 'bg-[var(--accent-amber)]'
-              )}
-            />
-            <span className="ox-label text-[var(--ink-secondary)]">
-              {liveConnected ? 'CLEAN-ROOM VERIFICATION ENGINE ONLINE' : 'CANONICAL GIT LEDGER SNAPSHOT'} ·{' '}
-              {telemetry.gitCommitsRecorded} SIGNED COMMITS
-            </span>
-          </div>
-          <h2 className="mt-1.5 q-head text-[20px]">
-            <span className="text-[var(--ink-primary)]">Clean-Room Quorum.</span>{' '}
-            <span className="text-[var(--ink-muted)]">Sovereign local GPU &amp; contributor telemetry.</span>
+          <h2 className="text-[21px] sm:text-[23px]">
+            How volunteers donate computer time to write and verify open tools
           </h2>
+          <p className="mt-1.5 text-[14px] text-[var(--ink-body)]">
+            Anyone can run one terminal command on their computer to read public SEC filings, strip out brand names, and double-check open-source specs.
+          </p>
+          <p className="mt-2 text-[12.5px] tabular-nums text-[var(--ink-muted)]">
+            {liveConnected
+              ? `Live local coordinator active, last verified commit ${latestEventTime}`
+              : `Sample verification log from the public Git repository, snapshot ${latestEventTime}`}
+          </p>
         </div>
 
-        {/* CLI Command Pill */}
-        <div className="flex items-center gap-2.5 rounded-full border border-[var(--line-strong)] bg-[var(--bg-page)] px-4 py-2">
-          <span className="font-mono text-xs font-semibold text-[#0071e3]">~&gt;</span>
-          <code className="font-mono text-xs text-[var(--ink-primary)] select-all">{cliCommand}</code>
+        {/* Copyable Terminal Command with 3:1 control border, >=44px target, and blurred icon swap */}
+        <div className="flex shrink-0 items-center gap-2 self-start rounded-[14px] border border-[var(--line-control)] bg-[var(--bg-mist)] p-1.5 pl-3.5 lg:self-auto">
+          <code className="whitespace-nowrap font-mono text-[12px] text-[var(--ink-primary)] select-all">
+            {cliCommand}
+          </code>
           <button
             type="button"
             onClick={handleCopy}
-            aria-label="Copy osa CLI contribute command"
-            className="ml-1 flex size-7 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--ink-secondary)] shadow-xs transition duration-150 hover:text-[#0071e3]"
+            aria-label={copied ? 'Command copied to clipboard' : 'Copy terminal command'}
+            className="min-h-11 shrink-0 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
           >
-            {copied ? <Check className="size-3.5 text-[#1b8a5a]" /> : <Copy className="size-3.5" />}
+            <span className="icon-swap-wrap" aria-hidden="true">
+              <Check
+                strokeWidth={1.75}
+                className={cn(
+                  'icon-swap-item size-4 text-[var(--blue-deep)]',
+                  copied ? 'icon-swap-in' : 'icon-swap-out'
+                )}
+              />
+              <Copy
+                strokeWidth={1.75}
+                className={cn(
+                  'icon-swap-item size-4 text-[var(--ink-body)]',
+                  !copied ? 'icon-swap-in' : 'icon-swap-out'
+                )}
+              />
+            </span>
+            <span>{copied ? 'Copied' : 'Copy'}</span>
           </button>
         </div>
       </div>
 
-      {/* 3-Stage Clean-Room Pipeline Cards with Categorical Civic Accents */}
-      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className="rounded-[14px] border-t-4 border-t-[#0071e3] bg-[var(--bg-well)] p-3.5">
-          <div className="flex items-center justify-between">
-            <span className="ox-label text-[#0071e3]">01 // ROOM A INGEST</span>
-            <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
-              QUEUED 0/2
+      {/* True 3-Step Verification Sequence (no coloured top/left borders; emphasis via weight, position, and subtle OKLCH tint) */}
+      <ol className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-3">
+        <li className="rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-sky-soft)] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+              1. Read public records
+            </h3>
+            <span className="rounded-[6px] bg-[var(--bg-surface)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--blue-deep)]">
+              Waiting for check
             </span>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[18px] text-[var(--ink-secondary)]">
-            Allowlisted `sec.gov`, USPTO &amp; statutory fetch only. Zero SaaS logins or ToS-gated docs.
+          <p className="mt-2 text-[13px] leading-[1.45] text-[var(--ink-body)]">
+            Workers only read public government reports from the SEC, IRS, and U.S. Patent Office. They never log into private company software.
           </p>
-        </div>
+        </li>
 
-        <div className="rounded-[14px] border-t-4 border-t-[#b64400] bg-[var(--bg-well)] p-3.5">
-          <div className="flex items-center justify-between">
-            <span className="ox-label text-[#b64400] dark:text-[#f69e00]">02 // SANITIZATION GATE</span>
-            <span className="rounded-full bg-[var(--accent-amber-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-amber)]">
-              PROVISIONAL 1/2 ({telemetry.provisionalArtifacts})
+        <li className="rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+              2. Remove all brand names
+            </h3>
+            <span className="rounded-[6px] bg-[var(--bg-rose-soft)] px-2 py-0.5 text-[11.5px] font-medium tabular-nums text-[var(--rose-deep)]">
+              Checked by 1 computer ({telemetry.provisionalArtifacts})
             </span>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[18px] text-[var(--ink-secondary)]">
-            1st Ed25519 DCO node passes zero-trademark filter &amp; deterministic assertions.
+          <p className="mt-2 text-[13px] leading-[1.45] text-[var(--ink-body)]">
+            An automated check blocks any file that mentions a company name, stock ticker, or private website link before code is written.
           </p>
-        </div>
+        </li>
 
-        <div className="rounded-[14px] border-t-4 border-t-[#015341] bg-[#dcf5ec]/65 dark:bg-[#002923] p-3.5">
-          <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--accent-green)]">03 // SUBNET QUORUM</span>
-            <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-green)]">
-              QUORUM 2/2 ({telemetry.quorumVerifiedArtifacts})
+        <li className="rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-rose-soft)] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="text-[15px] font-semibold text-[var(--ink-primary)]">
+              3. Confirm on a second computer
+            </h3>
+            <span className="rounded-[6px] bg-[var(--bg-surface)] px-2 py-0.5 text-[11.5px] font-medium tabular-nums text-[var(--blue-deep)]">
+              Verified by 2 computers ({telemetry.quorumVerifiedArtifacts})
             </span>
           </div>
-          <p className="mt-1.5 text-[12.5px] leading-[18px] text-[var(--ink-secondary)]">
-            2nd independent keypair + distinct `/24` subnet verifies citations &amp; commits to `ledger/`.
+          <p className="mt-2 text-[13px] leading-[1.45] text-[var(--ink-body)]">
+            A second volunteer on a separate internet connection runs the automated tests to confirm everything matches before saving it to Git.
           </p>
-        </div>
-      </div>
+        </li>
+      </ol>
 
-      {/* Dual Compute Split */}
-      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
+      {/* Summary metrics + open tasks separated by hairlines */}
+      <div className="mt-5 grid grid-cols-1 gap-4 border-t border-b border-[var(--line-divider)] py-4 lg:grid-cols-3">
+        <div>
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--accent-green)]">SOVEREIGN LOCAL GPU</span>
-            <span className="rounded-full bg-[var(--accent-green-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[var(--accent-green)]">
-              {localSharePct}% SHARE
+            <span className="text-[13px] font-medium text-[var(--ink-muted)]">Home computers running local AI</span>
+            <span className="text-[12.5px] font-semibold tabular-nums text-[var(--blue-deep)]">
+              {localSharePct}% of work
             </span>
           </div>
-          <div className="mt-2 q-head text-2xl tabular-nums text-[var(--ink-primary)]">
-            {telemetry.localOpenWeightGpuHours.toFixed(2)}{' '}
-            <span className="font-mono text-xs font-normal text-[var(--ink-muted)]">GPU HRS</span>
+          <div className="mt-1 text-[22px] font-semibold tabular-nums text-[var(--ink-primary)]">
+            {telemetry.localOpenWeightGpuHours.toFixed(2)} hours donated
           </div>
-          <div className="mt-1 font-mono text-xs tabular-nums text-[var(--ink-secondary)]">
-            {telemetry.localOpenWeightTokens.toLocaleString()} tokens · {telemetry.localActiveNodes} local nodes
-          </div>
-          <div className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
-            Ollama · llama.cpp · vLLM · LM Studio
+          <div className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
+            {telemetry.localActiveNodes} active home computers ({telemetry.localOpenWeightTokens.toLocaleString()} words processed)
           </div>
         </div>
 
-        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
+        <div className="lg:border-l lg:border-[var(--line-divider)] lg:pl-5">
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[#0071e3]">BYO CLOUD API RELAY</span>
-            <span className="rounded-full bg-[#d8edff]/80 dark:bg-[#0071e3]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#0071e3]">
-              {100 - localSharePct}% SHARE
+            <span className="text-[13px] font-medium text-[var(--ink-muted)]">Cloud backup checks</span>
+            <span className="text-[12.5px] font-semibold tabular-nums text-[var(--rose-deep)]">
+              {100 - localSharePct}% of work
             </span>
           </div>
-          <div className="mt-2 q-head text-2xl tabular-nums text-[var(--ink-primary)]">
-            {telemetry.cloudApiGpuEqHours.toFixed(2)}{' '}
-            <span className="font-mono text-xs font-normal text-[var(--ink-muted)]">GPU-EQ HRS</span>
+          <div className="mt-1 text-[22px] font-semibold tabular-nums text-[var(--ink-primary)]">
+            {telemetry.cloudApiGpuEqHours.toFixed(2)} hours donated
           </div>
-          <div className="mt-1 font-mono text-xs tabular-nums text-[var(--ink-secondary)]">
-            {telemetry.cloudApiTokens.toLocaleString()} tokens · {telemetry.cloudActiveNodes} relay nodes
-          </div>
-          <div className="mt-2 font-mono text-[11px] text-[var(--ink-muted)]">
-            Independent secondary citation audit
+          <div className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
+            {telemetry.cloudActiveNodes} independent verification computers
           </div>
         </div>
 
-        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
-          <div className="flex items-center justify-between">
-            <span className="ox-label text-[#7f2fc0] dark:text-[#c49bff]">OPEN WORK QUEUE</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[var(--accent-green)]">
-              <GitCommit className="size-3" />
-              ledger/ main
-            </span>
-          </div>
-          <div className="mt-2.5 space-y-1.5">
-            {tasks.slice(0, 3).map((t) => (
-              <div key={t.taskId} className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                <span className="truncate text-[var(--ink-primary)]">{t.taskId}</span>
-                <span
-                  className={cn(
-                    'shrink-0 rounded-full px-2 py-0.5 text-[9.5px]',
-                    t.verificationTier === 'PROVISIONAL'
-                      ? 'bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]'
-                      : 'bg-[var(--bg-surface)] text-[var(--ink-muted)]'
-                  )}
-                >
-                  {t.verificationTier} {t.verifierCount}/{t.requiredQuorum}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Live Clean-Room Audit Console + Contributor Nodes */}
-      <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[1.35fr_1fr]">
-        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
-          <div className="mb-2.5 flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
-            <span className="ox-label text-[var(--ink-primary)]">LIVE CLEAN-ROOM ATTESTATION LOG</span>
-            <span className="ox-label text-[#7f2fc0]">ED25519 + DCO</span>
-          </div>
-          <div className="max-h-56 space-y-2 overflow-y-auto pr-1 font-mono text-[11px]">
-            {telemetry.recentEvents.map((ev) => {
-              const timePart = ev.timestamp.slice(11, 19) || '15:40:00';
+        <div className="lg:border-l lg:border-[var(--line-divider)] lg:pl-5">
+          <div className="text-[13px] font-medium text-[var(--ink-muted)]">Next company tasks waiting for checks</div>
+          <ul className="mt-2 space-y-1.5 text-[12.5px]">
+            {tasks.slice(0, 3).map((t) => {
+              const friendlyTask = t.ticker
+                ? `${t.ticker} public SEC 10-K review`
+                : t.primitiveSlug
+                  ? `Open module: ${t.primitiveSlug}`
+                  : t.taskId.replace(/^task-edgar-/, '').toUpperCase() + ' public SEC 10-K review';
               return (
-                <div
-                  key={ev.id}
-                  className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] px-3 py-2 leading-relaxed"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[var(--ink-muted)]">[{timePart}Z]</span>
-                      <span className="font-semibold text-[var(--ink-primary)]">{ev.handle}</span>
-                      <span
-                        className={cn(
-                          'rounded-full px-2 py-0.2 text-[9.5px] font-medium',
-                          ev.computeClass === 'LOCAL_OPEN_WEIGHT'
-                            ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
-                            : 'bg-[#d8edff]/80 dark:bg-[#0071e3]/20 text-[#0071e3]'
-                        )}
-                      >
-                        {ev.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'LOCAL_GPU' : 'CLOUD_API'}
-                      </span>
-                    </div>
-                    <span
-                      className={cn(
-                        'rounded-full px-2 py-0.5 text-[9.5px] font-semibold',
-                        ev.tier === 'QUORUM_VERIFIED'
-                          ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
-                          : 'bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]'
-                      )}
-                    >
-                      {ev.tier === 'QUORUM_VERIFIED' ? 'QUORUM 2/2 · COMMITTED' : 'PROVISIONAL 1/2'}
-                    </span>
-                  </div>
-                  <div className="mt-1 text-[var(--ink-secondary)]">
-                    <span className="font-medium text-[var(--accent-green)]">[0 BRANDS]</span> target=
-                    <span className="font-medium text-[#0071e3]">{ev.target}</span> model=
-                    <span className="text-[var(--ink-muted)]">{ev.modelName}</span> — {ev.action}
-                  </div>
-                </div>
+                <li key={t.taskId} className="flex items-center justify-between gap-2">
+                  <span className="truncate text-[12.5px] text-[var(--ink-primary)]">{friendlyTask}</span>
+                  <span
+                    className={cn(
+                      'shrink-0 rounded-[6px] px-2 py-0.5 text-[11.5px] font-medium tabular-nums',
+                      t.verificationTier === 'PROVISIONAL'
+                        ? 'bg-[var(--bg-rose-soft)] text-[var(--rose-deep)]'
+                        : 'bg-[var(--bg-sky-soft)] text-[var(--blue-deep)]'
+                    )}
+                  >
+                    {t.verifierCount} of {t.requiredQuorum} checks done
+                  </span>
+                </li>
               );
             })}
+          </ul>
+        </div>
+      </div>
+
+      {/* Recent Verification Activity Table + Volunteer Computers Table */}
+      <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[1.35fr_1fr]">
+        <div>
+          <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
+            Recent verification activity
+          </h3>
+          <div className="mt-2.5 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[12.5px]">
+              <thead>
+                <tr className="border-b border-[var(--line-divider)] text-[var(--ink-muted)]">
+                  <th className="py-2 pr-3 font-medium">Time (UTC)</th>
+                  <th className="py-2 px-3 font-medium">Volunteer</th>
+                  <th className="py-2 px-3 font-medium">Item checked</th>
+                  <th className="py-2 pl-3 text-right font-medium">Verification status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line-divider)] tabular-nums">
+                {telemetry.recentEvents.slice(0, 6).map((ev) => {
+                  const timePart = ev.timestamp.slice(11, 19) || '15:40:00';
+                  const isVerified = ev.tier === 'QUORUM_VERIFIED';
+                  return (
+                    <tr key={ev.id}>
+                      <td className="py-2.5 pr-3 font-mono text-[11.5px] text-[var(--ink-muted)]">
+                        {timePart}
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <div className="font-medium text-[var(--ink-primary)]">{ev.handle}</div>
+                        <div className="text-[11.5px] text-[var(--ink-muted)]">
+                          {ev.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'Home computer' : 'Cloud check'}
+                        </div>
+                      </td>
+                      <td className="py-2.5 px-3">
+                        <div className="font-mono text-[12px] text-[var(--blue-deep)]">{ev.target}</div>
+                        <div className="text-[11.5px] text-[var(--ink-body)]">0 brand names found</div>
+                      </td>
+                      <td className="py-2.5 pl-3 text-right">
+                        <span
+                          className={cn(
+                            'inline-block rounded-[6px] px-2 py-0.5 text-[11.5px] font-medium',
+                            isVerified
+                              ? 'bg-[var(--bg-sky-soft)] text-[var(--blue-deep)]'
+                              : 'bg-[var(--bg-rose-soft)] text-[var(--rose-deep)]'
+                          )}
+                        >
+                          {isVerified ? 'Verified by 2 computers' : 'Checked by 1 computer'}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
-          <div className="mb-2 flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
-            <span className="ox-label text-[var(--ink-primary)]">CONTRIBUTOR NODES</span>
-            <span className="ox-label text-[var(--ink-muted)]">TOKENS / VERIFIED</span>
-          </div>
-          <div className="divide-y divide-[var(--line-soft)]">
-            {telemetry.contributors.slice(0, 6).map((c, i) => (
-              <div key={c.nodeId} className="flex items-center justify-between py-2 text-xs">
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">0{i + 1}</span>
-                    <span className="font-mono font-semibold text-[var(--ink-primary)]">{c.handle}</span>
-                    <span
-                      className={cn(
-                        'rounded-full px-2 py-0.5 font-mono text-[9.5px] font-medium',
-                        c.computeClass === 'LOCAL_OPEN_WEIGHT'
-                          ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
-                          : 'bg-[#d8edff]/80 dark:bg-[#0071e3]/20 text-[#0071e3]'
-                      )}
-                    >
-                      {c.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'LOCAL' : 'RELAY'}
-                    </span>
-                  </div>
-                  <div className="truncate font-mono text-[10.5px] text-[var(--ink-muted)]">
-                    {c.nodeId} · {c.primaryModel}
-                  </div>
-                </div>
-                <div className="text-right font-mono text-[11px] tabular-nums text-[var(--ink-primary)]">
-                  <div>{c.tokensDonated.toLocaleString()} tok</div>
-                  <div className="text-[10.5px] font-medium text-[var(--accent-green)]">
-                    {c.gpuHoursDonated.toFixed(2)} hrs · {c.tasksVerified}×
-                  </div>
-                </div>
-              </div>
-            ))}
+        <div>
+          <h3 className="text-[16px] font-semibold text-[var(--ink-primary)]">
+            Volunteer computers
+          </h3>
+          <div className="mt-2.5 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[12.5px]">
+              <thead>
+                <tr className="border-b border-[var(--line-divider)] text-[var(--ink-muted)]">
+                  <th className="py-2 pr-3 font-medium">Volunteer</th>
+                  <th className="py-2 px-3 font-medium">Open AI model</th>
+                  <th className="py-2 pl-3 text-right font-medium">Hours donated</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--line-divider)] tabular-nums">
+                {telemetry.contributors.slice(0, 6).map((c) => (
+                  <tr key={c.nodeId}>
+                    <td className="py-2.5 pr-3">
+                      <div className="font-medium text-[var(--ink-primary)]">{c.handle}</div>
+                      <div className="text-[11.5px] text-[var(--ink-muted)]">
+                        {c.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'Home computer' : 'Cloud check'}
+                      </div>
+                    </td>
+                    <td className="py-2.5 px-3 text-[var(--ink-body)]">{c.primaryModel}</td>
+                    <td className="py-2.5 pl-3 text-right">
+                      <div className="font-medium text-[var(--blue-deep)]">
+                        {c.gpuHoursDonated.toFixed(2)} hrs
+                      </div>
+                      <div className="text-[11.5px] text-[var(--ink-muted)]">
+                        {c.tasksVerified === 1 ? '1 check completed' : `${c.tasksVerified} checks completed`}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
