@@ -26,21 +26,19 @@ OpenSourceAnything (`osa`) is an open public ledger—and a volunteer home-compu
 
 ---
 
-## A Company Is Just an Old Routing Technology
+## Collapse the Pyramid. Run the Core. Own the Edge.
 
-In his November 2026 *Harvard Business Review* interview (*"Building a Company Around Intelligence"*), Jack Dorsey named what corporate org charts have actually been since Rome and the railroads:
+A corporation is not a sacred institution. It is an ancient routing machine.
 
-> *"A company itself is a technology. The way we organize, the way we build into departments, how we meet..."*
+For two thousand years—from Roman legions to nineteenth-century railroads to the modern S&P 500—hierarchies existed for one reason: human beings could not all stand in the same room. Companies built tall pyramids of middle managers, status meetings, and $900,000-a-year enterprise software licenses just to pass facts up a chain and orders back down.
 
-For centuries, corporate hierarchy was a manual information-routing protocol. Companies needed layers of middle managers—and bloated enterprise software built to mirror those layers—to pass context, tasks, and accountability up and down a pyramid because everyone couldn't stand in the same room.
+Put a live **open-source intelligence core** in the center—a shared state database, public business rules, and open-weight AI running on a **$4,800 box under your own desk**—and the entire middle pyramid loses its job.
 
-Replace that manual routing pyramid with a live **core intelligence system**—a shared operational model that holds the records, rules, workflows, and state of the business directly—and the middle layers lose their reason to exist. As Dorsey put it: *"You have this core central intelligence within the company that represents everything that we're doing, and around the edge you have the humans."* When AI makes building software cheap, execution stops being the bottleneck. **Human judgment at the edge**—taste, local trust, accountability, and deciding what is actually worth building and standing behind—becomes the scarce resource.
+What remains is **the edge**: small, sovereign crews of four or five builders, directly responsible owners, and craft coaches sitting where the work actually meets steel, soil, patients, kitchens, and community trust. When AI makes generating software cheap, execution stops being the bottleneck. **Human judgment at the edge**—taste, accountability, and skin in the game—becomes the only scarce resource left.
 
-Inside a giant firm, moving from hierarchy to intelligence lets one company run with a fraction of its old headcount. **OpenSourceAnything takes that insight to its logical conclusion across the entire S&P 500:**
+Once that core intelligence system is open source and runs on your own hardware, a local community doesn't need a $100 billion corporate pyramid sitting in the middle anymore.
 
-If a corporation is an information-routing machine wrapped around a core intelligence system, **what happens when that core intelligence system is open source and runs on a $4,800 computer in your own shop?**
-
-You don't need the $100 billion corporation in the middle anymore. Four mechanics in a county tractor shop, five people running an 80-restaurant cold-storage depot, or three doctors in an independent clinic *are* the edge. They get the same live operational nervous system as a Fortune 500 headquarters—paired with the local judgment and skin in the game that no distant bureaucracy can ever automate.
+![Anatomy of a company — Old corporate pyramid vs. Open intelligence at the edge](docs/images/pyramid-vs-edge.png)
 
 ---
 

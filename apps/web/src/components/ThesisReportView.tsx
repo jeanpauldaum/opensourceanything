@@ -17,10 +17,10 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
     <article className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
       <header className="rounded-[20px] border border-[var(--line-divider)] atmosphere-band p-6 sm:p-8">
         <h1 className="text-3xl text-balance sm:text-[42px]">
-          Why open-source AI on home computers changes the economy
+          Collapse the pyramid. Run the core. Own the edge.
         </h1>
         <p className="mt-4 text-[17px] leading-[1.55] text-[var(--ink-body)]">
-          For decades, large companies could charge steep yearly fees simply because writing and maintaining business software took thousands of full-time programmers. Free AI models running on everyday home computers remove that barrier—and explain why incumbents lobby so hard to restrict local open-source AI.
+          A giant corporation is not a monument. It is an obsolete information-routing machine built for a century when human beings could not all stand in one room. Free open-source AI running on a computer under your own desk replaces that entire middle pyramid—handing power back to four- and five-person crews at the edge.
         </p>
 
         <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--line-divider)] pt-5 sm:grid-cols-3">
@@ -66,16 +66,16 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
         </p>
 
         <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
-          2. From corporate hierarchy to open intelligence at the edge
+          2. A corporation is an ancient routing machine: from pyramid to the edge
         </h2>
         <p>
-          In his November 2026 Harvard Business Review interview (&ldquo;Building a Company Around Intelligence&rdquo;), Jack Dorsey observed that &ldquo;a company itself is a technology.&rdquo; Since Rome and the railroads, departments and layers of middle management existed as a manual information-routing system—passing status updates, rules, and accountability up and down a pyramid because human bandwidth could not put everyone in the same room.
+          Since Roman legions and nineteenth-century railroads, corporate org charts, departments, and layers of middle management existed for one reason: human bandwidth was limited. Companies built tall pyramids of managers—and bought $900,000-a-year enterprise software licenses modeled after those pyramids—just to pass facts up a chain and orders back down.
         </p>
         <p>
-          Once a live central intelligence system and shared operational model hold the records, workflows, and context directly, that middle routing pyramid becomes obsolete. Humans move out to the edge—acting as builders, directly responsible owners, and craft coaches where the work meets customers, ethics, and physical craft. Because AI makes generating software cheap, human judgment at the edge becomes the true scarce resource.
+          Put a live open-source intelligence core in the center—a shared database, business rules, and local AI running on a $4,800 office computer—and the middle routing pyramid loses its reason to exist. People move out to the edge: builders, directly responsible owners, and craft coaches sitting where the work touches steel, soil, patients, kitchens, and community trust. When AI makes generating software cheap, human judgment at the edge becomes the scarce resource.
         </p>
         <p>
-          OpenSourceAnything takes that structural shift beyond any single corporation: when the core intelligence layer and business software are open source and run on local hardware, communities no longer need a $100 billion corporate middleman at all. Five people at the edge in a regional food depot, county repair shop, or independent clinic get the full operational nervous system of an S&amp;P 500 incumbent, paired with local judgment and direct accountability.
+          Once that core intelligence system belongs to the public commons and runs on your own hardware, local communities no longer need a $100 billion corporation sitting in the middle at all. Five people at the edge get the full operational nervous system of an S&amp;P 500 headquarters, paired with skin in the game that no distant bureaucracy can ever automate.
         </p>
 
         <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
