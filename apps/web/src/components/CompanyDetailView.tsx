@@ -1,11 +1,23 @@
-import React, { useState } from 'react';
-import type { AutomationHorizon, CompanyTearDown, SupplyChainStage } from '@osa/shared';
+import React, { useMemo, useState } from 'react';
+import type { AutomationHorizon, CompanyTearDown, SP500IndexEntry, SupplyChainStage } from '@osa/shared';
 import { ExternalLink, Lock, Unlock, Copy, Check } from 'lucide-react';
-import { HomeGpuSimulator } from './HomeGpuSimulator';
+import {
+  QUEST_TRACKS,
+  buildCompanySpecificQuests,
+  buildGithubQuestSubmissionUrl,
+  computeCompanyPieces,
+  sortEntriesByOpenRank,
+  type ConcreteQuest
+} from '../lib/completion-game';
 import { cn, formatBillions, formatUsd } from '../lib/utils';
 
 interface CompanyDetailViewProps {
   company: CompanyTearDown;
+  entries: SP500IndexEntry[];
+  completedQuestIds: string[];
+  boostsByTicker: Record<string, number>;
+  onCompleteQuestPreview: (quest: ConcreteQuest, handle: string, refLink: string, summary: string) => void;
+  onUndoQuestPreview: (quest: ConcreteQuest) => void;
   onBack: () => void;
   onSelectPrimitive: (slug: string) => void;
 }
@@ -58,30 +70,40 @@ function formatPlainLayer(layer: string): string {
 
 export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
   company,
+  entries,
+  completedQuestIds,
+  boostsByTicker,
+  onCompleteQuestPreview,
+  onUndoQuestPreview,
   onBack,
   onSelectPrimitive
 }) => {
-  const [copied, setCopied] = useState(false);
-  const tickerCmd = `npx osa contribute --ticker ${company.ticker} --accept-dco`;
+  const [copiedQuestId, setCopiedQuestId] = useState<string | null>(null);
+  const bonus = boostsByTicker[company.ticker] || 0;
+  const pieces = computeCompanyPieces(company, bonus);
+  const companyQuests = useMemo(() => buildCompanySpecificQuests(company), [company]);
 
-  const copyCmd = () => {
-    navigator.clipboard.writeText(tickerCmd);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+  const currentRank = useMemo(() => {
+    const sorted = sortEntriesByOpenRank(entries, boostsByTicker);
+    const idx = sorted.findIndex((e) => e.ticker === company.ticker);
+    return idx >= 0 ? idx + 1 : null;
+  }, [entries, boostsByTicker, company.ticker]);
+
+  const copyPrompt = (q: ConcreteQuest) => {
+    navigator.clipboard.writeText(q.agentPrompt);
+    setCopiedQuestId(q.id);
+    setTimeout(() => setCopiedQuestId(null), 1800);
   };
-
-  const openAndBuildablePct = company.moatSplit.alreadyOpenPct + company.moatSplit.cleanRoomGapPct;
 
   return (
     <div className="mx-auto max-w-6xl space-y-7 px-4 py-8 sm:px-6">
-      {/* Top Navigation Row: No arrow on internal back button; external link icon ONLY on external sec.gov link */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <button
           type="button"
           onClick={onBack}
           className="min-h-11 self-start rounded-[10px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-4 text-[13.5px] font-medium text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
         >
-          Back to all 500 companies
+          Back to ranked 500 leaderboard
         </button>
 
         <a
@@ -95,11 +117,15 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </a>
       </div>
 
-      {/* Company Overview Surface (flat OKLCH atmosphere band) */}
       <section className="rounded-[20px] border border-[var(--line-divider)] atmosphere-band p-6 sm:p-7">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-[13px]">
+              {currentRank !== null && (
+                <span className="rounded-[6px] bg-[var(--blue-action)] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-white">
+                  Rank #{currentRank} of 500
+                </span>
+              )}
               <span className="rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[12px] font-semibold text-[var(--blue-deep)]">
                 {company.ticker}
               </span>
@@ -115,8 +141,8 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                 )}
               >
                 {company.verificationTier === 'QUORUM_VERIFIED'
-                  ? 'Hand-audited blueprint (verified by 2 computers)'
-                  : 'Sector estimate from public SEC filings'}
+                  ? 'Hand-audited blueprint'
+                  : 'Sector model from public SEC filings'}
               </span>
             </div>
 
@@ -128,24 +154,23 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
             </p>
           </div>
 
-          {/* 4 Financial Figures separated by alpha hairlines */}
           <dl className="grid shrink-0 grid-cols-2 gap-x-6 gap-y-4 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-4 sm:min-w-[300px]">
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Progress to 100%</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--blue-deep)]">
+                {pieces.alreadyOpenPct}% open
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12.5px] text-[var(--ink-muted)]">Pieces left</dt>
+              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                {pieces.totalPiecesLeft} of {pieces.totalPieces}
+              </dd>
+            </div>
             <div>
               <dt className="text-[12.5px] text-[var(--ink-muted)]">Market value</dt>
               <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
                 {formatBillions(company.marketCapBillions)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[12.5px] text-[var(--ink-muted)]">Yearly sales</dt>
-              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
-                {formatBillions(company.annualRevenueBillions)}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[12.5px] text-[var(--ink-muted)]">Profit margin</dt>
-              <dd className="mt-0.5 text-[20px] font-semibold tabular-nums text-[var(--ink-primary)]">
-                {company.operatingMarginPct}%
               </dd>
             </div>
             <div>
@@ -157,34 +182,40 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
           </dl>
         </div>
 
-        {/* Chart + 1-sentence summary + accessible table of the same data */}
         <div className="mt-6 rounded-[12px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5">
-          <h2 className="text-[18px]">
-            How much of {company.legalName} can be replaced with open tools
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-[18px]">
+              Completion bar for {company.legalName}: {pieces.alreadyOpenPct}% of 100% open
+            </h2>
+            <span className="font-mono text-[12.5px] font-semibold tabular-nums text-[var(--blue-deep)]">
+              {pieces.unlockedPieces} unlocked, {pieces.totalPiecesLeft} remaining
+            </span>
+          </div>
           <p className="mt-1 text-[14px] text-[var(--ink-body)]">
-            Roughly {openAndBuildablePct}% of this business model is covered by free open-source software that already exists today or missing software that home computers can write, while {company.moatSplit.hardAtomsAndPatentsPct}% involves physical equipment, active patents, or government charters.
+            {pieces.alreadyOpenPct}% of {company.legalName} is already covered by free open-source tools today, with {pieces.softwarePiecesLeft} software modules ({pieces.softwareToBuildPct}%) and {pieces.hardwarePiecesLeft} local equipment or patent guides ({pieces.physicalAndPatentsPct}%) remaining to reach 100%.
           </p>
 
           <div
             aria-hidden="true"
-            className="mt-3.5 flex h-3.5 w-full overflow-hidden rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-mist)]"
+            className="mt-3.5 flex h-4 w-full overflow-hidden rounded-[6px] border border-[var(--line-divider)] bg-[var(--bg-mist)]"
           >
             <div
               style={{
-                width: `${company.moatSplit.alreadyOpenPct}%`,
+                width: `${pieces.alreadyOpenPct}%`,
                 background: 'var(--bar-open-gradient)'
               }}
+              className="transition-all duration-300 ease-out"
             />
             <div
               style={{
-                width: `${company.moatSplit.cleanRoomGapPct}%`,
+                width: `${pieces.softwareToBuildPct}%`,
                 background: 'var(--bar-build-gradient)'
               }}
+              className="transition-all duration-300 ease-out"
             />
             <div
-              style={{ width: `${company.moatSplit.hardAtomsAndPatentsPct}%` }}
-              className="bg-[var(--line-control)] opacity-35"
+              style={{ width: `${pieces.physicalAndPatentsPct}%` }}
+              className="bg-[var(--line-control)] opacity-35 transition-all duration-300 ease-out"
             />
           </div>
 
@@ -192,37 +223,37 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
             <table className="w-full border-collapse text-left text-[13px]">
               <thead>
                 <tr className="border-b border-[var(--line-divider)] text-[var(--ink-muted)]">
-                  <th className="py-2 pr-3 font-medium">Part of the business</th>
-                  <th className="py-2 px-3 font-medium">What it means in plain English</th>
+                  <th className="py-2 pr-3 font-medium">Slice of 100%</th>
+                  <th className="py-2 px-3 font-medium">Concrete pieces</th>
                   <th className="py-2 pl-3 text-right font-medium">Share</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--line-divider)] tabular-nums">
                 <tr>
-                  <td className="py-2 pr-3 font-medium text-[var(--blue-deep)]">Free open-source today</td>
+                  <td className="py-2 pr-3 font-medium text-[var(--blue-deep)]">Already automated &amp; open</td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    Already available as free MIT or Apache-2.0 software anyone can download
+                    {pieces.unlockedPieces} pieces already covered by permissive MIT/Apache-2.0 software &amp; expired patents
                   </td>
                   <td className="py-2 pl-3 text-right font-semibold text-[var(--blue-deep)]">
-                    {company.moatSplit.alreadyOpenPct}%
+                    {pieces.alreadyOpenPct}%
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-3 font-medium text-[var(--rose-deep)]">Missing software to write</td>
+                  <td className="py-2 pr-3 font-medium text-[var(--rose-deep)]">Software modules left</td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    Estimated at {company.homeGpuHoursToReplicate.toLocaleString()} hours of home computer time ({formatUsd(company.electricityCostUsd)} of electricity)
+                    {pieces.softwarePiecesLeft} concrete open-source modules or existing tool matches left to ship
                   </td>
                   <td className="py-2 pl-3 text-right font-semibold text-[var(--rose-deep)]">
-                    {company.moatSplit.cleanRoomGapPct}%
+                    {pieces.softwareToBuildPct}%
                   </td>
                 </tr>
                 <tr>
-                  <td className="py-2 pr-3 font-medium text-[var(--ink-primary)]">Physical equipment or licenses</td>
+                  <td className="py-2 pr-3 font-medium text-[var(--ink-primary)]">Local gear &amp; patent guides</td>
                   <td className="py-2 px-3 text-[var(--ink-body)]">
-                    Trucks, warehouses, machines, active 20-year patents, or government licenses
+                    {pieces.hardwarePiecesLeft} off-the-shelf shop equipment lists, expired patent checks, or charter workarounds
                   </td>
                   <td className="py-2 pl-3 text-right font-semibold text-[var(--ink-primary)]">
-                    {company.moatSplit.hardAtomsAndPatentsPct}%
+                    {pieces.physicalAndPatentsPct}%
                   </td>
                 </tr>
               </tbody>
@@ -246,7 +277,110 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </div>
       </section>
 
-      {/* Small Local Team Blueprint */}
+      <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <h2 className="text-[22px]">
+              Open quests to push {company.legalName} closer to 100%
+            </h2>
+            <p className="mt-1 text-[14px] text-[var(--ink-body)]">
+              Pick any missing piece below: copy the clean-room AI prompt, test the progress boost on the leaderboard, or submit your repo, patent check, or parts quote directly on GitHub.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {companyQuests.map((q) => {
+            const done = completedQuestIds.includes(q.id);
+            const meta = QUEST_TRACKS[q.track];
+            return (
+              <div
+                key={q.id}
+                className={cn(
+                  'flex flex-col justify-between rounded-[14px] border p-4',
+                  done
+                    ? 'border-[var(--blue-action)] bg-[var(--bg-sky-soft)]'
+                    : 'border-[var(--line-divider)] bg-[var(--bg-mist)]'
+                )}
+              >
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="rounded-[6px] bg-[var(--bg-rose-soft)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--rose-deep)]">
+                      {meta.shortBadge} ({meta.typicalTime})
+                    </span>
+                    <span className="rounded-[6px] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[12px] font-semibold tabular-nums text-[var(--blue-deep)]">
+                      +{q.boostPct}% toward 100%
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 text-[16.5px] font-semibold text-[var(--ink-primary)]">
+                    {q.title}
+                  </h3>
+                  <p className="mt-1.5 text-[13px] leading-[1.48] text-[var(--ink-body)]">
+                    {q.deliverable}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--line-divider)] pt-3">
+                  {!done ? (
+                    <button
+                      type="button"
+                      onClick={() => onCompleteQuestPreview(q, '@edge-builder', q.deliverable, q.title)}
+                      className="min-h-11 rounded-[8px] bg-[var(--blue-action)] px-3.5 text-[12.5px] font-medium text-white transition duration-150 hover:opacity-95"
+                    >
+                      Test +{q.boostPct}% unlock
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => onUndoQuestPreview(q)}
+                      className="min-h-11 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3.5 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                    >
+                      Undo +{q.boostPct}% preview
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => copyPrompt(q)}
+                    aria-label="Copy clean-room AI prompt for this piece"
+                    className="min-h-11 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span className="icon-swap-wrap" aria-hidden="true">
+                      <Check
+                        strokeWidth={1.75}
+                        className={cn(
+                          'icon-swap-item size-4 text-[var(--blue-deep)]',
+                          copiedQuestId === q.id ? 'icon-swap-in' : 'icon-swap-out'
+                        )}
+                      />
+                      <Copy
+                        strokeWidth={1.75}
+                        className={cn(
+                          'icon-swap-item size-4 text-[var(--ink-body)]',
+                          copiedQuestId !== q.id ? 'icon-swap-in' : 'icon-swap-out'
+                        )}
+                      />
+                    </span>
+                    <span>{copiedQuestId === q.id ? 'Copied' : 'Copy AI prompt'}</span>
+                  </button>
+
+                  <a
+                    href={buildGithubQuestSubmissionUrl(q, '@edge-builder', '', '')}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="min-h-11 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3 text-[12.5px] font-medium text-[var(--blue-deep)] hover:bg-[var(--bg-elevated)]"
+                  >
+                    <span>Submit on GitHub</span>
+                    <ExternalLink strokeWidth={1.75} className="size-3.5" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       {company.minimumViableLocalScale && (
         <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
           <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
@@ -318,14 +452,6 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </section>
       )}
 
-      <HomeGpuSimulator
-        heading={`How fast home computers could write the missing software for ${company.legalName}`}
-        baseGpuHours={company.homeGpuHoursToReplicate}
-        annualRentBillions={company.estimatedAnnualRentBillions}
-        compact
-      />
-
-      {/* Capability Breakdown: 1 separate module per card */}
       <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
         <h2 className="text-[22px]">
           Free open-source tools that already cover parts of {company.legalName}
@@ -346,7 +472,7 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                     {formatPlainLayer(cap.layer)}
                   </span>
                   <span className="tabular-nums text-[var(--ink-muted)]">
-                    {cap.incumbentRevenueSharePct}% of company revenue
+                    {cap.alreadyOpenPct}% of this part already open
                   </span>
                 </div>
                 <h3 className="mt-1.5 text-[17px] text-[var(--ink-primary)]">{cap.title}</h3>
@@ -417,9 +543,9 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-divider)] pt-3">
                 <div className="text-[12.5px] tabular-nums text-[var(--ink-muted)]">
-                  {cap.gpuHoursRequired > 0
-                    ? `Missing code progress: ${cap.gpuHoursCompleted.toLocaleString()} of ${cap.gpuHoursRequired.toLocaleString()} computer-hours`
-                    : 'Physical equipment or government license'}
+                  {cap.alreadyOpenPct < 100
+                    ? `${100 - cap.alreadyOpenPct}% remaining in this part to reach 100%`
+                    : '100% open today'}
                 </div>
                 {cap.targetPrimitiveSlug && (
                   <button
@@ -436,7 +562,6 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </div>
       </section>
 
-      {/* Step-by-Step Physical Supply Chain & Parts Price List */}
       {company.supplyChain.length > 0 && (
         <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-5 sm:p-6">
           <div className="border-b border-[var(--line-divider)] pb-4">
@@ -535,46 +660,6 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
         </section>
       )}
 
-      {/* Help Verify This Company */}
-      <section className="rounded-[20px] border border-[var(--line-divider)] subtle-band p-5">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div>
-            <h2 className="text-[18px]">Help verify {company.legalName} on your computer</h2>
-            <p className="mt-1 text-[13.5px] text-[var(--ink-body)]">
-              Run this terminal command to check public SEC filings and test the brand-free open-source modules locally.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 rounded-[14px] border border-[var(--line-control)] bg-[var(--bg-surface)] p-1.5 pl-3.5">
-            <code className="font-mono text-[12.5px] text-[var(--ink-primary)] select-all">{tickerCmd}</code>
-            <button
-              type="button"
-              onClick={copyCmd}
-              aria-label={copied ? 'Command copied' : 'Copy company verification command'}
-              className="min-h-11 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-mist)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
-            >
-              <span className="icon-swap-wrap" aria-hidden="true">
-                <Check
-                  strokeWidth={1.75}
-                  className={cn(
-                    'icon-swap-item size-4 text-[var(--blue-deep)]',
-                    copied ? 'icon-swap-in' : 'icon-swap-out'
-                  )}
-                />
-                <Copy
-                  strokeWidth={1.75}
-                  className={cn(
-                    'icon-swap-item size-4 text-[var(--ink-body)]',
-                    !copied ? 'icon-swap-in' : 'icon-swap-out'
-                  )}
-                />
-              </span>
-              <span>{copied ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Public Records & Patent Sources */}
       <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
         <h2 className="text-[18px]">Public government filings and patent records cited</h2>
         <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">

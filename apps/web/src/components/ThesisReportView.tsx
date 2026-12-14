@@ -3,16 +3,18 @@ import React from 'react';
 interface ThesisReportViewProps {
   totalMarketCapT: number;
   totalAnnualRentT: number;
-  totalGpuHours: number;
+  avgOpenPct: number;
+  unlockedPieces: number;
+  totalPieces: number;
 }
 
 export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
   totalMarketCapT,
   totalAnnualRentT,
-  totalGpuHours
+  avgOpenPct,
+  unlockedPieces,
+  totalPieces
 }) => {
-  const totalElectricityUsd = Math.round(((totalGpuHours * 350) / 1000) * 0.16);
-
   return (
     <article className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
       <header className="rounded-[20px] border border-[var(--line-divider)] atmosphere-band p-6 sm:p-8">
@@ -20,12 +22,21 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
           Collapse the pyramid. Run the core. Own the edge.
         </h1>
         <p className="mt-4 text-[17px] leading-[1.55] text-[var(--ink-body)]">
-          A giant corporation is not a monument. It is an obsolete information-routing machine built for a century when human beings could not all stand in one room. Free open-source AI running on a computer under your own desk replaces that entire middle pyramid—handing power back to four- and five-person crews at the edge.
+          A giant corporation is not a monument. It is an obsolete information-routing machine built for a century when human beings could not all stand in one room. Free open-source AI running on a computer under your own desk replaces that entire middle pyramid—turning the S&amp;P 500 into a public completion game toward 100% open.
         </p>
 
         <dl className="mt-6 grid grid-cols-1 gap-4 border-t border-[var(--line-divider)] pt-5 sm:grid-cols-3">
           <div>
-            <dt className="text-[13px] text-[var(--ink-muted)]">Public companies mapped</dt>
+            <dt className="text-[13px] text-[var(--ink-muted)]">S&amp;P 500 progress to 100%</dt>
+            <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[var(--blue-deep)]">
+              {avgOpenPct}% open
+            </dd>
+            <dd className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
+              {unlockedPieces.toLocaleString()} of {totalPieces.toLocaleString()} pieces unlocked
+            </dd>
+          </div>
+          <div>
+            <dt className="text-[13px] text-[var(--ink-muted)]">Public companies ranked</dt>
             <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[var(--ink-primary)]">
               ${totalMarketCapT}T
             </dd>
@@ -42,15 +53,6 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
               Modeled from public SEC profit margins
             </dd>
           </div>
-          <div>
-            <dt className="text-[13px] text-[var(--ink-muted)]">Home electricity to write missing code</dt>
-            <dd className="mt-1 text-[26px] font-semibold tabular-nums text-[var(--blue-deep)]">
-              ${totalElectricityUsd.toLocaleString()}
-            </dd>
-            <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">
-              {totalGpuHours.toLocaleString()} computer-hours at $0.16 per kWh
-            </dd>
-          </div>
         </dl>
       </header>
 
@@ -62,7 +64,7 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
           For forty years, running a customer database, calculating paycheck tax withholdings from IRS tables, scoring bond risk from public financial statements, or routing refrigerated delivery trucks required huge engineering budgets. Independent clinics, family farms, machine shops, and local cooperatives had little choice except to pay high monthly seat fees and dealer lock-in charges.
         </p>
         <p>
-          Today, roughly half of a typical corporate software stack already exists as free MIT or Apache-2.0 open-source tools, including PostgreSQL databases, Linux servers, OpenStreetMap routing, and ROS2 robotics. Using local AI models on ordinary home computers, volunteers can write and test the missing glue software for an entire industry for a few hundred dollars of household electricity.
+          Today, over 42% of the workflows across the S&amp;P 500 are already automated by free MIT or Apache-2.0 open-source tools—including PostgreSQL databases, Linux servers, OpenStreetMap routing, and ROS2 robotics—with top software incumbents already sitting at 62% to 67% open. What remains is a finite checklist of small, brand-free software modules, expired patent build guides, and local shop equipment quotes that anyone can help finish.
         </p>
 
         <h2 className="pt-2 text-[22px] text-[var(--ink-primary)]">
@@ -95,32 +97,32 @@ export const ThesisReportView: React.FC<ThesisReportViewProps> = ({
 
       <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6 sm:p-8">
         <h2 className="text-[22px] text-[var(--ink-primary)]">
-          How this project stays 100% legal and open
+          Four concrete ways anyone pushes a company toward 100%
         </h2>
         <ol className="mt-4 space-y-3.5 text-[14.5px] leading-[1.55] text-[var(--ink-body)]">
           <li>
             <strong className="font-semibold text-[var(--ink-primary)]">
-              1. Public financial facts stay separate from brand-free code:
+              1. Match an existing free tool (no coding required):
             </strong>{' '}
-            Company pages discuss public SEC reports using factual names and tickers, while every software module and parts list is completely brand-free.
+            Link and verify an MIT or Apache-2.0 open-source project that already replaces a paid corporate feature.
           </li>
           <li>
             <strong className="font-semibold text-[var(--ink-primary)]">
-              2. Public government and open-standards sources only:
+              2. Ship one brand-free code module:
             </strong>{' '}
-            Volunteer computers only read public files from the SEC, IRS, U.S. Patent Office, and open standards bodies, never private logins or customer agreements.
+            Use our clean-room starter prompt with your favorite coding agent to write and test one missing workflow module with zero company names or trademarks.
           </li>
           <li>
             <strong className="font-semibold text-[var(--ink-primary)]">
-              3. Expired patents are used; active patents are marked off-limits:
+              3. Spot an expired 20-year patent:
             </strong>{' '}
-            We only build hardware plans around patents older than twenty years, and clearly flag active patents with their future expiration dates.
+            Confirm expiration dates on older utility patents so county machine shops and builders know which mechanisms belong to the public domain.
           </li>
           <li>
             <strong className="font-semibold text-[var(--ink-primary)]">
-              4. Two independent computers verify every contribution:
+              4. Price local shop equipment:
             </strong>{' '}
-            Every specification is checked by two separate volunteers on independent internet connections before it is saved to the public Git repository.
+            Document off-the-shelf servers, sensors, and tools so a four- or five-person local crew can see the exact startup cost.
           </li>
         </ol>
       </section>

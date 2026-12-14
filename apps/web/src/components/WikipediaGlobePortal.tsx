@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GLOBE_PILLARS, type SP500IndexEntry } from '@osa/shared';
 import { Search } from 'lucide-react';
 import { CyberPuzzleGlobe } from './CyberPuzzleGlobe';
+import { computeCompanyPieces } from '../lib/completion-game';
 import { cn, formatBillions } from '../lib/utils';
 
 interface WikipediaGlobePortalProps {
@@ -9,8 +10,7 @@ interface WikipediaGlobePortalProps {
   searchQuery: string;
   selectedSector: string;
   verifiedCount: number;
-  localGpuHours: number;
-  gitCommits: number;
+  boostsByTicker?: Record<string, number>;
   isDark?: boolean;
   onSearchChange: (q: string) => void;
   onSectorChange: (s: string) => void;
@@ -113,7 +113,7 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
   searchQuery,
   selectedSector,
   verifiedCount,
-  localGpuHours,
+  boostsByTicker = {},
   isDark = false,
   onSearchChange,
   onSectorChange,
@@ -121,6 +121,29 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
   onOpenThesis
 }) => {
   const [hoveredPillarIdx, setHoveredPillarIdx] = useState<number | null>(null);
+
+  const globalCompletion = React.useMemo(() => {
+    let unlocked = 0;
+    let total = 0;
+    let sumOpen = 0;
+    let leaderTicker = 'PTC';
+    let leaderPct = 67;
+    let leaderLeft = 5;
+
+    for (const e of entries) {
+      const p = computeCompanyPieces(e, boostsByTicker[e.ticker] || 0);
+      unlocked += p.unlockedPieces;
+      total += p.totalPieces;
+      sumOpen += p.alreadyOpenPct;
+      if (p.alreadyOpenPct > leaderPct) {
+        leaderPct = p.alreadyOpenPct;
+        leaderTicker = e.ticker;
+        leaderLeft = p.totalPiecesLeft;
+      }
+    }
+    const avgOpen = entries.length > 0 ? Number((sumOpen / entries.length).toFixed(1)) : 42.1;
+    return { unlocked, total, avgOpen, leaderTicker, leaderPct, leaderLeft };
+  }, [entries, boostsByTicker]);
 
   const leftPillars = GLOBE_PILLARS.filter((p) => p.side === 'left').sort((a, b) => a.slot - b.slot);
   const rightPillars = GLOBE_PILLARS.filter((p) => p.side === 'right').sort((a, b) => a.slot - b.slot);
@@ -165,37 +188,44 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
               Most big companies run on software anyone can now build for free.
             </h1>
             <p className="mt-4 text-[16px] leading-[1.55] text-[var(--ink-body)]">
-              We break down the 500 largest U.S. public companies using their public financial reports and patent filings. For each company, you can see what free open-source tools already replace today, what missing pieces home computers can help write, and what equipment a small local team needs to run the physical work.
+              We rank all 500 largest U.S. public companies by how much of their business is already automated by free open-source tools today—and break the rest into concrete pieces anyone can help unlock to push every company to 100% open.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="#contribute-computer-time"
+                href="#race-to-100"
                 className="inline-flex min-h-11 items-center justify-center rounded-[10px] bg-[var(--blue-action)] px-5 text-[14px] font-medium text-white transition duration-150 hover:opacity-95"
               >
-                Donate home computer time
+                Pick a piece to push toward 100%
               </a>
               <button
                 type="button"
                 onClick={onOpenThesis}
                 className="inline-flex min-h-11 items-center justify-center rounded-[10px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-5 text-[14px] font-medium text-[var(--ink-primary)] transition duration-150 hover:bg-[var(--bg-elevated)]"
               >
-                Why local open-source AI matters
+                Read the Open Edge creed
               </button>
             </div>
           </div>
 
-          {/* 4 Plain-English Macro Figures separated by alpha hairlines (zero single-word widows) */}
           <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--line-divider)] pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">Companies mapped (S&amp;P 500)</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">$54.38T</dd>
-              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">5 blueprints, 495 sector models</dd>
+              <dt className="text-[13px] text-[var(--ink-muted)]">S&amp;P 500 progress to 100%</dt>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--blue-deep)]">
+                {globalCompletion.avgOpen}% open
+              </dd>
+              <dd className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
+                {globalCompletion.unlocked.toLocaleString()} of {globalCompletion.total.toLocaleString()} pieces open
+              </dd>
             </div>
 
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">Home power for missing code</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--blue-deep)]">~$101,000</dd>
-              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">Calculated at $0.16 per kWh</dd>
+              <dt className="text-[13px] text-[var(--ink-muted)]">Closest company to 100%</dt>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">
+                {globalCompletion.leaderPct}% ({globalCompletion.leaderTicker})
+              </dd>
+              <dd className="mt-0.5 text-[12.5px] tabular-nums text-[var(--ink-body)]">
+                Only {globalCompletion.leaderLeft} pieces left to 100%
+              </dd>
             </div>
 
             <div>
@@ -205,9 +235,9 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
             </div>
 
             <div>
-              <dt className="text-[13px] text-[var(--ink-muted)]">Legal safety method</dt>
-              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">Public records</dd>
-              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">SEC filings &amp; expired patents</dd>
+              <dt className="text-[13px] text-[var(--ink-muted)]">How anyone contributes</dt>
+              <dd className="mt-1 text-2xl font-semibold tabular-nums text-[var(--ink-primary)]">4 quest types</dd>
+              <dd className="mt-0.5 text-[12.5px] text-[var(--ink-body)]">Tools, code, patents &amp; gear</dd>
             </div>
           </dl>
         </div>
@@ -281,7 +311,6 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
                 highlightedPillarIndex={hoveredPillarIdx}
                 size={356}
                 verifiedCount={verifiedCount}
-                localGpuHours={localGpuHours}
                 isDark={isDark}
               />
             </div>
@@ -492,39 +521,60 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-            {FLAGSHIP_BLUEPRINTS.map((card) => (
-              <button
-                key={card.ticker}
-                type="button"
-                onClick={() => onSelectCompany(card.ticker)}
-                className={cn(
-                  'min-h-11 flex flex-col justify-between rounded-[20px] border border-[var(--line-divider)] p-3 text-left transition duration-150 hover:border-[var(--line-control)]',
-                  card.toneClass
-                )}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13px] font-medium text-[var(--ink-muted)]">
-                      {card.companyName}
-                    </span>
-                    {/* Inner radius = 20px outer - 12px (p-3) = 8px */}
-                    <span className="rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-primary)]">
-                      {card.ticker}
-                    </span>
+            {FLAGSHIP_BLUEPRINTS.map((card) => {
+              const entry = entries.find((e) => e.ticker === card.ticker);
+              const pieces = entry
+                ? computeCompanyPieces(entry, boostsByTicker[card.ticker] || 0)
+                : { alreadyOpenPct: 55, totalPiecesLeft: 5 };
+              return (
+                <button
+                  key={card.ticker}
+                  type="button"
+                  onClick={() => onSelectCompany(card.ticker)}
+                  className={cn(
+                    'min-h-11 flex flex-col justify-between rounded-[20px] border border-[var(--line-divider)] p-3 text-left transition duration-150 hover:border-[var(--line-control)]',
+                    card.toneClass
+                  )}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[13px] font-medium text-[var(--ink-muted)]">
+                        {card.companyName}
+                      </span>
+                      <span className="rounded-[8px] border border-[var(--line-divider)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-primary)]">
+                        {card.ticker}
+                      </span>
+                    </div>
+                    <h3 className="mt-2.5 text-[16px] leading-[1.2] text-[var(--ink-primary)]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-[1.45] text-[var(--ink-body)]">
+                      {card.summary}
+                    </p>
                   </div>
-                  <h3 className="mt-2.5 text-[16px] leading-[1.2] text-[var(--ink-primary)]">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-[1.45] text-[var(--ink-body)]">
-                    {card.summary}
-                  </p>
-                </div>
 
-                <div className="mt-4 pt-2.5 border-t border-[var(--line-divider)] text-[12.5px] font-medium tabular-nums text-[var(--blue-deep)]">
-                  {card.metric}
-                </div>
-              </button>
-            ))}
+                  <div className="mt-4 pt-2.5 border-t border-[var(--line-divider)]">
+                    <div className="flex items-center justify-between text-[12px] font-semibold tabular-nums">
+                      <span className="text-[var(--blue-deep)]">{pieces.alreadyOpenPct}% / 100%</span>
+                      <span className="text-[11.5px] font-normal text-[var(--ink-muted)]">
+                        {pieces.totalPiecesLeft} pieces left
+                      </span>
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="mt-1.5 flex h-2 w-full overflow-hidden rounded-[4px] border border-[var(--line-divider)] bg-[var(--bg-surface)]"
+                    >
+                      <div
+                        style={{
+                          width: `${pieces.alreadyOpenPct}%`,
+                          background: 'var(--bar-open-gradient)'
+                        }}
+                      />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>

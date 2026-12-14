@@ -16,13 +16,13 @@ If you ran an independent clinic, a machine shop, a family farm, or a regional f
 
 That wall is gone.
 
-Across the S&P 500—**$54.38 trillion** in market value—public financial filings point to roughly **$2.20 trillion a year** in recurring software fees, dealer lock-in, and middleman markups. When you open the hood on what those systems actually do:
+Across the S&P 500—**$54.38 trillion** in market value—public financial filings point to roughly **$2.20 trillion a year** in recurring software fees, dealer lock-in, and middleman markups. When you rank all 500 companies by how much of their work is already automated by free open-source tools today:
 
-- **Roughly half already exists** as free MIT and Apache-2.0 software anyone can download today (`PostgreSQL`, `Linux`, `Moov ACH`, `OR-Tools`, `ROS2`, `FreeCAD`, `AgOpenGPS`).
-- **The missing glue software** across all 500 companies takes roughly **~$101,000 of household electricity** (at `$0.16/kWh`) for home computers running open-source AI models to specify, write, and test.
-- **Even physical industries open up** once 20-year patents expire into the public domain and pair with off-the-shelf sensors, open robotics, and a small local crew.
+- **42.1% of the S&P 500 is already open today** (`3,019` of `6,691` concrete business pieces covered by permissive `PostgreSQL`, `Linux`, `Moov ACH`, `OR-Tools`, `ROS2`, `FreeCAD`, and `AgOpenGPS`).
+- **Top software incumbents are already 62%–67% open** (`#1 Trimble` at `67%`, `#2 PTC` at `67%`, `#3 Synopsys` at `66%`, `#10 Microsoft` at `64%`, `#20 Salesforce` at `62%`), leaving just **4 to 5 missing pieces** to push them to **100% open**.
+- **Even physical industries open up** once 20-year patents expire into the public domain and pair with off-the-shelf sensors, open robotics, and a four-to-five-person local crew.
 
-OpenSourceAnything (`osa`) is an open public ledger—and a volunteer home-computer network—mapping every company in the S&P 500 into free software building blocks and small-team hardware plans.
+OpenSourceAnything (`osa`) turns the S&P 500 into a public completion game toward **100% open**—ranking every company from highest-automated down and breaking the rest into bite-sized pieces anyone can help unlock.
 
 ---
 
@@ -48,7 +48,7 @@ If capable AI is only allowed to live behind three metered cloud APIs, software 
 
 An open-weight AI model running on a computer under your own desk—or in a farm shop, a co-op office, or a garage workstation—charges **$0 a month**, asks zero permission, sends your records nowhere, and cannot be turned off from California or Washington.
 
-Once you put **$2.20 trillion a year** of corporate software and middleman markups next to **$101,000 of home electricity** on a single screen, every lobbying push to license, restrict, or scare people away from local open-source AI stops being a mystery. Local AI doesn't break the economy. It hands the tools back to the people doing the actual work.
+Once you see that top enterprise incumbents are already **60%+ replaced by free tools**—and that the remaining pieces can be built by one person in an afternoon using a local coding agent—every lobbying push to license, restrict, or scare people away from local open-source AI stops being a mystery. Local AI doesn't break the economy. It hands the tools back to the people doing the actual work.
 
 ---
 
@@ -91,9 +91,16 @@ npm run test:cleanroom
 
 ---
 
-## Put Your Idle Computer to Work
+## Push a Company Closer to 100% Open
 
-You don't need a data center to help. If you have a Mac with Apple Silicon, a Linux box, or a PC with a gaming GPU running [Ollama](https://ollama.com/), `llama.cpp`, `vLLM`, or LM Studio, your computer can audit public SEC 10-K filings and verify brand-free open modules while you sleep.
+You don't need a cluster or abstract compute-hour math to play. Every company's remaining gap to `100%` breaks down into **four concrete pieces** anyone can pick up on **[opensourceanything.com](https://opensourceanything.com/#race-to-100)** or via pull request:
+
+1. **Match an existing free tool *(~10 mins, no coding)*:** Link and verify an MIT or Apache-2.0 open-source repo that already replaces one of a company's paid features.
+2. **Ship one brand-free code module *(~35 mins with your AI coding agent)*:** Copy a quest's clean-room starter prompt into Claude Code, Cursor, Codex, Antigravity, or local Ollama and submit a standalone module with passing tests.
+3. **Unlock an expired 20-year patent *(~15 mins on Google Patents)*:** Verify expiration on a pre-2006 utility patent so local shops know which mechanisms belong unconditionally to the public domain.
+4. **Price local shop gear *(~20 mins)*:** Price out the off-the-shelf server, sensors, or tools a 4-to-5-person local crew needs to run that work in their county.
+
+### Run Locally or Use the `osa` Verification CLI
 
 ```bash
 git clone https://github.com/jeanpauldaum/opensourceanything.git
@@ -105,26 +112,21 @@ npm run build
 npm start
 ```
 
-In a second terminal, run the `osa` worker CLI:
+Optional terminal worker for automated SEC `10-K` and clean-room verification checks:
 
 ```bash
-# Check live verification progress and donated home computer hours
 npm run osa -- status
-
-# See which S&P 500 filings and brand-free modules need a first or second check
 npm run osa -- queue
-
-# Donate a verification run from your machine (auto-detects local Ollama / llama.cpp / vLLM)
-npm run osa -- contribute --ticker WMT --accept-dco --handle @home-builder
+npm run osa -- contribute --ticker WMT --accept-dco --handle @edge-builder
 ```
 
-Don't want to run the coordinator? Everything in [`ledger/`](ledger/) is plain, readable JSON in Git. Fork the repo, audit a company's `10-K` by hand, add an expired patent or regional equipment bill of materials, and open a pull request.
+Everything in [`ledger/`](ledger/) is plain, readable JSON in Git. Pick a company on the leaderboard, claim a missing piece, and open a pull request to push its bar toward `100%`.
 
 ---
 
 ## Inside the Repository
 
-- **[`ledger/index/sp500.json`](ledger/index/sp500.json)** — All 500 U.S. public companies with SEC CIKs, profit margins, software-vs-physical breakdowns, and home electricity estimates.
+- **[`ledger/index/sp500.json`](ledger/index/sp500.json)** — All 500 U.S. public companies ranked by `% already open`, with SEC CIKs, profit margins, software-vs-hardware breakdowns, and remaining piece counts to `100%`.
 - **[`ledger/companies/`](ledger/companies/)** — Deep blueprints (`CRM`, `ADP`, `MCO`, `SYY`, `DE`, `WMT`) including existing open-source repos, patent locks/expirations, small-team startup costs, and physical supply-chain parts lists.
 - **[`ledger/primitives/`](ledger/primitives/)** — Brand-free MIT and Apache-2.0 software modules and hardware schemas with deterministic accuracy tests.
 - **[`ledger/attestations/`](ledger/attestations/)** — Signed volunteer verification records.

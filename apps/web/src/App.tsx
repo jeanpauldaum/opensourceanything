@@ -2,14 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import type {
   CleanRoomPrimitive,
   CompanyTearDown,
-  ComputeTask,
   NetworkTelemetry,
   SP500IndexEntry
 } from '@osa/shared';
 import { Sun, Moon, ExternalLink } from 'lucide-react';
 import {
   fetchCompanyTearDown,
-  fetchOpenTasks,
   fetchPrimitives,
   fetchSp500Index,
   fetchTelemetry
@@ -18,13 +16,16 @@ import {
   INITIAL_COMPANIES,
   INITIAL_PRIMITIVES,
   INITIAL_SP500,
-  INITIAL_TASKS,
   INITIAL_TELEMETRY
 } from './lib/initial-ledger';
+import {
+  QUEST_TRACKS,
+  computeCompanyPieces,
+  type ConcreteQuest
+} from './lib/completion-game';
 import { WikipediaGlobePortal } from './components/WikipediaGlobePortal';
 import { MovementManifestoSection } from './components/MovementManifestoSection';
-import { HomeGpuSimulator } from './components/HomeGpuSimulator';
-import { ComputeLeaderboard } from './components/ComputeLeaderboard';
+import { RaceTo100Board, type SessionUnlockEvent } from './components/RaceTo100Board';
 import { Sp500AtlasTable } from './components/Sp500AtlasTable';
 import { CompanyDetailView } from './components/CompanyDetailView';
 import { PrimitivesAuditView } from './components/PrimitivesAuditView';
@@ -52,21 +53,74 @@ function parseHashRoute(): ActiveRoute {
   return { view: 'atlas' };
 }
 
+const SEED_UNLOCK_LOG: SessionUnlockEvent[] = [
+  {
+    id: 'seed-1',
+    questId: 'seed-crm',
+    handle: '@midwest-builder',
+    ticker: 'CRM',
+    companyName: 'Salesforce, Inc.',
+    trackLabel: 'Build code module',
+    title: 'Brand-free B2B pipeline & integer-cents deal state machine',
+    boostPct: 8
+  },
+  {
+    id: 'seed-2',
+    questId: 'seed-de',
+    handle: '@county-ag-shop',
+    ticker: 'DE',
+    companyName: 'Deere & Company',
+    trackLabel: 'Expired patent hunt',
+    title: 'Expired 1997 RTK-GPS tractor pure-pursuit steering patent US6128574A',
+    boostPct: 9
+  },
+  {
+    id: 'seed-3',
+    questId: 'seed-adp',
+    handle: '@payroll-commons',
+    ticker: 'ADP',
+    companyName: 'Automatic Data Processing, Inc.',
+    trackLabel: 'Build code module',
+    title: 'IRS Publication 15-T federal paycheck tax table calculator',
+    boostPct: 8
+  },
+  {
+    id: 'seed-4',
+    questId: 'seed-syy',
+    handle: '@coop-coldchain',
+    ticker: 'SYY',
+    companyName: 'Sysco Corporation',
+    trackLabel: 'Price local gear',
+    title: '5-person regional 3-zone freezer depot & pallet jack equipment quote',
+    boostPct: 8
+  },
+  {
+    id: 'seed-5',
+    questId: 'seed-mco',
+    handle: '@open-filings',
+    ticker: 'MCO',
+    companyName: "Moody's Corporation",
+    trackLabel: 'Match free tool',
+    title: 'SEC EDGAR XBRL balance-sheet parser paired with QuantLib bond math',
+    boostPct: 7
+  }
+];
+
 export const App: React.FC = () => {
-  // Default Light Mode across the entire site
   const [isDark, setIsDark] = useState<boolean>(false);
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
   const [entries, setEntries] = useState<SP500IndexEntry[]>(INITIAL_SP500);
   const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>(INITIAL_PRIMITIVES);
-  const [tasks, setTasks] = useState<ComputeTask[]>(INITIAL_TASKS);
   const [telemetry, setTelemetry] = useState<NetworkTelemetry>(INITIAL_TELEMETRY);
-  const [liveConnected, setLiveConnected] = useState(false);
   const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(() => {
     const initial = parseHashRoute();
     return initial.view === 'company' ? INITIAL_COMPANIES[initial.ticker] ?? null : null;
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState('ALL');
+  const [completedQuestIds, setCompletedQuestIds] = useState<string[]>([]);
+  const [boostsByTicker, setBoostsByTicker] = useState<Record<string, number>>({});
+  const [recentUnlocks, setRecentUnlocks] = useState<SessionUnlockEvent[]>(SEED_UNLOCK_LOG);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -90,31 +144,9 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetchSp500Index().then(({ entries: list, liveMode }) => {
-      setEntries(list);
-      setLiveConnected(liveMode);
-    });
+    fetchSp500Index().then(({ entries: list }) => setEntries(list));
     fetchPrimitives().then(setPrimitives);
-    fetchOpenTasks().then(setTasks);
     fetchTelemetry().then(setTelemetry);
-
-    let es: EventSource | null = null;
-    try {
-      es = new EventSource('/api/events');
-      es.addEventListener('telemetry', (e) => {
-        const data = JSON.parse((e as MessageEvent).data) as NetworkTelemetry;
-        setTelemetry(data);
-        setLiveConnected(true);
-        fetchOpenTasks().then(setTasks);
-        fetchSp500Index().then(({ entries: list }) => setEntries(list));
-      });
-      es.onerror = () => {
-        es?.close();
-      };
-    } catch {
-      // Static GitHub Pages fallback
-    }
-    return () => es?.close();
   }, []);
 
   useEffect(() => {
@@ -131,22 +163,65 @@ export const App: React.FC = () => {
     }
   }, [route, entries]);
 
+  const handleCompleteQuestPreview = (
+    quest: ConcreteQuest,
+    handle: string,
+    _refLink: string,
+    _summary: string
+  ) => {
+    if (completedQuestIds.includes(quest.id)) return;
+    setCompletedQuestIds((prev) => [...prev, quest.id]);
+    setBoostsByTicker((prev) => ({
+      ...prev,
+      [quest.ticker]: (prev[quest.ticker] || 0) + quest.boostPct
+    }));
+    setRecentUnlocks((prev) => [
+      {
+        id: `session-${quest.id}`,
+        questId: quest.id,
+        handle: handle.trim() || '@edge-builder',
+        ticker: quest.ticker,
+        companyName: quest.companyName,
+        trackLabel: QUEST_TRACKS[quest.track].shortBadge,
+        title: quest.title,
+        boostPct: quest.boostPct,
+        isUserSession: true
+      },
+      ...prev
+    ]);
+  };
+
+  const handleUndoQuestPreview = (quest: ConcreteQuest) => {
+    if (!completedQuestIds.includes(quest.id)) return;
+    setCompletedQuestIds((prev) => prev.filter((id) => id !== quest.id));
+    setBoostsByTicker((prev) => {
+      const nextVal = Math.max(0, (prev[quest.ticker] || 0) - quest.boostPct);
+      const copy = { ...prev };
+      if (nextVal === 0) delete copy[quest.ticker];
+      else copy[quest.ticker] = nextVal;
+      return copy;
+    });
+    setRecentUnlocks((prev) => prev.filter((item) => item.questId !== quest.id));
+  };
+
   const macroTotals = useMemo(() => {
     const totalMcapT = Number((entries.reduce((s, e) => s + e.marketCapBillions, 0) / 1000).toFixed(2));
     const totalRentT = Number((entries.reduce((s, e) => s + e.estimatedAnnualRentBillions, 0) / 1000).toFixed(2));
-    const totalGpuHours = entries.reduce((s, e) => s + e.homeGpuHoursToReplicate, 0);
-    return { totalMcapT, totalRentT, totalGpuHours };
-  }, [entries]);
-
-  const latestTimestamp = useMemo(() => {
-    const raw = telemetry.recentEvents[0]?.timestamp;
-    if (!raw) return '2026-12-14 21:12 UTC';
-    return `${raw.slice(0, 10)} ${raw.slice(11, 16)} UTC`;
-  }, [telemetry]);
+    let unlockedPieces = 0;
+    let totalPieces = 0;
+    let sumOpen = 0;
+    for (const e of entries) {
+      const p = computeCompanyPieces(e, boostsByTicker[e.ticker] || 0);
+      unlockedPieces += p.unlockedPieces;
+      totalPieces += p.totalPieces;
+      sumOpen += p.alreadyOpenPct;
+    }
+    const avgOpenPct = entries.length > 0 ? Number((sumOpen / entries.length).toFixed(1)) : 42.1;
+    return { totalMcapT, totalRentT, unlockedPieces, totalPieces, avgOpenPct };
+  }, [entries, boostsByTicker]);
 
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg-mist)] text-[var(--ink-primary)]">
-      {/* Sticky Navigation Header: Subtle OKLCH surface, >=44px touch targets, word+timestamp status (zero pulsing dots) */}
       <header className="sticky top-0 z-30 border-b border-[var(--line-divider)] bg-[var(--bg-surface)]">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <button
@@ -176,7 +251,7 @@ export const App: React.FC = () => {
                   : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              All 500 companies
+              Race to 100% ({entries.length})
             </button>
 
             <button
@@ -202,17 +277,18 @@ export const App: React.FC = () => {
                   : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              Why local AI matters
+              The Open Edge creed
             </button>
           </nav>
 
           <div className="flex items-center gap-2.5">
-            {/* Status with a plain word and a timestamp — no pulsing green dot */}
             <div className="hidden flex-col items-end text-right text-[11.5px] leading-tight tabular-nums xl:flex">
-              <span className="font-medium text-[var(--blue-deep)]">
-                {liveConnected ? 'Local coordinator connected' : 'Public ledger snapshot'}
+              <span className="font-semibold text-[var(--blue-deep)]">
+                S&amp;P 500 is {macroTotals.avgOpenPct}% open
               </span>
-              <span className="text-[var(--ink-muted)]">Updated {latestTimestamp}</span>
+              <span className="text-[var(--ink-muted)]">
+                {macroTotals.unlockedPieces.toLocaleString()} of {macroTotals.totalPieces.toLocaleString()} pieces unlocked
+              </span>
             </div>
 
             <button
@@ -236,7 +312,6 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* Main Content Region */}
       <main className="flex-1">
         {route.view === 'atlas' && (
           <>
@@ -245,8 +320,7 @@ export const App: React.FC = () => {
               searchQuery={searchQuery}
               selectedSector={selectedSector}
               verifiedCount={telemetry.quorumVerifiedArtifacts}
-              localGpuHours={telemetry.localOpenWeightGpuHours}
-              gitCommits={telemetry.gitCommitsRecorded}
+              boostsByTicker={boostsByTicker}
               isDark={isDark}
               onSearchChange={setSearchQuery}
               onSectorChange={setSelectedSector}
@@ -259,24 +333,21 @@ export const App: React.FC = () => {
                 onOpenThesis={() => navigate({ view: 'thesis' })}
               />
 
-              {entries.length > 0 && (
-                <HomeGpuSimulator
-                  heading="How fast home computers could write the missing software across all 500 companies"
-                  baseGpuHours={macroTotals.totalGpuHours}
-                  annualRentBillions={macroTotals.totalRentT * 1000}
-                />
-              )}
-
-              <ComputeLeaderboard
-                telemetry={telemetry}
-                tasks={tasks}
-                liveConnected={liveConnected}
+              <RaceTo100Board
+                entries={entries}
+                completedQuestIds={completedQuestIds}
+                boostsByTicker={boostsByTicker}
+                recentUnlocks={recentUnlocks}
+                onCompleteQuestPreview={handleCompleteQuestPreview}
+                onUndoQuestPreview={handleUndoQuestPreview}
+                onSelectCompany={(ticker) => navigate({ view: 'company', ticker })}
               />
 
               <Sp500AtlasTable
                 entries={entries}
                 searchQuery={searchQuery}
                 selectedSector={selectedSector}
+                boostsByTicker={boostsByTicker}
                 onSelectCompany={(ticker) => navigate({ view: 'company', ticker })}
               />
             </div>
@@ -286,6 +357,11 @@ export const App: React.FC = () => {
         {route.view === 'company' && activeCompany && (
           <CompanyDetailView
             company={activeCompany}
+            entries={entries}
+            completedQuestIds={completedQuestIds}
+            boostsByTicker={boostsByTicker}
+            onCompleteQuestPreview={handleCompleteQuestPreview}
+            onUndoQuestPreview={handleUndoQuestPreview}
             onBack={() => navigate({ view: 'atlas' })}
             onSelectPrimitive={(slug) => navigate({ view: 'primitives', slug })}
           />
@@ -299,12 +375,13 @@ export const App: React.FC = () => {
           <ThesisReportView
             totalMarketCapT={macroTotals.totalMcapT || 54.38}
             totalAnnualRentT={macroTotals.totalRentT || 2.2}
-            totalGpuHours={macroTotals.totalGpuHours || 1950000}
+            avgOpenPct={macroTotals.avgOpenPct || 42.1}
+            unlockedPieces={macroTotals.unlockedPieces || 3019}
+            totalPieces={macroTotals.totalPieces || 6691}
           />
         )}
       </main>
 
-      {/* Plain-English Public Research Disclosure Footer (no middle dots, arrow only on external GitHub link) */}
       <footer className="border-t border-[var(--line-divider)] bg-[var(--bg-surface)] py-8">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-5 px-4 text-[13px] text-[var(--ink-body)] sm:flex-row sm:items-start sm:px-6">
           <p className="leading-[1.55]">
@@ -322,7 +399,7 @@ export const App: React.FC = () => {
               rel="noreferrer"
               className="min-h-11 inline-flex items-center gap-1.5 font-medium text-[var(--blue-deep)] underline-offset-4 hover:underline"
             >
-              <span>Inspect or copy the public data on GitHub</span>
+              <span>Submit a piece or copy the ledger on GitHub</span>
               <ExternalLink strokeWidth={1.75} className="size-3.5" aria-hidden="true" />
             </a>
           </div>
