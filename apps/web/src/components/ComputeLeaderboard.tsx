@@ -27,18 +27,17 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
   };
 
   return (
-    <section
-      id="live-verification-console"
-      className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] p-5 text-[var(--ink-primary)] sm:p-6"
-    >
+    <section id="live-verification-console" className="apple-card p-5 text-[var(--ink-primary)] sm:p-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[var(--line-soft)] pb-4 lg:flex-row lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="ox-fig-tag">FIG. 02</span>
+            <span className="rounded-full bg-[#0071e3]/10 px-2.5 py-0.5 font-mono text-[10.5px] font-semibold text-[#0071e3]">
+              FIG. 02
+            </span>
             <span
               className={cn(
-                'inline-block size-1.5 rounded-full',
-                liveConnected ? 'bg-[var(--accent-green)]' : 'bg-[var(--accent-amber)]'
+                'inline-block size-2 rounded-full',
+                liveConnected ? 'bg-[#1b8a5a]' : 'bg-[var(--accent-amber)]'
               )}
             />
             <span className="ox-label text-[var(--ink-secondary)]">
@@ -46,32 +45,33 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
               {telemetry.gitCommitsRecorded} SIGNED COMMITS
             </span>
           </div>
-          <h2 className="mt-1.5 q-head text-[20px] text-[var(--ink-primary)]">
-            Two-Room Clean-Room Quorum &amp; Sovereign Compute Telemetry
+          <h2 className="mt-1.5 q-head text-[20px]">
+            <span className="text-[var(--ink-primary)]">Clean-Room Quorum.</span>{' '}
+            <span className="text-[var(--ink-muted)]">Sovereign local GPU &amp; contributor telemetry.</span>
           </h2>
         </div>
 
-        {/* CLI Command Block */}
-        <div className="flex items-center gap-2.5 rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-well)] px-3 py-2">
-          <span className="font-mono text-xs text-[var(--accent-green)]">~&gt;</span>
+        {/* CLI Command Pill */}
+        <div className="flex items-center gap-2.5 rounded-full border border-[var(--line-strong)] bg-[var(--bg-page)] px-4 py-2">
+          <span className="font-mono text-xs font-semibold text-[#0071e3]">~&gt;</span>
           <code className="font-mono text-xs text-[var(--ink-primary)] select-all">{cliCommand}</code>
           <button
             type="button"
             onClick={handleCopy}
             aria-label="Copy osa CLI contribute command"
-            className="ml-1 flex size-7 items-center justify-center rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] transition duration-150 hover:border-[var(--accent-green)] hover:text-[var(--accent-green)]"
+            className="ml-1 flex size-7 items-center justify-center rounded-full bg-[var(--bg-surface)] text-[var(--ink-secondary)] shadow-xs transition duration-150 hover:text-[#0071e3]"
           >
-            {copied ? <Check className="size-3.5 text-[var(--accent-green)]" /> : <Copy className="size-3.5" />}
+            {copied ? <Check className="size-3.5 text-[#1b8a5a]" /> : <Copy className="size-3.5" />}
           </button>
         </div>
       </div>
 
-      {/* 3-Stage Clean-Room Pipeline Cards */}
+      {/* 3-Stage Clean-Room Pipeline Cards with Categorical Civic Accents */}
       <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3.5">
+        <div className="rounded-[14px] border-t-4 border-t-[#0071e3] bg-[var(--bg-well)] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--ink-muted)]">01 // ROOM A INGEST</span>
-            <span className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
+            <span className="ox-label text-[#0071e3]">01 // ROOM A INGEST</span>
+            <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] text-[var(--ink-secondary)]">
               QUEUED 0/2
             </span>
           </div>
@@ -80,10 +80,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
           </p>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-3.5">
+        <div className="rounded-[14px] border-t-4 border-t-[#b64400] bg-[var(--bg-well)] p-3.5">
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--accent-amber)]">02 // SANITIZATION GATE</span>
-            <span className="rounded-[4px] bg-[var(--accent-amber-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--accent-amber)]">
+            <span className="ox-label text-[#b64400] dark:text-[#f69e00]">02 // SANITIZATION GATE</span>
+            <span className="rounded-full bg-[var(--accent-amber-bg)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-amber)]">
               PROVISIONAL 1/2 ({telemetry.provisionalArtifacts})
             </span>
           </div>
@@ -92,10 +92,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
           </p>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--accent-green-ring)] bg-[var(--accent-green-bg)] p-3.5">
+        <div className="rounded-[14px] border-t-4 border-t-[#015341] bg-[#dcf5ec]/65 dark:bg-[#002923] p-3.5">
           <div className="flex items-center justify-between">
             <span className="ox-label text-[var(--accent-green)]">03 // SUBNET QUORUM</span>
-            <span className="rounded-[4px] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--accent-green)] ring-1 ring-inset ring-[var(--accent-green-ring)]">
+            <span className="rounded-full bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent-green)]">
               QUORUM 2/2 ({telemetry.quorumVerifiedArtifacts})
             </span>
           </div>
@@ -105,12 +105,12 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
         </div>
       </div>
 
-      {/* Dual Compute Split: Sovereign Local Open-Weight GPU vs. BYO Cloud API */}
+      {/* Dual Compute Split */}
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-3">
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
+        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
           <div className="flex items-center justify-between">
             <span className="ox-label text-[var(--accent-green)]">SOVEREIGN LOCAL GPU</span>
-            <span className="rounded-[4px] bg-[var(--accent-green-bg)] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[var(--accent-green)]">
+            <span className="rounded-full bg-[var(--accent-green-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[var(--accent-green)]">
               {localSharePct}% SHARE
             </span>
           </div>
@@ -126,10 +126,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
+        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--ink-secondary)]">BYO CLOUD API RELAY</span>
-            <span className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[var(--ink-secondary)]">
+            <span className="ox-label text-[#0071e3]">BYO CLOUD API RELAY</span>
+            <span className="rounded-full bg-[#d8edff]/80 dark:bg-[#0071e3]/20 px-2.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#0071e3]">
               {100 - localSharePct}% SHARE
             </span>
           </div>
@@ -145,10 +145,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
+        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-page)] p-4">
           <div className="flex items-center justify-between">
-            <span className="ox-label text-[var(--ink-secondary)]">OPEN WORK QUEUE</span>
-            <span className="inline-flex items-center gap-1 font-mono text-[10.5px] text-[var(--accent-green)]">
+            <span className="ox-label text-[#7f2fc0] dark:text-[#c49bff]">OPEN WORK QUEUE</span>
+            <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-medium text-[var(--accent-green)]">
               <GitCommit className="size-3" />
               ledger/ main
             </span>
@@ -159,10 +159,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
                 <span className="truncate text-[var(--ink-primary)]">{t.taskId}</span>
                 <span
                   className={cn(
-                    'shrink-0 rounded-[4px] px-1.5 py-0.5 text-[9.5px]',
+                    'shrink-0 rounded-full px-2 py-0.5 text-[9.5px]',
                     t.verificationTier === 'PROVISIONAL'
                       ? 'bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]'
-                      : 'border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-muted)]'
+                      : 'bg-[var(--bg-surface)] text-[var(--ink-muted)]'
                   )}
                 >
                   {t.verificationTier} {t.verifierCount}/{t.requiredQuorum}
@@ -175,10 +175,10 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
 
       {/* Live Clean-Room Audit Console + Contributor Nodes */}
       <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-[1.35fr_1fr]">
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-4">
+        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
           <div className="mb-2.5 flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
             <span className="ox-label text-[var(--ink-primary)]">LIVE CLEAN-ROOM ATTESTATION LOG</span>
-            <span className="ox-label text-[var(--ink-muted)]">ED25519 + DCO</span>
+            <span className="ox-label text-[#7f2fc0]">ED25519 + DCO</span>
           </div>
           <div className="max-h-56 space-y-2 overflow-y-auto pr-1 font-mono text-[11px]">
             {telemetry.recentEvents.map((ev) => {
@@ -186,19 +186,26 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
               return (
                 <div
                   key={ev.id}
-                  className="rounded-[4px] border border-[var(--line-soft)] bg-[var(--bg-surface)] px-3 py-2 leading-relaxed"
+                  className="rounded-[10px] border border-[var(--line-soft)] bg-[var(--bg-surface)] px-3 py-2 leading-relaxed"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-1.5">
                     <div className="flex items-center gap-2">
                       <span className="text-[var(--ink-muted)]">[{timePart}Z]</span>
-                      <span className="font-medium text-[var(--ink-primary)]">{ev.handle}</span>
-                      <span className="rounded-[3px] border border-[var(--line-strong)] bg-[var(--bg-well)] px-1.5 py-0.2 text-[9.5px] text-[var(--ink-secondary)]">
+                      <span className="font-semibold text-[var(--ink-primary)]">{ev.handle}</span>
+                      <span
+                        className={cn(
+                          'rounded-full px-2 py-0.2 text-[9.5px] font-medium',
+                          ev.computeClass === 'LOCAL_OPEN_WEIGHT'
+                            ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
+                            : 'bg-[#d8edff]/80 dark:bg-[#0071e3]/20 text-[#0071e3]'
+                        )}
+                      >
                         {ev.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'LOCAL_GPU' : 'CLOUD_API'}
                       </span>
                     </div>
                     <span
                       className={cn(
-                        'rounded-[4px] px-1.5 py-0.5 text-[9.5px]',
+                        'rounded-full px-2 py-0.5 text-[9.5px] font-semibold',
                         ev.tier === 'QUORUM_VERIFIED'
                           ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
                           : 'bg-[var(--accent-amber-bg)] text-[var(--accent-amber)]'
@@ -208,8 +215,8 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
                     </span>
                   </div>
                   <div className="mt-1 text-[var(--ink-secondary)]">
-                    <span className="text-[var(--accent-green)]">[0 BRANDS]</span> target=
-                    <span className="text-[var(--ink-primary)]">{ev.target}</span> model=
+                    <span className="font-medium text-[var(--accent-green)]">[0 BRANDS]</span> target=
+                    <span className="font-medium text-[#0071e3]">{ev.target}</span> model=
                     <span className="text-[var(--ink-muted)]">{ev.modelName}</span> — {ev.action}
                   </div>
                 </div>
@@ -218,7 +225,7 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
           </div>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--line-soft)] bg-[var(--bg-code)] p-4">
+        <div className="rounded-[14px] border border-[var(--line-soft)] bg-[var(--bg-well)] p-4">
           <div className="mb-2 flex items-center justify-between border-b border-[var(--line-soft)] pb-2">
             <span className="ox-label text-[var(--ink-primary)]">CONTRIBUTOR NODES</span>
             <span className="ox-label text-[var(--ink-muted)]">TOKENS / VERIFIED</span>
@@ -229,13 +236,13 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-[10.5px] text-[var(--ink-muted)]">0{i + 1}</span>
-                    <span className="font-mono font-medium text-[var(--ink-primary)]">{c.handle}</span>
+                    <span className="font-mono font-semibold text-[var(--ink-primary)]">{c.handle}</span>
                     <span
                       className={cn(
-                        'rounded-[4px] px-1.5 py-0.5 font-mono text-[9.5px]',
+                        'rounded-full px-2 py-0.5 font-mono text-[9.5px] font-medium',
                         c.computeClass === 'LOCAL_OPEN_WEIGHT'
                           ? 'bg-[var(--accent-green-bg)] text-[var(--accent-green)]'
-                          : 'border border-[var(--line-strong)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
+                          : 'bg-[#d8edff]/80 dark:bg-[#0071e3]/20 text-[#0071e3]'
                       )}
                     >
                       {c.computeClass === 'LOCAL_OPEN_WEIGHT' ? 'LOCAL' : 'RELAY'}
@@ -247,7 +254,7 @@ export const ComputeLeaderboard: React.FC<ComputeLeaderboardProps> = ({
                 </div>
                 <div className="text-right font-mono text-[11px] tabular-nums text-[var(--ink-primary)]">
                   <div>{c.tokensDonated.toLocaleString()} tok</div>
-                  <div className="text-[10.5px] text-[var(--accent-green)]">
+                  <div className="text-[10.5px] font-medium text-[var(--accent-green)]">
                     {c.gpuHoursDonated.toFixed(2)} hrs · {c.tasksVerified}×
                   </div>
                 </div>

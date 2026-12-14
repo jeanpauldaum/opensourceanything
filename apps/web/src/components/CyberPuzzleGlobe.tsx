@@ -8,6 +8,27 @@ interface CyberPuzzleGlobeProps {
   isDark?: boolean;
 }
 
+// 10 Categorical USAFacts + Apple civic colours matching the 10 radial industry pillars
+export const PILLAR_ACCENTS: {
+  stroke: string;
+  fillLight: string;
+  fillDark: string;
+  dot: string;
+}[] = [
+  // Left 0..4
+  { stroke: '#0071e3', fillLight: '#d8edff', fillDark: 'rgba(0,113,227,0.28)', dot: '#0071e3' }, // Enterprise SaaS
+  { stroke: '#7f2fc0', fillLight: '#efe6fe', fillDark: 'rgba(127,47,192,0.28)', dot: '#7f2fc0' }, // Payroll & Tax
+  { stroke: '#091baa', fillLight: '#dfe5ff', fillDark: 'rgba(9,27,170,0.34)', dot: '#091baa' }, // Credit & Ratings
+  { stroke: '#e1197a', fillLight: '#ffe0ef', fillDark: 'rgba(225,25,122,0.28)', dot: '#e1197a' }, // Healthcare EDI
+  { stroke: '#b64400', fillLight: '#ffe9d6', fillDark: 'rgba(182,68,0,0.28)', dot: '#b64400' }, // Creative & Comms
+  // Right 5..9
+  { stroke: '#015341', fillLight: '#dcf5ec', fillDark: 'rgba(0,216,146,0.24)', dot: '#015341' }, // Precision Ag
+  { stroke: '#1b8a5a', fillLight: '#e3f9ed', fillDark: 'rgba(27,138,90,0.26)', dot: '#1b8a5a' }, // Cold-Chain
+  { stroke: '#2563eb', fillLight: '#e0eeff', fillDark: 'rgba(37,99,235,0.26)', dot: '#2563eb' }, // Fulfillment
+  { stroke: '#810831', fillLight: '#f9e1ea', fillDark: 'rgba(129,8,49,0.32)', dot: '#810831' }, // Materials & CNC
+  { stroke: '#c25e00', fillLight: '#fff0d4', fillDark: 'rgba(194,94,0,0.28)', dot: '#c25e00' }  // Energy & Grid
+];
+
 interface TileDef {
   id: string;
   row: number;
@@ -22,6 +43,7 @@ interface TileDef {
   missing: boolean;
   floatingOffset?: number;
   lockPct?: number;
+  crownAccentIdx?: number;
 }
 
 const TILE_CATALOG: [string, string][] = [
@@ -100,22 +122,27 @@ function buildPuzzleTiles(): TileDef[] {
       let floatingOffset: number | undefined;
       let lockPct: number | undefined;
       let customGlyph: [string, string] | undefined;
+      let crownAccentIdx: number | undefined;
 
       if (r === 0 && c === 2) {
         floatingOffset = 1.36;
         lockPct = 94;
+        crownAccentIdx = 0; // Apple/USAFacts Cobalt-Sky (#0071e3 / #d8edff)
         customGlyph = ['LLAMA', 'Local open-weight GPU inference solution'];
       } else if (r === 1 && c === 3) {
         floatingOffset = 1.29;
         lockPct = 88;
+        crownAccentIdx = 5; // Forest-Mint (#015341 / #dcf5ec)
         customGlyph = ['ROS2', 'Physical supply-chain robotics blueprint'];
       } else if (r === 0 && c === 8) {
         floatingOffset = 1.26;
         lockPct = 91;
+        crownAccentIdx = 1; // Civic Violet (#7f2fc0 / #efe6fe)
         customGlyph = ['EDGAR', 'Audited SEC 10-K & expired patent feed'];
       } else if (r === 0 && c === 1) {
         floatingOffset = 1.32;
         lockPct = 79;
+        crownAccentIdx = 3; // Civic Magenta (#e1197a / #ffe0ef)
         customGlyph = ['RISC-V', 'Open silicon & sovereign hardware BOM'];
       }
 
@@ -134,7 +161,8 @@ function buildPuzzleTiles(): TileDef[] {
         pillarIndex: c % 10,
         missing: isUpperCutaway,
         floatingOffset,
-        lockPct
+        lockPct,
+        crownAccentIdx
       });
       idx++;
     }
@@ -310,17 +338,15 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
     const renderFrame = () => {
       if (isVisible) {
         const dark = isDarkRef.current;
-        const accent = dark ? '#00d892' : '#046c4e';
-        const accentSoftFill = dark ? 'rgba(0, 41, 35, 0.94)' : 'rgba(232, 245, 240, 0.96)';
 
         ctx.save();
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, size, size);
 
-        // Corner CAD registration marks
-        const m = 12;
-        const len = 10;
-        ctx.strokeStyle = dark ? '#303235' : 'rgba(9, 10, 11, 0.22)';
+        // Subtle CAD corner ticks
+        const m = 13;
+        const len = 9;
+        ctx.strokeStyle = dark ? '#303235' : 'rgba(29, 29, 31, 0.18)';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(m, m + len);
@@ -360,60 +386,57 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           };
         };
 
-        // Datum compass ring & degree ticks
+        // Datum compass ring with civic 4-color cardinal ticks (Cobalt, Magenta, Forest, Violet)
+        const cardinalColors = ['#0071e3', '#e1197a', '#015341', '#7f2fc0'];
         ctx.save();
         ctx.translate(cx, cy);
         ctx.beginPath();
         ctx.arc(0, 0, R * 1.17, 0, Math.PI * 2);
-        ctx.strokeStyle = dark ? '#1f2124' : 'rgba(9, 10, 11, 0.10)';
+        ctx.strokeStyle = dark ? '#1f2124' : 'rgba(0, 0, 0, 0.08)';
         ctx.lineWidth = 1;
         ctx.stroke();
 
         for (let deg = 0; deg < 360; deg += 15) {
           const rad = ((deg - time * 6) * Math.PI) / 180;
           const inner = deg % 45 === 0 ? R * 1.125 : R * 1.155;
-          const outer = R * 1.185;
+          const outer = R * 1.188;
           ctx.beginPath();
           ctx.moveTo(Math.cos(rad) * inner, Math.sin(rad) * inner);
           ctx.lineTo(Math.cos(rad) * outer, Math.sin(rad) * outer);
-          ctx.strokeStyle =
-            deg % 90 === 0
-              ? accent
-              : deg % 45 === 0
-                ? dark
-                  ? '#818284'
-                  : 'rgba(9, 10, 11, 0.38)'
-                : dark
-                  ? '#303235'
-                  : 'rgba(9, 10, 11, 0.14)';
-          ctx.lineWidth = 1;
+          if (deg % 90 === 0) {
+            ctx.strokeStyle = cardinalColors[(deg / 90) % 4];
+            ctx.lineWidth = 1.6;
+          } else {
+            ctx.strokeStyle = dark ? '#303235' : 'rgba(0, 0, 0, 0.14)';
+            ctx.lineWidth = 1;
+          }
           ctx.stroke();
         }
 
         ctx.rotate(-0.24);
         ctx.beginPath();
         ctx.ellipse(0, 0, R * 1.25, R * 0.37, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = dark ? 'rgba(222, 222, 222, 0.14)' : 'rgba(9, 10, 11, 0.16)';
+        ctx.strokeStyle = dark ? 'rgba(222, 222, 222, 0.14)' : 'rgba(0, 113, 227, 0.22)';
         ctx.setLineDash([3, 5]);
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
 
-        // Inner geodesic CAD wireframe core (visible through missing upper crown!)
+        // Inner geodesic CAD wireframe core
         ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, 3, 0, Math.PI * 2);
-        ctx.fillStyle = accent;
+        ctx.fillStyle = '#0071e3';
         ctx.fill();
         ctx.beginPath();
         ctx.arc(cx, cy, R * 0.2, 0, Math.PI * 2);
-        ctx.strokeStyle = dark ? '#303235' : 'rgba(9, 10, 11, 0.18)';
+        ctx.strokeStyle = dark ? '#303235' : 'rgba(0, 113, 227, 0.22)';
         ctx.lineWidth = 1;
         ctx.stroke();
         ctx.restore();
 
         ctx.lineWidth = 0.85;
-        ctx.strokeStyle = dark ? 'rgba(222, 222, 222, 0.16)' : 'rgba(9, 10, 11, 0.16)';
+        ctx.strokeStyle = dark ? 'rgba(222, 222, 222, 0.15)' : 'rgba(29, 29, 31, 0.15)';
         for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
           const latRad = (latDeg * Math.PI) / 180;
           ctx.beginPath();
@@ -456,10 +479,15 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         for (const item of drawableItems) {
           const { tile, rotatedPts, rotatedCenter } = item;
           const isFront = rotatedCenter.z >= -0.06;
+          const pillarColor = PILLAR_ACCENTS[tile.pillarIndex % PILLAR_ACCENTS.length];
           const isHighlighted = activePillar !== null && tile.pillarIndex === activePillar;
 
           if (tile.missing) {
             if (isFront) {
+              const socketColor =
+                tile.crownAccentIdx !== undefined
+                  ? PILLAR_ACCENTS[tile.crownAccentIdx].stroke
+                  : '#0071e3';
               ctx.beginPath();
               rotatedPts.forEach((p, idx) => {
                 const pr = project(p);
@@ -467,18 +495,16 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
                 else ctx.lineTo(pr.sx, pr.sy);
               });
               ctx.closePath();
-              ctx.fillStyle = dark ? 'rgba(0, 216, 146, 0.04)' : 'rgba(4, 108, 78, 0.05)';
-              ctx.fill();
               ctx.setLineDash([2, 3]);
-              ctx.strokeStyle = dark ? 'rgba(0, 216, 146, 0.48)' : 'rgba(4, 108, 78, 0.55)';
-              ctx.lineWidth = 1;
+              ctx.strokeStyle = socketColor;
+              ctx.lineWidth = 1.1;
               ctx.stroke();
               ctx.setLineDash([]);
 
               const sp = project(rotatedCenter);
               ctx.beginPath();
-              ctx.arc(sp.sx, sp.sy, 2, 0, Math.PI * 2);
-              ctx.fillStyle = accent;
+              ctx.arc(sp.sx, sp.sy, 2.1, 0, Math.PI * 2);
+              ctx.fillStyle = socketColor;
               ctx.fill();
             }
             continue;
@@ -493,9 +519,8 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           ctx.closePath();
 
           if (!isFront) {
-            // Concave back-shell visible through Wikipedia upper cutaway
-            ctx.fillStyle = dark ? 'rgba(19, 21, 25, 0.86)' : 'rgba(228, 226, 220, 0.85)';
-            ctx.strokeStyle = dark ? '#25282c' : 'rgba(9, 10, 11, 0.16)';
+            ctx.fillStyle = dark ? 'rgba(19, 21, 25, 0.86)' : 'rgba(232, 232, 237, 0.86)';
+            ctx.strokeStyle = dark ? '#25282c' : 'rgba(0, 0, 0, 0.14)';
             ctx.lineWidth = 0.8;
             ctx.fill();
             ctx.stroke();
@@ -503,22 +528,28 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           }
 
           const light = Math.max(0, rotatedCenter.z * 0.78 - rotatedCenter.y * 0.34 + rotatedCenter.x * 0.18);
+          // Give selected accent tiles on the sphere subtle pastel Apple/USAFacts tinting even at rest!
+          const isSubtleTintedTile = (tile.row * 3 + tile.col) % 6 === 0;
+
           if (isHighlighted) {
-            ctx.fillStyle = accentSoftFill;
-            ctx.strokeStyle = accent;
-            ctx.lineWidth = 1.6;
+            ctx.fillStyle = dark ? pillarColor.fillDark : pillarColor.fillLight;
+            ctx.strokeStyle = pillarColor.stroke;
+            ctx.lineWidth = 1.65;
           } else if (dark) {
             const lum = Math.round(19 + light * 19);
-            ctx.fillStyle = `rgba(${lum}, ${lum + 2}, ${lum + 6}, 0.96)`;
-            ctx.strokeStyle = `rgba(163, 164, 165, ${0.22 + light * 0.32})`;
+            ctx.fillStyle = isSubtleTintedTile ? pillarColor.fillDark : `rgba(${lum}, ${lum + 2}, ${lum + 6}, 0.96)`;
+            ctx.strokeStyle = isSubtleTintedTile ? pillarColor.stroke : `rgba(163, 164, 165, ${0.22 + light * 0.32})`;
             ctx.lineWidth = 1.05;
+          } else if (isSubtleTintedTile) {
+            ctx.fillStyle = pillarColor.fillLight;
+            ctx.strokeStyle = pillarColor.stroke;
+            ctx.lineWidth = 1.1;
           } else {
-            // Architectural sunlit limestone & alabaster Wikipedia puzzle globe shading!
-            const rCh = Math.round(233 + light * 21);
-            const gCh = Math.round(231 + light * 22);
-            const bCh = Math.round(225 + light * 25);
+            const rCh = Math.round(238 + light * 16);
+            const gCh = Math.round(238 + light * 16);
+            const bCh = Math.round(241 + light * 13);
             ctx.fillStyle = `rgba(${rCh}, ${gCh}, ${bCh}, 0.97)`;
-            ctx.strokeStyle = `rgba(17, 18, 18, ${0.22 + light * 0.22})`;
+            ctx.strokeStyle = `rgba(29, 29, 31, ${0.18 + light * 0.22})`;
             ctx.lineWidth = 1.0;
           }
 
@@ -539,21 +570,23 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             ctx.font = `500 ${Math.round(8.4 * cProj.scale)}px "IBM Plex Mono", monospace`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillStyle = isHighlighted
-              ? accent
-              : dark
-                ? `rgba(222, 222, 222, ${alpha * 0.88})`
-                : `rgba(17, 18, 18, ${alpha * 0.86})`;
+            ctx.fillStyle =
+              isHighlighted || isSubtleTintedTile
+                ? pillarColor.stroke
+                : dark
+                  ? `rgba(240, 240, 242, ${alpha * 0.88})`
+                  : `rgba(29, 29, 31, ${alpha * 0.86})`;
             ctx.fillText(tile.glyph, cProj.sx, cProj.sy);
             ctx.restore();
           }
         }
 
-        // 4 Floating Crown Pieces + Precision CAD Assembly Vectors
+        // 4 Multi-Colour USAFacts/Apple Crown Pieces (Cobalt, Forest, Violet, Magenta) Snapping In!
         for (const item of drawableItems) {
           const { tile } = item;
           if (!tile.floatingOffset) continue;
 
+          const accentObj = PILLAR_ACCENTS[tile.crownAccentIdx ?? 0];
           const wave = reducedMotion ? 0 : Math.sin(time * 1.1 + tile.col * 1.3) * 0.038;
           const lift = tile.floatingOffset + wave;
           const verticalLift = -0.1;
@@ -576,8 +609,8 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           ctx.moveTo(floatProj.sx, floatProj.sy);
           ctx.lineTo(socketProj.sx, socketProj.sy);
           ctx.setLineDash([2, 3]);
-          ctx.strokeStyle = dark ? 'rgba(0, 216, 146, 0.65)' : 'rgba(4, 108, 78, 0.72)';
-          ctx.lineWidth = 1.15;
+          ctx.strokeStyle = accentObj.stroke;
+          ctx.lineWidth = 1.25;
           ctx.stroke();
           ctx.setLineDash([]);
 
@@ -586,8 +619,8 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             const px = floatProj.sx + (socketProj.sx - floatProj.sx) * packetT;
             const py = floatProj.sy + (socketProj.sy - floatProj.sy) * packetT;
             ctx.beginPath();
-            ctx.arc(px, py, 2.3, 0, Math.PI * 2);
-            ctx.fillStyle = accent;
+            ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+            ctx.fillStyle = accentObj.stroke;
             ctx.fill();
           }
           ctx.restore();
@@ -599,9 +632,9 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             else ctx.lineTo(pr.sx, pr.sy);
           });
           ctx.closePath();
-          ctx.fillStyle = accentSoftFill;
-          ctx.strokeStyle = accent;
-          ctx.lineWidth = 1.4;
+          ctx.fillStyle = dark ? accentObj.fillDark : accentObj.fillLight;
+          ctx.strokeStyle = accentObj.stroke;
+          ctx.lineWidth = 1.5;
           ctx.fill();
           ctx.stroke();
 
@@ -614,25 +647,25 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           });
 
           ctx.save();
-          ctx.font = '500 9px "IBM Plex Mono", monospace';
+          ctx.font = '600 9px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillStyle = accent;
+          ctx.fillStyle = accentObj.stroke;
           ctx.fillText(tile.glyph, floatProj.sx, floatProj.sy);
 
-          ctx.font = '400 7.5px "IBM Plex Mono", monospace';
-          ctx.fillStyle = dark ? '#a3a4a5' : 'rgba(9, 10, 11, 0.58)';
+          ctx.font = '500 7.5px "IBM Plex Mono", monospace';
+          ctx.fillStyle = dark ? '#a8aab0' : '#515154';
           ctx.fillText(`[${tile.lockPct ?? 90}%]`, floatProj.sx, floatProj.sy - 14);
           ctx.restore();
         }
 
         // Top schematic caption inside canvas frame
         ctx.save();
-        ctx.font = '400 9.5px "IBM Plex Mono", monospace';
-        ctx.fillStyle = dark ? '#818284' : 'rgba(9, 10, 11, 0.52)';
+        ctx.font = '500 9.5px "IBM Plex Mono", monospace';
+        ctx.fillStyle = dark ? '#81848c' : '#6e6e73';
         ctx.textAlign = 'left';
         ctx.fillText('FIG. 1 // COMMONS SPHERE', 20, 23);
-        ctx.fillStyle = accent;
+        ctx.fillStyle = '#0071e3';
         ctx.textAlign = 'right';
         ctx.fillText(`43/50 · ${verifiedCount} QUORUM`, size - 20, 23);
         ctx.restore();
@@ -700,19 +733,20 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerLeave={() => setHoveredGlyph(null)}
-        aria-label="Interactive 3D CAD schematic puzzle globe showing open-source software and hardware solutions locking into every economic sector"
+        aria-label="Interactive 3D CAD schematic puzzle globe with categorical civic color accents showing open-source solutions locking into every economic sector"
         role="img"
-        className="cursor-grab rounded-[6px] border border-[var(--line-strong)] bg-[var(--bg-surface)] active:cursor-grabbing touch-none"
+        className="cursor-grab rounded-[20px] border border-[var(--line-soft)] bg-[var(--bg-surface)] shadow-[var(--card-shadow)] active:cursor-grabbing touch-none"
       />
-      <div className="mt-2 flex w-full max-w-[360px] items-center justify-between rounded-[4px] border border-[var(--line-soft)] bg-[var(--bg-well)] px-3 py-1.5 font-mono text-[10.5px] tracking-[0.04em] uppercase">
+      <div className="mt-2.5 flex w-full max-w-[360px] items-center justify-between rounded-full border border-[var(--line-soft)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-[10.5px] tracking-[0.03em] uppercase shadow-[var(--card-shadow)]">
         {hoveredGlyph ? (
           <div className="truncate text-[var(--ink-primary)]">
-            <span className="text-[var(--accent-green)]">[{hoveredGlyph.glyph}]</span> {hoveredGlyph.desc}
+            <span className="font-semibold text-[var(--accent-blue)]">[{hoveredGlyph.glyph}]</span>{' '}
+            {hoveredGlyph.desc}
           </div>
         ) : (
           <div className="truncate text-[var(--ink-muted)]">
             DRAG SPHERE · HOVER PLATES ·{' '}
-            <span className="text-[var(--ink-primary)]">{localGpuHours.toFixed(1)} GPU HRS</span>
+            <span className="font-medium text-[var(--accent-blue)]">{localGpuHours.toFixed(1)} GPU HRS</span>
           </div>
         )}
       </div>

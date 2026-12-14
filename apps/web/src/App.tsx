@@ -139,8 +139,16 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-dvh flex flex-col bg-[var(--bg-page)] text-[var(--ink-primary)]">
-      {/* Light-Mode Top Institutional Announcement Strip */}
-      <div className="border-b border-[var(--line-soft)] bg-[var(--bg-well)] px-4 py-1.5 text-center text-[11.5px] text-[var(--ink-primary)]">
+      {/* USAFacts Signature Multi-Color Civic Top Ribbon */}
+      <div className="grid h-1.5 w-full grid-cols-4">
+        <div className="bg-[#e1197a]" />
+        <div className="bg-[#0071e3]" />
+        <div className="bg-[#015341]" />
+        <div className="bg-[#7f2fc0]" />
+      </div>
+
+      {/* Apple Store + USAFacts Light Announcement Bar */}
+      <div className="border-b border-[var(--line-soft)] bg-[var(--bg-surface)] px-4 py-2 text-center text-[12px] text-[var(--ink-primary)]">
         <span className="q-head">OpenSourceAnything Atlas</span>{' '}
         <span className="text-[var(--ink-secondary)]">
           maps 500 S&amp;P registrants ($54.38T) into deployable open-source stacks &amp; regional hardware BOMs.
@@ -148,7 +156,7 @@ export const App: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate({ view: 'thesis' })}
-          className="ml-1.5 q-head text-[var(--accent-green)] hover:underline"
+          className="ml-1.5 font-medium text-[#0071e3] hover:underline"
         >
           Read briefing ›
         </button>
@@ -175,10 +183,10 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => navigate({ view: 'atlas' })}
               className={cn(
-                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
+                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
                 route.view === 'atlas' || route.view === 'company'
-                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--accent-blue)] text-white'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
               )}
             >
               Solutions Atlas
@@ -188,10 +196,10 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => navigate({ view: 'primitives' })}
               className={cn(
-                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
+                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
                 route.view === 'primitives'
-                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--accent-blue)] text-white'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
               )}
             >
               Clean-Room Primitives ({primitives.length})
@@ -201,10 +209,10 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => navigate({ view: 'thesis' })}
               className={cn(
-                'rounded-[6px] px-3 py-1.5 text-[12.5px] transition duration-150',
+                'rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition duration-150',
                 route.view === 'thesis'
-                  ? 'bg-[var(--cta-bg)] text-[var(--cta-ink)] q-head'
-                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-well)] hover:text-[var(--ink-primary)]'
+                  ? 'bg-[var(--accent-blue)] text-white'
+                  : 'text-[var(--ink-secondary)] hover:bg-[var(--bg-page)] hover:text-[var(--ink-primary)]'
               )}
             >
               Research Brief
