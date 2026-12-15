@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import type {
   CleanRoomPrimitive,
   CompanyTearDown,
@@ -20,10 +20,12 @@ import {
   writeLocalQuestSubmissions
 } from './lib/api';
 import {
-  INITIAL_COMPANIES,
-  INITIAL_PRIMITIVES,
+  BUNDLED_PRIMITIVES_COUNT,
   INITIAL_SP500,
-  INITIAL_TELEMETRY
+  INITIAL_TELEMETRY,
+  LOADED_COMPANIES,
+  loadBundledPrimitives,
+  loadFlagshipCompany
 } from './lib/initial-ledger';
 import {
   QUEST_TRACKS,
@@ -36,9 +38,25 @@ import { RaceTo100Board, type SessionUnlockEvent } from './components/RaceTo100B
 import { OpenCoreApplianceStrip } from './components/OpenCoreApplianceStrip';
 import { Sp500AtlasTable } from './components/Sp500AtlasTable';
 import { CompanyDetailView } from './components/CompanyDetailView';
-import { PrimitivesAuditView } from './components/PrimitivesAuditView';
-import { ThesisReportView } from './components/ThesisReportView';
 import { cn } from './lib/utils';
+
+const PrimitivesAuditView = lazy(() =>
+  import('./components/PrimitivesAuditView').then((m) => ({ default: m.PrimitivesAuditView }))
+);
+const ThesisReportView = lazy(() =>
+  import('./components/ThesisReportView').then((m) => ({ default: m.ThesisReportView }))
+);
+
+const ViewSkeleton: React.FC = () => (
+  <div className="mx-auto max-w-6xl space-y-5 px-4 py-9 sm:px-6" aria-busy="true">
+    <div className="h-56 rounded-[24px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
+      <div className="h-5 w-40 rounded-[6px] bg-[var(--bg-mist)]" />
+      <div className="mt-4 h-9 w-80 rounded-[8px] bg-[var(--bg-mist)]" />
+      <div className="mt-4 h-16 w-full rounded-[10px] bg-[var(--bg-mist)]" />
+    </div>
+    <div className="h-72 rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)]" />
+  </div>
+);
 
 type ActiveRoute =
   | { view: 'atlas' }
@@ -141,12 +159,12 @@ export const App: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(false);
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
   const [entries, setEntries] = useState<SP500IndexEntry[]>(INITIAL_SP500);
-  const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>(INITIAL_PRIMITIVES);
+  const [primitives, setPrimitives] = useState<CleanRoomPrimitive[]>([]);
   const [telemetry, setTelemetry] = useState<NetworkTelemetry>(INITIAL_TELEMETRY);
   const [activeCompany, setActiveCompany] = useState<CompanyTearDown | null>(() => {
     const initial = parseHashRoute();
     if (initial.view !== 'company') return null;
-    if (INITIAL_COMPANIES[initial.ticker]) return INITIAL_COMPANIES[initial.ticker];
+    if (LOADED_COMPANIES[initial.ticker]) return LOADED_COMPANIES[initial.ticker];
     const idxMatch = INITIAL_SP500.find((e) => e.ticker === initial.ticker);
     return idxMatch ? synthesizeCompanyFromIndexEntry(idxMatch) : null;
   });
@@ -192,7 +210,6 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     fetchSp500Index().then(({ entries: list }) => setEntries(list));
-    fetchPrimitives().then(setPrimitives);
     fetchTelemetry().then(setTelemetry);
     fetchPersistedQuests().then(setPersistedQuests);
 
@@ -206,24 +223,47 @@ export const App: React.FC = () => {
       });
       es.onerror = () => es?.close();
     } catch {
-      // Static Pages fallback
+      es = null;
     }
     return () => es?.close();
   }, []);
 
   useEffect(() => {
+    if (route.view === 'primitives') {
+      let cancelled = false;
+      loadBundledPrimitives().then((bundled) => {
+        if (!cancelled) setPrimitives((prev) => (prev.length > 0 ? prev : bundled));
+      });
+      fetchPrimitives().then((fresh) => {
+        if (!cancelled && fresh.length > 0) setPrimitives(fresh);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
     if (route.view === 'company') {
+      let cancelled = false;
       const idxEntry = entries.find((e) => e.ticker === route.ticker);
-      if (INITIAL_COMPANIES[route.ticker]) {
-        setActiveCompany(INITIAL_COMPANIES[route.ticker]);
+      if (LOADED_COMPANIES[route.ticker]) {
+        setActiveCompany(LOADED_COMPANIES[route.ticker]);
       } else if (idxEntry) {
         setActiveCompany(synthesizeCompanyFromIndexEntry(idxEntry));
       }
+      loadFlagshipCompany(route.ticker).then((bundled) => {
+        if (!cancelled && bundled) setActiveCompany(bundled);
+      });
       fetchCompanyTearDown(route.ticker, idxEntry)
-        .then(setActiveCompany)
+        .then((remote) => {
+          if (!cancelled) setActiveCompany(remote);
+        })
         .catch(() => {
-          if (!INITIAL_COMPANIES[route.ticker] && !idxEntry) setActiveCompany(null);
+          if (!cancelled && !LOADED_COMPANIES[route.ticker] && !idxEntry) {
+            setActiveCompany(null);
+          }
         });
+      return () => {
+        cancelled = true;
+      };
     }
   }, [route, entries]);
 
@@ -331,7 +371,7 @@ export const App: React.FC = () => {
                   : 'border border-transparent text-[var(--ink-body)] hover:border-[var(--line-divider)] hover:bg-[var(--bg-elevated)] hover:text-[var(--ink-primary)]'
               )}
             >
-              Free building blocks ({primitives.length})
+              Free building blocks ({primitives.length || BUNDLED_PRIMITIVES_COUNT})
             </button>
 
             <button
@@ -437,17 +477,21 @@ export const App: React.FC = () => {
         )}
 
         {route.view === 'primitives' && (
-          <PrimitivesAuditView primitives={primitives} initialSlug={route.slug} />
+          <Suspense fallback={<ViewSkeleton />}>
+            <PrimitivesAuditView primitives={primitives} initialSlug={route.slug} />
+          </Suspense>
         )}
 
         {route.view === 'thesis' && (
-          <ThesisReportView
-            totalMarketCapT={macroTotals.totalMcapT || 54.38}
-            totalAnnualRentT={macroTotals.totalRentT || 2.2}
-            avgOpenPct={macroTotals.avgOpenPct || 42.1}
-            unlockedPieces={macroTotals.unlockedPieces || 3019}
-            totalPieces={macroTotals.totalPieces || 6691}
-          />
+          <Suspense fallback={<ViewSkeleton />}>
+            <ThesisReportView
+              totalMarketCapT={macroTotals.totalMcapT || 54.38}
+              totalAnnualRentT={macroTotals.totalRentT || 2.2}
+              avgOpenPct={macroTotals.avgOpenPct || 42.1}
+              unlockedPieces={macroTotals.unlockedPieces || 3019}
+              totalPieces={macroTotals.totalPieces || 6691}
+            />
+          </Suspense>
         )}
       </main>
 

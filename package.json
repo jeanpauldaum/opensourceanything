@@ -9,6 +9,7 @@
     "apps/*"
   ],
   "scripts": {
+    "ledger:build": "node scripts/build-ledger.mjs",
     "build:shared": "npm --workspace=@osa/shared run build",
     "build:coordinator": "npm --workspace=@osa/coordinator run build",
     "build:cli": "npm --workspace=osa-cli run build",

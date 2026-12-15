@@ -406,11 +406,11 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                         [q.id]: (prev[q.id] || 0) + 500
                       }));
                       void submitEdgeIntake({
-                        offerKind: 'QUEST_BOUNTY_BACKER',
+                        kind: 'BOUNTY_BACKING',
                         ticker: company.ticker,
                         questId: q.id,
-                        contactHandleOrEmail: '@edge-backer',
-                        pledgeUsd: 500,
+                        contactEmailOrHandle: '@edge-backer',
+                        pledgeOrBudgetUsd: 500,
                         notes: `Bounty pledge on ${q.title}`
                       });
                     }}

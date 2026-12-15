@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
 
 const ROOT = '/home/jp/agents/opensourceanything';
 const LEDGER_DIR = path.join(ROOT, 'ledger');
@@ -2454,8 +2455,138 @@ const SEED_TASKS = [
 
 fs.writeFileSync(path.join(LEDGER_DIR, 'tasks', 'seed-tasks.json'), JSON.stringify(SEED_TASKS, null, 2));
 
+const WEB_PUBLIC_LEDGER = path.join(ROOT, 'apps', 'web', 'public', 'ledger');
+for (const sub of ['index', 'companies', 'primitives', 'tasks']) {
+  const srcDir = path.join(LEDGER_DIR, sub);
+  const dstDir = path.join(WEB_PUBLIC_LEDGER, sub);
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const file of fs.readdirSync(srcDir)) {
+    if (file.endsWith('.json')) {
+      fs.copyFileSync(path.join(srcDir, file), path.join(dstDir, file));
+    }
+  }
+}
+
+function buildStandardThesis(subIndustry, mcap, openPct, gapPct, gpuHours) {
+  return `${subIndustry} incumbent ($${mcap}B market cap). ${openPct}% replaceable by permissive open-source stacks today; ${gapPct}% open clean-room software & automation blueprint gap (~${gpuHours.toLocaleString('en-US')} local GPU hrs).`;
+}
+
+function encodeCompactSp500(entries) {
+  const dict = [];
+  const dictMap = new Map();
+  const intern = (str) => {
+    let idx = dictMap.get(str);
+    if (idx === undefined) {
+      idx = dict.length;
+      dict.push(str);
+      dictMap.set(str, idx);
+    }
+    return idx;
+  };
+
+  const offers = [null];
+  const offerMap = new Map();
+  const internOffer = (offer) => {
+    if (!offer) return 0;
+    const key = JSON.stringify(offer);
+    let idx = offerMap.get(key);
+    if (idx === undefined) {
+      idx = offers.length;
+      offers.push(offer);
+      offerMap.set(key, idx);
+    }
+    return idx;
+  };
+
+  const rows = entries.map((e) => {
+    const standard = buildStandardThesis(
+      e.subIndustry,
+      e.marketCapBillions,
+      e.moatSplit.alreadyOpenPct,
+      e.moatSplit.cleanRoomGapPct,
+      e.homeGpuHoursToReplicate
+    );
+    return [
+      e.ticker,
+      e.legalName,
+      Number.parseInt(e.cik, 10),
+      intern(e.sector),
+      intern(e.subIndustry),
+      intern(e.globePillarId),
+      e.marketCapBillions,
+      e.annualRevenueBillions,
+      e.operatingMarginPct,
+      e.estimatedAnnualRentBillions,
+      e.moatSplit.alreadyOpenPct,
+      e.moatSplit.cleanRoomGapPct,
+      e.moatSplit.hardAtomsAndPatentsPct,
+      intern(e.lastMileStickiness.barrierType),
+      e.lastMileStickiness.stickinessScore,
+      intern(e.lastMileStickiness.barrierHeadline),
+      intern(e.lastMileStickiness.erosionMechanism),
+      intern(e.lastMileStickiness.erosionHorizon),
+      e.lastMileStickiness.trueUnlockScore,
+      internOffer(e.commercialOffer),
+      e.homeGpuHoursToReplicate,
+      e.electricityCostUsd,
+      (e.isPhysicalHeavy ? 1 : 0) | (e.flagship ? 2 : 0),
+      intern(e.verificationTier),
+      e.summaryThesis === standard ? '' : e.summaryThesis
+    ];
+  });
+
+  return { dict, offers, rows };
+}
+
+function decodeCompactSp500(payload) {
+  const { dict, offers, rows } = payload;
+  return rows.map((r) => {
+    const subIndustry = dict[r[4]];
+    const offer = offers[r[19]];
+    const entry = {
+      ticker: r[0],
+      legalName: r[1],
+      cik: String(r[2]).padStart(10, '0'),
+      sector: dict[r[3]],
+      subIndustry,
+      globePillarId: dict[r[5]],
+      marketCapBillions: r[6],
+      annualRevenueBillions: r[7],
+      operatingMarginPct: r[8],
+      estimatedAnnualRentBillions: r[9],
+      moatSplit: {
+        alreadyOpenPct: r[10],
+        cleanRoomGapPct: r[11],
+        hardAtomsAndPatentsPct: r[12]
+      },
+      lastMileStickiness: {
+        barrierType: dict[r[13]],
+        stickinessScore: r[14],
+        barrierHeadline: dict[r[15]],
+        erosionMechanism: dict[r[16]],
+        erosionHorizon: dict[r[17]],
+        trueUnlockScore: r[18]
+      },
+      ...(offer ? { commercialOffer: offer } : {}),
+      homeGpuHoursToReplicate: r[20],
+      electricityCostUsd: r[21],
+      isPhysicalHeavy: Boolean(r[22] & 1),
+      flagship: Boolean(r[22] & 2),
+      verificationTier: dict[r[23]],
+      summaryThesis: r[24] || buildStandardThesis(subIndustry, r[6], r[10], r[11], r[20])
+    };
+    return entry;
+  });
+}
+
+const compactPayload = encodeCompactSp500(sp500Index);
+assert.deepStrictEqual(decodeCompactSp500(compactPayload), sp500Index);
+const compactOutPath = path.join(ROOT, 'apps', 'web', 'src', 'lib', 'sp500-compact.generated.json');
+const compactJson = JSON.stringify(compactPayload);
+fs.writeFileSync(compactOutPath, compactJson);
+
 const totalMcap = sp500Index.reduce((acc, x) => acc + x.marketCapBillions, 0) / 1000;
 const totalRent = sp500Index.reduce((acc, x) => acc + x.estimatedAnnualRentBillions, 0) / 1000;
 console.log(
-  `Built ledger: ${sp500Index.length} S&P 500 tickers ($${totalMcap.toFixed(2)}T market cap, $${totalRent.toFixed(2)}T/yr estimated rent), ${FLAGSHIPS.length} flagship tear-downs, ${PRIMITIVES.length} vendor-blind primitives, ${SEED_TASKS.length} live queue tasks.`
+  `Built ledger: ${sp500Index.length} S&P 500 tickers ($${totalMcap.toFixed(2)}T market cap, $${totalRent.toFixed(2)}T/yr estimated rent), ${FLAGSHIPS.length} flagship tear-downs, ${PRIMITIVES.length} vendor-blind primitives, ${SEED_TASKS.length} live queue tasks, compact seed ${(compactJson.length / 1024).toFixed(1)} kB.`
 );

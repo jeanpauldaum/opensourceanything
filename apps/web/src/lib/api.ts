@@ -182,14 +182,18 @@ const STATIC_FALLBACK_TELEMETRY: NetworkTelemetry = {
   ]
 };
 
+function isJsonResponse(res: Response): boolean {
+  return res.ok && (res.headers.get('content-type') || '').includes('application/json');
+}
+
 export async function fetchSp500Index(): Promise<{ entries: SP500IndexEntry[]; liveMode: boolean }> {
   try {
     const res = await fetch('/api/sp500');
-    if (res.ok) {
+    if (isJsonResponse(res)) {
       return { entries: (await res.json()) as SP500IndexEntry[], liveMode: true };
     }
   } catch {
-    // Fall back to static Git ledger snapshot
+    void 0;
   }
   const fallback = await fetch('/ledger/index/sp500.json');
   return { entries: (await fallback.json()) as SP500IndexEntry[], liveMode: false };
@@ -198,9 +202,9 @@ export async function fetchSp500Index(): Promise<{ entries: SP500IndexEntry[]; l
 export async function fetchTelemetry(): Promise<NetworkTelemetry> {
   try {
     const res = await fetch('/api/telemetry');
-    if (res.ok) return (await res.json()) as NetworkTelemetry;
+    if (isJsonResponse(res)) return (await res.json()) as NetworkTelemetry;
   } catch {
-    // Offline static fallback
+    void 0;
   }
   return STATIC_FALLBACK_TELEMETRY;
 }
@@ -372,9 +376,9 @@ export async function fetchCompanyTearDown(
 export async function fetchPrimitives(): Promise<CleanRoomPrimitive[]> {
   try {
     const res = await fetch('/api/primitives');
-    if (res.ok) return (await res.json()) as CleanRoomPrimitive[];
+    if (isJsonResponse(res)) return (await res.json()) as CleanRoomPrimitive[];
   } catch {
-    // Static fallback
+    void 0;
   }
   const slugs = [
     'b2b-revenue-state-graph',
@@ -396,18 +400,18 @@ export async function fetchOpenTasks(ticker?: string): Promise<ComputeTask[]> {
   try {
     const q = ticker ? `?ticker=${encodeURIComponent(ticker)}` : '';
     const res = await fetch(`/api/tasks${q}`);
-    if (res.ok) return (await res.json()) as ComputeTask[];
+    if (isJsonResponse(res)) return (await res.json()) as ComputeTask[];
   } catch {
-    // Static seed fallback
+    void 0;
   }
   try {
     const r = await fetch('/ledger/tasks/seed-tasks.json');
-    if (r.ok) {
+    if (isJsonResponse(r)) {
       const all = (await r.json()) as ComputeTask[];
       return ticker ? all.filter((t) => t.ticker?.toUpperCase() === ticker.toUpperCase()) : all;
     }
   } catch {
-    // ignore
+    void 0;
   }
   return [];
 }

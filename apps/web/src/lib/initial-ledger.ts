@@ -1,48 +1,143 @@
 import type {
   CleanRoomPrimitive,
   CompanyTearDown,
-  ComputeTask,
+  EdgeCommercialOffer,
+  ErosionHorizon,
+  GicsSector,
   NetworkTelemetry,
-  SP500IndexEntry
+  SP500IndexEntry,
+  StickinessBarrierType,
+  VerificationTier
 } from '@osa/shared';
 
-import sp500Raw from '../../public/ledger/index/sp500.json';
-import intuRaw from '../../public/ledger/companies/INTU.json';
-import payxRaw from '../../public/ledger/companies/PAYX.json';
-import crmRaw from '../../public/ledger/companies/CRM.json';
-import adpRaw from '../../public/ledger/companies/ADP.json';
-import mcoRaw from '../../public/ledger/companies/MCO.json';
-import syyRaw from '../../public/ledger/companies/SYY.json';
-import deRaw from '../../public/ledger/companies/DE.json';
+import compactRaw from './sp500-compact.generated.json';
 
-import primB2b from '../../public/ledger/primitives/b2b-revenue-state-graph.json';
-import primPay from '../../public/ledger/primitives/statutory-payroll-withholding-engine.json';
-import primXbrl from '../../public/ledger/primitives/xbrl-credit-hazard-scorer.json';
-import primCold from '../../public/ledger/primitives/cold-chain-vrp-depot-orchestrator.json';
-import primAg from '../../public/ledger/primitives/isobus-gnss-autosteer-controller.json';
-import seedTasksRaw from '../../public/ledger/tasks/seed-tasks.json';
+interface CompactSp500Payload {
+  dict: string[];
+  offers: (EdgeCommercialOffer | null)[];
+  rows: [
+    string,
+    string,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    number,
+    string
+  ][];
+}
 
-export const INITIAL_SP500 = sp500Raw as unknown as SP500IndexEntry[];
+function buildStandardThesis(
+  subIndustry: string,
+  mcap: number,
+  openPct: number,
+  gapPct: number,
+  gpuHours: number
+): string {
+  return `${subIndustry} incumbent ($${mcap}B market cap). ${openPct}% replaceable by permissive open-source stacks today; ${gapPct}% open clean-room software & automation blueprint gap (~${gpuHours.toLocaleString('en-US')} local GPU hrs).`;
+}
 
-export const INITIAL_COMPANIES: Record<string, CompanyTearDown> = {
-  INTU: intuRaw as unknown as CompanyTearDown,
-  PAYX: payxRaw as unknown as CompanyTearDown,
-  CRM: crmRaw as unknown as CompanyTearDown,
-  ADP: adpRaw as unknown as CompanyTearDown,
-  MCO: mcoRaw as unknown as CompanyTearDown,
-  SYY: syyRaw as unknown as CompanyTearDown,
-  DE: deRaw as unknown as CompanyTearDown
+function hydrateCompactSp500(payload: CompactSp500Payload): SP500IndexEntry[] {
+  const { dict, offers, rows } = payload;
+  return rows.map((r) => {
+    const subIndustry = dict[r[4]];
+    const offer = offers[r[19]];
+    return {
+      ticker: r[0],
+      legalName: r[1],
+      cik: String(r[2]).padStart(10, '0'),
+      sector: dict[r[3]] as GicsSector,
+      subIndustry,
+      globePillarId: dict[r[5]],
+      marketCapBillions: r[6],
+      annualRevenueBillions: r[7],
+      operatingMarginPct: r[8],
+      estimatedAnnualRentBillions: r[9],
+      moatSplit: {
+        alreadyOpenPct: r[10],
+        cleanRoomGapPct: r[11],
+        hardAtomsAndPatentsPct: r[12]
+      },
+      lastMileStickiness: {
+        barrierType: dict[r[13]] as StickinessBarrierType,
+        stickinessScore: r[14],
+        barrierHeadline: dict[r[15]],
+        erosionMechanism: dict[r[16]],
+        erosionHorizon: dict[r[17]] as ErosionHorizon,
+        trueUnlockScore: r[18]
+      },
+      ...(offer ? { commercialOffer: offer } : {}),
+      homeGpuHoursToReplicate: r[20],
+      electricityCostUsd: r[21],
+      isPhysicalHeavy: Boolean(r[22] & 1),
+      flagship: Boolean(r[22] & 2),
+      verificationTier: dict[r[23]] as VerificationTier,
+      summaryThesis: r[24] || buildStandardThesis(subIndustry, r[6], r[10], r[11], r[20])
+    };
+  });
+}
+
+export const INITIAL_SP500: SP500IndexEntry[] = hydrateCompactSp500(
+  compactRaw as unknown as CompactSp500Payload
+);
+
+export const LOADED_COMPANIES: Record<string, CompanyTearDown> = {};
+
+const FLAGSHIP_LOADERS: Record<string, () => Promise<{ default: unknown }>> = {
+  INTU: () => import('../../public/ledger/companies/INTU.json'),
+  PAYX: () => import('../../public/ledger/companies/PAYX.json'),
+  CRM: () => import('../../public/ledger/companies/CRM.json'),
+  ADP: () => import('../../public/ledger/companies/ADP.json'),
+  MCO: () => import('../../public/ledger/companies/MCO.json'),
+  SYY: () => import('../../public/ledger/companies/SYY.json'),
+  DE: () => import('../../public/ledger/companies/DE.json'),
+  WMT: () => import('../../public/ledger/companies/WMT.json')
 };
 
-export const INITIAL_PRIMITIVES: CleanRoomPrimitive[] = [
-  primB2b as unknown as CleanRoomPrimitive,
-  primPay as unknown as CleanRoomPrimitive,
-  primXbrl as unknown as CleanRoomPrimitive,
-  primCold as unknown as CleanRoomPrimitive,
-  primAg as unknown as CleanRoomPrimitive
-];
+export async function loadFlagshipCompany(ticker: string): Promise<CompanyTearDown | null> {
+  const upper = ticker.toUpperCase();
+  if (LOADED_COMPANIES[upper]) return LOADED_COMPANIES[upper];
+  const loader = FLAGSHIP_LOADERS[upper];
+  if (!loader) return null;
+  const mod = await loader();
+  const parsed = mod.default as CompanyTearDown;
+  LOADED_COMPANIES[upper] = parsed;
+  return parsed;
+}
 
-export const INITIAL_TASKS: ComputeTask[] = (seedTasksRaw as unknown as ComputeTask[]).slice(0, 12);
+export const BUNDLED_PRIMITIVES_COUNT = 5;
+
+let cachedPrimitives: CleanRoomPrimitive[] | null = null;
+
+export async function loadBundledPrimitives(): Promise<CleanRoomPrimitive[]> {
+  if (cachedPrimitives) return cachedPrimitives;
+  const mods = await Promise.all([
+    import('../../public/ledger/primitives/b2b-revenue-state-graph.json'),
+    import('../../public/ledger/primitives/statutory-payroll-withholding-engine.json'),
+    import('../../public/ledger/primitives/xbrl-credit-hazard-scorer.json'),
+    import('../../public/ledger/primitives/cold-chain-vrp-depot-orchestrator.json'),
+    import('../../public/ledger/primitives/isobus-gnss-autosteer-controller.json')
+  ]);
+  cachedPrimitives = mods.map((m) => m.default as unknown as CleanRoomPrimitive);
+  return cachedPrimitives;
+}
 
 export const INITIAL_TELEMETRY: NetworkTelemetry = {
   localOpenWeightGpuHours: 14.01,
