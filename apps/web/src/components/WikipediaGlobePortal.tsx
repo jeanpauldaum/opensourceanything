@@ -108,6 +108,10 @@ const OPEN_STACK_RIBBON = [
   'LinuxCNC Machine Control'
 ];
 
+const LEFT_PILLARS = GLOBE_PILLARS.filter((p) => p.side === 'left').sort((a, b) => a.slot - b.slot);
+const RIGHT_PILLARS = GLOBE_PILLARS.filter((p) => p.side === 'right').sort((a, b) => a.slot - b.slot);
+const ALL_PILLARS_ORDERED = [...LEFT_PILLARS, ...RIGHT_PILLARS];
+
 export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
   entries,
   searchQuery,
@@ -148,38 +152,66 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
     };
   }, [entries, boostsByTicker]);
 
-  const leftPillars = GLOBE_PILLARS.filter((p) => p.side === 'left').sort((a, b) => a.slot - b.slot);
-  const rightPillars = GLOBE_PILLARS.filter((p) => p.side === 'right').sort((a, b) => a.slot - b.slot);
+  const pillarStatsMap = React.useMemo(() => {
+    const acc = new Map<string, { count: number; openableSum: number; totalCap: number }>();
+    for (const p of ALL_PILLARS_ORDERED) {
+      acc.set(p.id, { count: 0, openableSum: 0, totalCap: 0 });
+    }
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i];
+      const openable = e.moatSplit.alreadyOpenPct + e.moatSplit.cleanRoomGapPct;
+      for (let j = 0; j < ALL_PILLARS_ORDERED.length; j++) {
+        const p = ALL_PILLARS_ORDERED[j];
+        if (e.globePillarId === p.id || (p.sectorFilter && e.sector === p.sectorFilter)) {
+          const bucket = acc.get(p.id)!;
+          bucket.count += 1;
+          bucket.openableSum += openable;
+          bucket.totalCap += e.marketCapBillions;
+        }
+      }
+    }
+    const out = new Map<string, { count: number; avgOpenable: number; totalCap: number }>();
+    for (const [id, b] of acc.entries()) {
+      out.set(
+        id,
+        b.count === 0
+          ? { count: 25, avgOpenable: 78, totalCap: 1200 }
+          : { count: b.count, avgOpenable: Math.round(b.openableSum / b.count), totalCap: b.totalCap }
+      );
+    }
+    return out;
+  }, [entries]);
 
-  const getPillarStats = (pillarId: string, sectorFilter?: string) => {
-    const matched = entries.filter(
-      (e) => e.globePillarId === pillarId || (sectorFilter && e.sector === sectorFilter)
-    );
-    if (matched.length === 0) return { count: 25, avgOpenable: 78, totalCap: 1200 };
-    const avgOpenable = Math.round(
-      matched.reduce((s, e) => s + e.moatSplit.alreadyOpenPct + e.moatSplit.cleanRoomGapPct, 0) / matched.length
-    );
-    const totalCap = matched.reduce((s, e) => s + e.marketCapBillions, 0);
-    return { count: matched.length, avgOpenable, totalCap };
-  };
+  const searchCorpus = React.useMemo(
+    () =>
+      entries.map((e) => ({
+        entry: e,
+        haystack: `${e.ticker}\t${e.legalName}\t${e.subIndustry}`.toLowerCase()
+      })),
+    [entries]
+  );
 
-  const quickMatches =
-    searchQuery.trim().length > 0
-      ? entries
-          .filter(
-            (e) =>
-              e.ticker.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
-              e.legalName.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
-              e.subIndustry.toLowerCase().includes(searchQuery.trim().toLowerCase())
-          )
-          .slice(0, 6)
-      : [];
+  const quickMatches = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [];
+    const matches: SP500IndexEntry[] = [];
+    for (let i = 0; i < searchCorpus.length && matches.length < 6; i++) {
+      if (searchCorpus[i].haystack.includes(q)) {
+        matches.push(searchCorpus[i].entry);
+      }
+    }
+    return matches;
+  }, [searchCorpus, searchQuery]);
 
-  const allPillarsWithStats = [...leftPillars, ...rightPillars].map((p) => ({
-    pillar: p,
-    plain: PLAIN_PILLAR_LABELS[p.id] || { name: p.title, plainNote: p.tagline },
-    stats: getPillarStats(p.id, p.sectorFilter)
-  }));
+  const allPillarsWithStats = React.useMemo(
+    () =>
+      ALL_PILLARS_ORDERED.map((p) => ({
+        pillar: p,
+        plain: PLAIN_PILLAR_LABELS[p.id] || { name: p.title, plainNote: p.tagline },
+        stats: pillarStatsMap.get(p.id)!
+      })),
+    [pillarStatsMap]
+  );
 
   return (
     <section className="border-b border-[var(--line-divider)] atmosphere-band pt-10 pb-12">
@@ -259,8 +291,8 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           <div className="mt-6 grid grid-cols-1 items-center gap-4 md:grid-cols-[1fr_360px_1fr]">
             {/* Left 5 Industries */}
             <div className="order-2 flex flex-col gap-2.5 md:order-1">
-              {leftPillars.map((pillar, idx) => {
-                const stats = getPillarStats(pillar.id, pillar.sectorFilter);
+              {LEFT_PILLARS.map((pillar, idx) => {
+                const stats = pillarStatsMap.get(pillar.id)!;
                 const plain = PLAIN_PILLAR_LABELS[pillar.id] || { name: pillar.title, plainNote: pillar.tagline };
                 const isRose = idx % 2 === 1;
                 return (
@@ -320,8 +352,8 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
 
             {/* Right 5 Physical & Industrial Groups */}
             <div className="order-3 flex flex-col gap-2.5">
-              {rightPillars.map((pillar, idx) => {
-                const stats = getPillarStats(pillar.id, pillar.sectorFilter);
+              {RIGHT_PILLARS.map((pillar, idx) => {
+                const stats = pillarStatsMap.get(pillar.id)!;
                 const globalIdx = idx + 5;
                 const plain = PLAIN_PILLAR_LABELS[pillar.id] || { name: pillar.title, plainNote: pillar.tagline };
                 const isRose = idx % 2 === 0;

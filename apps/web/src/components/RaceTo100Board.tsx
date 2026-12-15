@@ -149,10 +149,15 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
       : activePieces;
   const projectedUnlockScore = projectedPieces ? projectedPieces.trueUnlockScore : currentUnlockScore;
 
-  const draftCheck = validateContributionDraft(
-    refInput || activeQuest.deliverable,
-    summaryInput,
-    activeQuest.ticker
+  const draftCheck = useMemo(
+    () =>
+      validateContributionDraft(
+        refInput || activeQuest.deliverable,
+        summaryInput,
+        activeQuest.ticker,
+        activeQuest.companyName
+      ),
+    [refInput, summaryInput, activeQuest.deliverable, activeQuest.ticker, activeQuest.companyName]
   );
 
   const copyPrompt = (quest: ConcreteQuest) => {

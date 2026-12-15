@@ -24,7 +24,6 @@ interface TileDef {
   tone: 'sky' | 'rose' | 'white' | 'lilac';
 }
 
-// Plain, everyday words anyone can understand on the puzzle globe
 const PLAIN_TILE_CATALOG: [string, string][] = [
   ['PAYROLL', 'Paychecks and automatic tax withholding'],
   ['DATABASE', 'Storing customer and order records safely'],
@@ -55,6 +54,13 @@ const PLAIN_TILE_CATALOG: [string, string][] = [
 
 const ROWS = 5;
 const COLS = 10;
+
+function sphWrite(out: Float64Array, offset: number, lat: number, lon: number, radius: number): void {
+  const cosLat = Math.cos(lat);
+  out[offset] = radius * cosLat * Math.sin(lon);
+  out[offset + 1] = -radius * Math.sin(lat);
+  out[offset + 2] = radius * cosLat * Math.cos(lon);
+}
 
 function buildPuzzleTiles(): TileDef[] {
   const tiles: TileDef[] = [];
@@ -119,54 +125,18 @@ function buildPuzzleTiles(): TileDef[] {
   return tiles;
 }
 
-const PUZZLE_TILES = buildPuzzleTiles();
-
-interface Vec3 {
-  x: number;
-  y: number;
-  z: number;
-}
-
-function sphToCart(lat: number, lon: number, radius: number): Vec3 {
-  const cosLat = Math.cos(lat);
-  return {
-    x: radius * cosLat * Math.sin(lon),
-    y: -radius * Math.sin(lat),
-    z: radius * cosLat * Math.cos(lon)
-  };
-}
-
-function rotatePoint(p: Vec3, yaw: number, pitch: number, roll: number): Vec3 {
-  const cy = Math.cos(yaw);
-  const sy = Math.sin(yaw);
-  const x1 = p.x * cy + p.z * sy;
-  const y1 = p.y;
-  const z1 = -p.x * sy + p.z * cy;
-
-  const cp = Math.cos(pitch);
-  const sp = Math.sin(pitch);
-  const x2 = x1;
-  const y2 = y1 * cp - z1 * sp;
-  const z2 = y1 * sp + z1 * cp;
-
-  const cr = Math.cos(roll);
-  const sr = Math.sin(roll);
-  return {
-    x: x2 * cr - y2 * sr,
-    y: x2 * sr + y2 * cr,
-    z: z2
-  };
-}
-
-function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
-  const pts: Vec3[] = [];
+function sampleJigsawTileFlat(tile: TileDef, radius: number): Float64Array {
+  const coords: number[] = [];
   const dLat = tile.lat1 - tile.lat0;
   const dLon = tile.lon1 - tile.lon0;
   const tabLat = Math.abs(dLat) * 0.165;
   const tabLon = Math.abs(dLon) * 0.165;
-
-  const pushSph = (lat: number, lon: number) => pts.push(sphToCart(lat, lon, radius));
   const steps = 12;
+
+  const pushSph = (lat: number, lon: number) => {
+    const cosLat = Math.cos(lat);
+    coords.push(radius * cosLat * Math.sin(lon), -radius * Math.sin(lat), radius * cosLat * Math.cos(lon));
+  };
 
   const neckPinch = (local: number) => {
     const bulb = Math.sin(local * Math.PI);
@@ -226,7 +196,80 @@ function sampleJigsawTileBoundary(tile: TileDef, radius: number): Vec3[] {
     pushSph(tile.lat0 + dLat * t + neckShift, tile.lon0 + bump);
   }
 
-  return pts;
+  return Float64Array.from(coords);
+}
+
+interface PrecomputedTile {
+  tile: TileDef;
+  surfaceXYZ: Float64Array;
+  cx: number;
+  cy: number;
+  cz: number;
+}
+
+const PRECOMPUTED_TILES: PrecomputedTile[] = buildPuzzleTiles().map((t) => {
+  const tmp = new Float64Array(3);
+  sphWrite(tmp, 0, (t.lat0 + t.lat1) / 2, (t.lon0 + t.lon1) / 2, 1.02);
+  return {
+    tile: t,
+    surfaceXYZ: sampleJigsawTileFlat(t, 1.0),
+    cx: tmp[0],
+    cy: tmp[1],
+    cz: tmp[2]
+  };
+});
+
+function buildWireframePolylines(): Float64Array[] {
+  const polylines: Float64Array[] = [];
+  for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
+    const latRad = (latDeg * Math.PI) / 180;
+    const arr = new Float64Array(37 * 3);
+    let o = 0;
+    for (let lonDeg = -180; lonDeg <= 180; lonDeg += 10) {
+      sphWrite(arr, o, latRad, (lonDeg * Math.PI) / 180, 0.93);
+      o += 3;
+    }
+    polylines.push(arr);
+  }
+  for (let lonDeg = -180; lonDeg < 180; lonDeg += 36) {
+    const lonRad = (lonDeg * Math.PI) / 180;
+    const arr = new Float64Array(16 * 3);
+    let o = 0;
+    for (let latDeg = -75; latDeg <= 75; latDeg += 10) {
+      sphWrite(arr, o, (latDeg * Math.PI) / 180, lonRad, 0.93);
+      o += 3;
+    }
+    polylines.push(arr);
+  }
+  return polylines;
+}
+
+const WIREFRAME_POLYLINES = buildWireframePolylines();
+
+function getTileColors(tone: TileDef['tone'], dark: boolean, highlighted: boolean) {
+  if (highlighted) {
+    return dark
+      ? { fill: 'oklch(0.32 0.075 232)', stroke: 'oklch(0.78 0.12 230)', ink: 'oklch(0.96 0.02 230)' }
+      : { fill: 'oklch(0.91 0.055 230)', stroke: 'oklch(0.46 0.145 240)', ink: 'oklch(0.24 0.08 244)' };
+  }
+  if (tone === 'sky') {
+    return dark
+      ? { fill: 'oklch(0.25 0.045 232)', stroke: 'rgb(255 255 255 / 0.28)', ink: 'oklch(0.90 0.05 230)' }
+      : { fill: 'oklch(0.938 0.042 230)', stroke: 'rgb(15 23 42 / 0.24)', ink: 'oklch(0.28 0.085 242)' };
+  }
+  if (tone === 'rose') {
+    return dark
+      ? { fill: 'oklch(0.25 0.046 352)', stroke: 'rgb(255 255 255 / 0.28)', ink: 'oklch(0.91 0.05 352)' }
+      : { fill: 'oklch(0.942 0.042 352)', stroke: 'rgb(15 23 42 / 0.24)', ink: 'oklch(0.32 0.105 352)' };
+  }
+  if (tone === 'lilac') {
+    return dark
+      ? { fill: 'oklch(0.24 0.036 288)', stroke: 'rgb(255 255 255 / 0.24)', ink: 'oklch(0.90 0.03 288)' }
+      : { fill: 'oklch(0.952 0.026 288)', stroke: 'rgb(15 23 42 / 0.22)', ink: 'oklch(0.28 0.06 285)' };
+  }
+  return dark
+    ? { fill: 'oklch(0.22 0.015 250)', stroke: 'rgb(255 255 255 / 0.22)', ink: 'oklch(0.93 0.01 245)' }
+    : { fill: 'oklch(0.992 0.004 245)', stroke: 'rgb(15 23 42 / 0.22)', ink: 'oklch(0.22 0.024 252)' };
 }
 
 export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
@@ -242,6 +285,7 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
   isDarkRef.current = isDark;
 
   const [hoveredGlyph, setHoveredGlyph] = useState<{ glyph: string; desc: string } | null>(null);
+  const hoveredGlyphNameRef = useRef<string | null>(null);
   const screenCentersRef = useRef<{ glyph: string; desc: string; sx: number; sy: number; z: number }[]>([]);
 
   const dragState = useRef({
@@ -276,37 +320,13 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
     );
     observer.observe(canvas);
 
-    const precomputedBoundaries = PUZZLE_TILES.map((t) => ({
-      tile: t,
-      surfacePts: sampleJigsawTileBoundary(t, 1.0),
-      centerPt: sphToCart((t.lat0 + t.lat1) / 2, (t.lon0 + t.lon1) / 2, 1.02)
-    }));
+    const tileCount = PRECOMPUTED_TILES.length;
+    const tileOrder = new Int32Array(tileCount);
+    const tileCenterRot = new Float64Array(tileCount * 3);
 
-    const getTileColors = (tone: TileDef['tone'], dark: boolean, highlighted: boolean) => {
-      if (highlighted) {
-        return dark
-          ? { fill: 'oklch(0.32 0.075 232)', stroke: 'oklch(0.78 0.12 230)', ink: 'oklch(0.96 0.02 230)' }
-          : { fill: 'oklch(0.91 0.055 230)', stroke: 'oklch(0.46 0.145 240)', ink: 'oklch(0.24 0.08 244)' };
-      }
-      if (tone === 'sky') {
-        return dark
-          ? { fill: 'oklch(0.25 0.045 232)', stroke: 'rgb(255 255 255 / 0.28)', ink: 'oklch(0.90 0.05 230)' }
-          : { fill: 'oklch(0.938 0.042 230)', stroke: 'rgb(15 23 42 / 0.24)', ink: 'oklch(0.28 0.085 242)' };
-      }
-      if (tone === 'rose') {
-        return dark
-          ? { fill: 'oklch(0.25 0.046 352)', stroke: 'rgb(255 255 255 / 0.28)', ink: 'oklch(0.91 0.05 352)' }
-          : { fill: 'oklch(0.942 0.042 352)', stroke: 'rgb(15 23 42 / 0.24)', ink: 'oklch(0.32 0.105 352)' };
-      }
-      if (tone === 'lilac') {
-        return dark
-          ? { fill: 'oklch(0.24 0.036 288)', stroke: 'rgb(255 255 255 / 0.24)', ink: 'oklch(0.90 0.03 288)' }
-          : { fill: 'oklch(0.952 0.026 288)', stroke: 'rgb(15 23 42 / 0.22)', ink: 'oklch(0.28 0.06 285)' };
-      }
-      return dark
-        ? { fill: 'oklch(0.22 0.015 250)', stroke: 'rgb(255 255 255 / 0.22)', ink: 'oklch(0.93 0.01 245)' }
-        : { fill: 'oklch(0.992 0.004 245)', stroke: 'rgb(15 23 42 / 0.22)', ink: 'oklch(0.22 0.024 252)' };
-    };
+    const roll = -0.18;
+    const cr = Math.cos(roll);
+    const sr = Math.sin(roll);
 
     const renderFrame = () => {
       if (isVisible) {
@@ -316,12 +336,11 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         ctx.scale(dpr, dpr);
         ctx.clearRect(0, 0, size, size);
 
-        // Optical centre: slightly above true vertical middle
         const cx = size / 2;
         const cy = size / 2 - 2;
         const R = size * 0.335;
         const focal = size * 1.45;
-        const roll = -0.18;
+        const perspZFactor = R * 0.44;
 
         if (!dragState.current.dragging && !reducedMotion) {
           dragState.current.yaw += dragState.current.autoVelocity;
@@ -330,17 +349,21 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
 
         const yaw = dragState.current.yaw;
         const pitch = dragState.current.pitch;
+        const cyaw = Math.cos(yaw);
+        const syaw = Math.sin(yaw);
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
 
-        const project = (p: Vec3): { sx: number; sy: number; scale: number } => {
-          const persp = focal / (focal - p.z * R * 0.44);
-          return {
-            sx: cx + p.x * R * persp,
-            sy: cy + p.y * R * persp,
-            scale: persp
-          };
-        };
+        const m00 = cyaw * cr - sp * syaw * sr;
+        const m01 = -cp * sr;
+        const m02 = syaw * cr + sp * cyaw * sr;
+        const m10 = cyaw * sr + sp * syaw * cr;
+        const m11 = cp * cr;
+        const m12 = syaw * sr - sp * cyaw * cr;
+        const m20 = -cp * syaw;
+        const m21 = sp;
+        const m22 = cp * cyaw;
 
-        // Subtle orbital ring
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(-0.23);
@@ -352,62 +375,73 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         ctx.stroke();
         ctx.restore();
 
-        // Inner geodesic wireframe skeleton visible through the unfinished upper crown
         ctx.lineWidth = 0.85;
         ctx.strokeStyle = dark ? 'rgb(255 255 255 / 0.16)' : 'rgb(15 23 42 / 0.14)';
-        for (let latDeg = -60; latDeg <= 60; latDeg += 30) {
-          const latRad = (latDeg * Math.PI) / 180;
+        for (let w = 0; w < WIREFRAME_POLYLINES.length; w++) {
+          const line = WIREFRAME_POLYLINES[w];
           ctx.beginPath();
-          for (let lonDeg = -180; lonDeg <= 180; lonDeg += 10) {
-            const p = rotatePoint(sphToCart(latRad, (lonDeg * Math.PI) / 180, 0.93), yaw, pitch, roll);
-            const pr = project(p);
-            if (lonDeg === -180) ctx.moveTo(pr.sx, pr.sy);
-            else ctx.lineTo(pr.sx, pr.sy);
+          for (let o = 0; o < line.length; o += 3) {
+            const x = line[o];
+            const y = line[o + 1];
+            const z = line[o + 2];
+            const rx = m00 * x + m01 * y + m02 * z;
+            const ry = m10 * x + m11 * y + m12 * z;
+            const rz = m20 * x + m21 * y + m22 * z;
+            const persp = focal / (focal - rz * perspZFactor);
+            const sx = cx + rx * R * persp;
+            const sy = cy + ry * R * persp;
+            if (o === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
           }
           ctx.stroke();
         }
-        for (let lonDeg = -180; lonDeg < 180; lonDeg += 36) {
-          const lonRad = (lonDeg * Math.PI) / 180;
-          ctx.beginPath();
-          for (let latDeg = -75; latDeg <= 75; latDeg += 10) {
-            const p = rotatePoint(sphToCart((latDeg * Math.PI) / 180, lonRad, 0.93), yaw, pitch, roll);
-            const pr = project(p);
-            if (latDeg === -75) ctx.moveTo(pr.sx, pr.sy);
-            else ctx.lineTo(pr.sx, pr.sy);
-          }
-          ctx.stroke();
+
+        for (let i = 0; i < tileCount; i++) {
+          const item = PRECOMPUTED_TILES[i];
+          const base = i * 3;
+          tileCenterRot[base] = m00 * item.cx + m01 * item.cy + m02 * item.cz;
+          tileCenterRot[base + 1] = m10 * item.cx + m11 * item.cy + m12 * item.cz;
+          tileCenterRot[base + 2] = m20 * item.cx + m21 * item.cy + m22 * item.cz;
+          tileOrder[i] = i;
         }
+
+        tileOrder.sort((ia, ib) => tileCenterRot[ia * 3 + 2] - tileCenterRot[ib * 3 + 2]);
 
         const activePillar = highlightRef.current;
         const nextScreenCenters: { glyph: string; desc: string; sx: number; sy: number; z: number }[] = [];
 
-        const drawableItems = precomputedBoundaries.map((item) => {
-          const rotatedCenter = rotatePoint(item.centerPt, yaw, pitch, roll);
-          const rotatedPts = item.surfacePts.map((pt) => rotatePoint(pt, yaw, pitch, roll));
-          return {
-            ...item,
-            rotatedCenter,
-            rotatedPts,
-            depth: rotatedCenter.z
-          };
-        });
+        const traceSurfacePath = (xyz: Float64Array, scale: number, yShift: number) => {
+          ctx.beginPath();
+          for (let o = 0; o < xyz.length; o += 3) {
+            const x = xyz[o] * scale;
+            const y = xyz[o + 1] * scale + yShift;
+            const z = xyz[o + 2] * scale;
+            const rx = m00 * x + m01 * y + m02 * z;
+            const ry = m10 * x + m11 * y + m12 * z;
+            const rz = m20 * x + m21 * y + m22 * z;
+            const persp = focal / (focal - rz * perspZFactor);
+            const sx = cx + rx * R * persp;
+            const sy = cy + ry * R * persp;
+            if (o === 0) ctx.moveTo(sx, sy);
+            else ctx.lineTo(sx, sy);
+          }
+          ctx.closePath();
+        };
 
-        drawableItems.sort((a, b) => a.depth - b.depth);
-
-        for (const item of drawableItems) {
-          const { tile, rotatedPts, rotatedCenter } = item;
-          const isFront = rotatedCenter.z >= -0.06;
+        for (let ord = 0; ord < tileCount; ord++) {
+          const idx = tileOrder[ord];
+          const item = PRECOMPUTED_TILES[idx];
+          const { tile, surfaceXYZ } = item;
+          const base = idx * 3;
+          const rcx = tileCenterRot[base];
+          const rcy = tileCenterRot[base + 1];
+          const rcz = tileCenterRot[base + 2];
+          const isFront = rcz >= -0.06;
           const isHighlighted = activePillar !== null && tile.pillarIndex === activePillar;
 
           if (tile.missing) {
             if (isFront) {
-              ctx.beginPath();
-              rotatedPts.forEach((p, idx) => {
-                const pr = project(p);
-                if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
-                else ctx.lineTo(pr.sx, pr.sy);
-              });
-              ctx.closePath();
+              traceSurfacePath(surfaceXYZ, 1.0, 0.0);
               ctx.setLineDash([2, 3]);
               ctx.strokeStyle =
                 tile.tone === 'rose' ? 'oklch(0.62 0.14 352)' : 'oklch(0.55 0.14 235)';
@@ -418,13 +452,7 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
             continue;
           }
 
-          ctx.beginPath();
-          rotatedPts.forEach((p, idx) => {
-            const pr = project(p);
-            if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
-            else ctx.lineTo(pr.sx, pr.sy);
-          });
-          ctx.closePath();
+          traceSurfacePath(surfaceXYZ, 1.0, 0.0);
 
           if (!isFront) {
             ctx.fillStyle = dark ? 'oklch(0.18 0.015 250 / 0.86)' : 'oklch(0.955 0.01 245 / 0.88)';
@@ -442,71 +470,74 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           ctx.fill();
           ctx.stroke();
 
-          if (rotatedCenter.z > 0.48) {
-            const cProj = project(rotatedCenter);
-            const tooClose = nextScreenCenters.some(
-              (prev) => Math.abs(prev.sx - cProj.sx) < 42 && Math.abs(prev.sy - cProj.sy) < 14
-            );
+          if (rcz > 0.48) {
+            const cPersp = focal / (focal - rcz * perspZFactor);
+            const csx = cx + rcx * R * cPersp;
+            const csy = cy + rcy * R * cPersp;
+            let tooClose = false;
+            for (let k = 0; k < nextScreenCenters.length; k++) {
+              const prev = nextScreenCenters[k];
+              if (Math.abs(prev.sx - csx) < 42 && Math.abs(prev.sy - csy) < 14) {
+                tooClose = true;
+                break;
+              }
+            }
             if (!tooClose) {
               nextScreenCenters.push({
                 glyph: tile.glyph,
                 desc: tile.desc,
-                sx: cProj.sx,
-                sy: cProj.sy,
-                z: rotatedCenter.z
+                sx: csx,
+                sy: csy,
+                z: rcz
               });
-              ctx.save();
-              ctx.font = `500 ${Math.round(7.6 * cProj.scale)}px "IBM Plex Mono", monospace`;
+              ctx.font = `500 ${Math.round(7.6 * cPersp)}px "IBM Plex Mono", monospace`;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillStyle = colors.ink;
-              ctx.fillText(tile.glyph, cProj.sx, cProj.sy);
-              ctx.restore();
+              ctx.fillText(tile.glyph, csx, csy);
             }
           }
         }
 
-        // 4 Floating Crown Pieces Snapping Into the Open Commons Globe
-        for (const item of drawableItems) {
-          const { tile } = item;
+        for (let ord = 0; ord < tileCount; ord++) {
+          const idx = tileOrder[ord];
+          const item = PRECOMPUTED_TILES[idx];
+          const { tile, surfaceXYZ } = item;
           if (!tile.floatingOffset) continue;
 
           const wave = reducedMotion ? 0 : Math.sin(time * 1.05 + tile.col * 1.3) * 0.034;
           const lift = tile.floatingOffset + wave;
           const verticalLift = -0.09;
 
-          const floatPts = item.surfacePts.map((pt) =>
-            rotatePoint({ x: pt.x * lift, y: pt.y * lift + verticalLift, z: pt.z * lift }, yaw, pitch, roll)
-          );
-          const floatCenter = rotatePoint(
-            { x: item.centerPt.x * lift, y: item.centerPt.y * lift + verticalLift, z: item.centerPt.z * lift },
-            yaw,
-            pitch,
-            roll
-          );
+          const fcx0 = item.cx * lift;
+          const fcy0 = item.cy * lift + verticalLift;
+          const fcz0 = item.cz * lift;
+          const frcx = m00 * fcx0 + m01 * fcy0 + m02 * fcz0;
+          const frcy = m10 * fcx0 + m11 * fcy0 + m12 * fcz0;
+          const frcz = m20 * fcx0 + m21 * fcy0 + m22 * fcz0;
 
-          const socketProj = project(item.rotatedCenter);
-          const floatProj = project(floatCenter);
+          const base = idx * 3;
+          const sPersp = focal / (focal - tileCenterRot[base + 2] * perspZFactor);
+          const socketSx = cx + tileCenterRot[base] * R * sPersp;
+          const socketSy = cy + tileCenterRot[base + 1] * R * sPersp;
+
+          const fPersp = focal / (focal - frcz * perspZFactor);
+          const floatSx = cx + frcx * R * fPersp;
+          const floatSy = cy + frcy * R * fPersp;
+
           const colors = getTileColors(tile.tone, dark, false);
           const beamStroke = tile.tone === 'rose' ? 'oklch(0.60 0.145 352)' : 'oklch(0.54 0.145 235)';
 
-          ctx.save();
           ctx.beginPath();
-          ctx.moveTo(floatProj.sx, floatProj.sy);
-          ctx.lineTo(socketProj.sx, socketProj.sy);
+          ctx.moveTo(floatSx, floatSy);
+          ctx.lineTo(socketSx, socketSy);
           ctx.setLineDash([2, 3]);
           ctx.strokeStyle = beamStroke;
           ctx.lineWidth = 1.2;
           ctx.stroke();
-          ctx.restore();
+          ctx.setLineDash([]);
 
-          ctx.beginPath();
-          floatPts.forEach((p, idx) => {
-            const pr = project(p);
-            if (idx === 0) ctx.moveTo(pr.sx, pr.sy);
-            else ctx.lineTo(pr.sx, pr.sy);
-          });
-          ctx.closePath();
+          traceSurfacePath(surfaceXYZ, lift, verticalLift);
           ctx.fillStyle = colors.fill;
           ctx.strokeStyle = beamStroke;
           ctx.lineWidth = 1.35;
@@ -516,18 +547,16 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
           nextScreenCenters.push({
             glyph: tile.glyph,
             desc: tile.desc,
-            sx: floatProj.sx,
-            sy: floatProj.sy,
+            sx: floatSx,
+            sy: floatSy,
             z: 2.0
           });
 
-          ctx.save();
           ctx.font = '500 8px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = colors.ink;
-          ctx.fillText(tile.glyph, floatProj.sx, floatProj.sy);
-          ctx.restore();
+          ctx.fillText(tile.glyph, floatSx, floatSy);
         }
 
         screenCentersRef.current = nextScreenCenters;
@@ -576,7 +605,11 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         best = { glyph: c.glyph, desc: c.desc, dist: d };
       }
     }
-    setHoveredGlyph(best ? { glyph: best.glyph, desc: best.desc } : null);
+    const nextName = best ? best.glyph : null;
+    if (nextName !== hoveredGlyphNameRef.current) {
+      hoveredGlyphNameRef.current = nextName;
+      setHoveredGlyph(best ? { glyph: best.glyph, desc: best.desc } : null);
+    }
   };
 
   const handlePointerUp = (e: React.PointerEvent<HTMLCanvasElement>) => {
@@ -592,7 +625,12 @@ export const CyberPuzzleGlobe: React.FC<CyberPuzzleGlobeProps> = ({
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        onPointerLeave={() => setHoveredGlyph(null)}
+        onPointerLeave={() => {
+          if (hoveredGlyphNameRef.current !== null) {
+            hoveredGlyphNameRef.current = null;
+            setHoveredGlyph(null);
+          }
+        }}
         aria-label="Interactive 3D puzzle globe showing everyday business pieces like payroll, databases, routing, and robotics fitting together as free open-source building blocks"
         role="img"
         className="cursor-grab rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] active:cursor-grabbing touch-none"

@@ -32,63 +32,65 @@ export const Sp500AtlasTable: React.FC<Sp500AtlasTableProps> = ({
   const [lens, setLens] = useState<ViewLens>('ALL_RANKED');
   const [visibleCount, setVisibleCount] = useState(35);
 
-  const globalRankMap = useMemo(() => {
+  const indexedRows = useMemo(() => {
     const ranked = sortEntriesByUnlockScore(entries, boostsByTicker);
-    const map: Record<string, number> = {};
-    ranked.forEach((item, idx) => {
-      map[item.ticker] = idx + 1;
+    return ranked.map((entry, idx) => {
+      const bonus = boostsByTicker[entry.ticker] || 0;
+      const pieces = computeCompanyPieces(entry, bonus);
+      return {
+        entry,
+        bonus,
+        pieces,
+        openRank: idx + 1,
+        searchBlob: `${entry.ticker}\t${entry.legalName}\t${entry.subIndustry}\t${entry.sector}\t${pieces.barrierHeadline}`.toLowerCase()
+      };
     });
-    return map;
   }, [entries, boostsByTicker]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return entries
-      .filter((e) => {
-        if (selectedSector !== 'ALL' && e.sector !== selectedSector) return false;
-        const p = computeCompanyPieces(e, boostsByTicker[e.ticker] || 0);
-        if (lens === 'PAPER_MOATS' && !p.isPaperMoat) return false;
-        if (lens === 'IP_TRAPS' && !p.isIpTrap) return false;
-        if (lens === 'LOCAL_CREW' && p.barrierType !== 'EXPIRED_PATENTS_LOCAL_FLEET') return false;
-        if (lens === 'BLUEPRINTS' && !e.flagship) return false;
-        if (!q) return true;
-        return (
-          e.ticker.toLowerCase().includes(q) ||
-          e.legalName.toLowerCase().includes(q) ||
-          e.subIndustry.toLowerCase().includes(q) ||
-          e.sector.toLowerCase().includes(q) ||
-          p.barrierHeadline.toLowerCase().includes(q)
-        );
-      })
-      .sort((a, b) => {
-        const dir = sortAsc ? 1 : -1;
-        const pa = computeCompanyPieces(a, boostsByTicker[a.ticker] || 0);
-        const pb = computeCompanyPieces(b, boostsByTicker[b.ticker] || 0);
+    const subset = indexedRows.filter(({ entry, pieces, searchBlob }) => {
+      if (selectedSector !== 'ALL' && entry.sector !== selectedSector) return false;
+      if (lens === 'PAPER_MOATS' && !pieces.isPaperMoat) return false;
+      if (lens === 'IP_TRAPS' && !pieces.isIpTrap) return false;
+      if (lens === 'LOCAL_CREW' && pieces.barrierType !== 'EXPIRED_PATENTS_LOCAL_FLEET') return false;
+      if (lens === 'BLUEPRINTS' && !entry.flagship) return false;
+      if (!q) return true;
+      return searchBlob.includes(q);
+    });
 
-        if (sortField === 'trueUnlock') {
-          if (pa.trueUnlockScore !== pb.trueUnlockScore) {
-            return (pa.trueUnlockScore - pb.trueUnlockScore) * dir;
-          }
-          if (pa.stickinessScore !== pb.stickinessScore) {
-            return (pb.stickinessScore - pa.stickinessScore) * dir;
-          }
-          return b.marketCapBillions - a.marketCapBillions;
+    if (sortField === 'trueUnlock' && !sortAsc) {
+      return subset;
+    }
+
+    const dir = sortAsc ? 1 : -1;
+    return subset.sort((ra, rb) => {
+      const pa = ra.pieces;
+      const pb = rb.pieces;
+      if (sortField === 'trueUnlock') {
+        if (pa.trueUnlockScore !== pb.trueUnlockScore) {
+          return (pa.trueUnlockScore - pb.trueUnlockScore) * dir;
         }
-        if (sortField === 'stickiness') {
-          if (pa.stickinessScore !== pb.stickinessScore) {
-            return (pa.stickinessScore - pb.stickinessScore) * dir;
-          }
-          return pb.alreadyOpenPct - pa.alreadyOpenPct;
+        if (pa.stickinessScore !== pb.stickinessScore) {
+          return (pb.stickinessScore - pa.stickinessScore) * dir;
         }
-        if (sortField === 'alreadyOpen') {
-          if (pa.alreadyOpenPct !== pb.alreadyOpenPct) {
-            return (pa.alreadyOpenPct - pb.alreadyOpenPct) * dir;
-          }
-          return pb.trueUnlockScore - pa.trueUnlockScore;
+        return rb.entry.marketCapBillions - ra.entry.marketCapBillions;
+      }
+      if (sortField === 'stickiness') {
+        if (pa.stickinessScore !== pb.stickinessScore) {
+          return (pa.stickinessScore - pb.stickinessScore) * dir;
         }
-        return (a.estimatedAnnualRentBillions - b.estimatedAnnualRentBillions) * dir;
-      });
-  }, [entries, searchQuery, selectedSector, lens, sortField, sortAsc, boostsByTicker]);
+        return pb.alreadyOpenPct - pa.alreadyOpenPct;
+      }
+      if (sortField === 'alreadyOpen') {
+        if (pa.alreadyOpenPct !== pb.alreadyOpenPct) {
+          return (pa.alreadyOpenPct - pb.alreadyOpenPct) * dir;
+        }
+        return pb.trueUnlockScore - pa.trueUnlockScore;
+      }
+      return (ra.entry.estimatedAnnualRentBillions - rb.entry.estimatedAnnualRentBillions) * dir;
+    });
+  }, [indexedRows, searchQuery, selectedSector, lens, sortField, sortAsc]);
 
   const toggleSort = (field: SortField) => {
     if (sortField === field) {
@@ -263,10 +265,7 @@ export const Sp500AtlasTable: React.FC<Sp500AtlasTableProps> = ({
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--line-divider)]">
-            {filtered.slice(0, visibleCount).map((row) => {
-              const bonus = boostsByTicker[row.ticker] || 0;
-              const pieces = computeCompanyPieces(row, bonus);
-              const openRank = globalRankMap[row.ticker] || 999;
+            {filtered.slice(0, visibleCount).map(({ entry: row, bonus, pieces, openRank }) => {
               const barrierMeta = BARRIER_TYPE_LABELS[pieces.barrierType];
 
               return (

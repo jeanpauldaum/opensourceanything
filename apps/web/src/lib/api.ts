@@ -195,8 +195,7 @@ export async function fetchSp500Index(): Promise<{ entries: SP500IndexEntry[]; l
   } catch {
     void 0;
   }
-  const fallback = await fetch('/ledger/index/sp500.json');
-  return { entries: (await fallback.json()) as SP500IndexEntry[], liveMode: false };
+  return { entries: [], liveMode: false };
 }
 
 export async function fetchTelemetry(): Promise<NetworkTelemetry> {

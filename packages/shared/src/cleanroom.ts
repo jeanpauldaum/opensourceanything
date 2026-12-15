@@ -72,28 +72,64 @@ export interface CleanRoomValidationResult {
   violations: string[];
 }
 
-function matchesDomainList(rawUrl: string, allowedList: readonly string[]): boolean {
-  try {
-    const parsed = new URL(rawUrl);
-    if (parsed.protocol !== 'https:') {
-      return false;
-    }
-    const host = parsed.hostname.toLowerCase();
-    return allowedList.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
-  } catch {
-    return false;
+const RESEARCH_DOMAIN_SET = new Set<string>(ALLOWLISTED_RESEARCH_DOMAINS);
+const QUEST_DOMAIN_SET = new Set<string>([
+  ...ALLOWLISTED_RESEARCH_DOMAINS,
+  ...ALLOWLISTED_OPEN_FORGE_DOMAINS
+]);
+
+function extractHttpsHost(rawUrl: string): string | null {
+  if (rawUrl.length < 10 || rawUrl.slice(0, 8).toLowerCase() !== 'https://') {
+    return null;
   }
+  const rest = rawUrl.slice(8);
+  let end = rest.length;
+  for (let i = 0; i < rest.length; i++) {
+    const code = rest.charCodeAt(i);
+    if (code === 47 || code === 63 || code === 35 || code === 58) {
+      if (code === 58) {
+        try {
+          const parsed = new URL(rawUrl);
+          return parsed.protocol === 'https:' ? parsed.hostname.toLowerCase() : null;
+        } catch {
+          return null;
+        }
+      }
+      end = i;
+      break;
+    }
+    if (code === 64 || code <= 32) {
+      try {
+        const parsed = new URL(rawUrl);
+        return parsed.protocol === 'https:' ? parsed.hostname.toLowerCase() : null;
+      } catch {
+        return null;
+      }
+    }
+  }
+  if (end === 0) return null;
+  return rest.slice(0, end).toLowerCase();
+}
+
+function hostInDomainSet(rawUrl: string, domainSet: ReadonlySet<string>): boolean {
+  const host = extractHttpsHost(rawUrl);
+  if (!host) return false;
+  if (domainSet.has(host)) return true;
+  let dot = host.indexOf('.');
+  while (dot !== -1) {
+    const parent = host.slice(dot + 1);
+    if (domainSet.has(parent)) return true;
+    dot = host.indexOf('.', dot + 1);
+  }
+  return false;
 }
 
 export function isAllowlistedResearchUrl(rawUrl: string): boolean {
-  return matchesDomainList(rawUrl, ALLOWLISTED_RESEARCH_DOMAINS);
+  return hostInDomainSet(rawUrl, RESEARCH_DOMAIN_SET);
 }
 
 export function isAllowlistedQuestReferenceUrl(rawUrl: string): boolean {
-  return (
-    matchesDomainList(rawUrl, ALLOWLISTED_RESEARCH_DOMAINS) ||
-    matchesDomainList(rawUrl, ALLOWLISTED_OPEN_FORGE_DOMAINS)
-  );
+  return hostInDomainSet(rawUrl, QUEST_DOMAIN_SET);
 }
 
 const URL_REGEX = /https?:\/\/[^\s)"'<>]+/gi;
@@ -103,7 +139,8 @@ export function validateCleanRoomCitations(urls: string[]): CleanRoomValidationR
   if (urls.length === 0) {
     violations.push('At least one allowlisted public government or open-standard citation URL is required.');
   }
-  for (const url of urls) {
+  for (let i = 0; i < urls.length; i++) {
+    const url = urls[i];
     if (!isAllowlistedResearchUrl(url)) {
       violations.push(`Disallowed non-public/ToS-risk citation origin: ${url}`);
     }
@@ -118,48 +155,98 @@ function escapeRegExp(str: string): string {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const DEFAULT_BRAND_PATTERN = [...DEFAULT_FORBIDDEN_BRAND_TOKENS]
+  .sort((a, b) => b.length - a.length)
+  .map(escapeRegExp)
+  .join('|');
+
+const DEFAULT_BRAND_REGEX = new RegExp(
+  `(?<![a-z0-9_])(?:${DEFAULT_BRAND_PATTERN})(?![a-z0-9_])`,
+  'gi'
+);
+
+const EXTRA_TOKEN_REGEX_CACHE = new Map<string, RegExp>();
+const SINGLE_TICKER_REGEX_CACHE = new Map<string, RegExp>();
+
+function getExtraTokenRegex(lowerToken: string): RegExp {
+  let cached = EXTRA_TOKEN_REGEX_CACHE.get(lowerToken);
+  if (!cached) {
+    if (EXTRA_TOKEN_REGEX_CACHE.size >= 1024) {
+      EXTRA_TOKEN_REGEX_CACHE.clear();
+    }
+    cached = new RegExp(`(?<![a-z0-9_])${escapeRegExp(lowerToken)}(?![a-z0-9_])`, 'i');
+    EXTRA_TOKEN_REGEX_CACHE.set(lowerToken, cached);
+  }
+  return cached;
+}
+
+function getSingleTickerRegex(upperChar: string): RegExp {
+  let cached = SINGLE_TICKER_REGEX_CACHE.get(upperChar);
+  if (!cached) {
+    cached = new RegExp(
+      `(?:\\$${upperChar}(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])ticker\\s+${upperChar}(?![A-Za-z0-9_]))`
+    );
+    SINGLE_TICKER_REGEX_CACHE.set(upperChar, cached);
+  }
+  return cached;
+}
+
 export function validateVendorBlindArtifact(
   text: string,
   extraForbiddenTokens: string[] = [],
   allowOpenForges = false
 ): CleanRoomValidationResult {
   const violations: string[] = [];
+  let seenTokens: Set<string> | null = null;
 
-  const normalizedExtras = extraForbiddenTokens
-    .map((t) => t.trim())
-    .filter((t) => t.length >= 2);
-
-  const allForbidden = [
-    ...DEFAULT_FORBIDDEN_BRAND_TOKENS,
-    ...normalizedExtras.map((t) => t.toLowerCase())
-  ];
-
-  for (const token of allForbidden) {
-    if (!token || token.length < 2) continue;
-    const wordBoundaryRegex = new RegExp(`(?<![a-z0-9_])${escapeRegExp(token)}(?![a-z0-9_])`, 'i');
-    if (wordBoundaryRegex.test(text)) {
-      violations.push(`Brand or proprietary schema token detected in clean-room artifact: "${token}"`);
+  DEFAULT_BRAND_REGEX.lastIndex = 0;
+  let match = DEFAULT_BRAND_REGEX.exec(text);
+  while (match !== null) {
+    const matchedLower = match[0].toLowerCase();
+    if (!seenTokens) seenTokens = new Set<string>();
+    if (!seenTokens.has(matchedLower)) {
+      seenTokens.add(matchedLower);
+      violations.push(
+        `Brand or proprietary schema token detected in clean-room artifact: "${matchedLower}"`
+      );
     }
+    match = DEFAULT_BRAND_REGEX.exec(text);
   }
 
-  for (const rawExtra of extraForbiddenTokens) {
-    const trimmed = rawExtra.trim();
-    if (trimmed.length === 1 && /^[A-Z]$/.test(trimmed)) {
-      const singleTickerRegex = new RegExp(`(?:\\$${trimmed}(?![A-Za-z0-9_])|(?<![A-Za-z0-9_])ticker\\s+${trimmed}(?![A-Za-z0-9_]))`);
-      if (singleTickerRegex.test(text)) {
-        violations.push(`Single-letter stock ticker detected in clean-room artifact: "${trimmed}"`);
+  for (let i = 0; i < extraForbiddenTokens.length; i++) {
+    const trimmed = extraForbiddenTokens[i].trim();
+    if (trimmed.length >= 2) {
+      const lower = trimmed.toLowerCase();
+      if (seenTokens?.has(lower)) continue;
+      if (getExtraTokenRegex(lower).test(text)) {
+        if (!seenTokens) seenTokens = new Set<string>();
+        seenTokens.add(lower);
+        violations.push(
+          `Brand or proprietary schema token detected in clean-room artifact: "${lower}"`
+        );
+      }
+    } else if (trimmed.length === 1) {
+      const code = trimmed.charCodeAt(0);
+      if (code >= 65 && code <= 90 && getSingleTickerRegex(trimmed).test(text)) {
+        violations.push(
+          `Single-letter stock ticker detected in clean-room artifact: "${trimmed}"`
+        );
       }
     }
   }
 
-  const embeddedUrls = text.match(URL_REGEX) ?? [];
-  for (const url of embeddedUrls) {
-    const cleaned = url.replace(/[.,;]+$/, '');
-    const allowed = allowOpenForges
-      ? isAllowlistedQuestReferenceUrl(cleaned)
-      : isAllowlistedResearchUrl(cleaned);
-    if (!allowed) {
-      violations.push(`Embedded URL outside clean-room allowlist: ${cleaned}`);
+  if (text.includes('http://') || text.includes('https://') || text.includes('HTTP')) {
+    URL_REGEX.lastIndex = 0;
+    let urlMatch = URL_REGEX.exec(text);
+    while (urlMatch !== null) {
+      const cleaned = urlMatch[0].replace(/[.,;]+$/, '');
+      const allowed = allowOpenForges
+        ? isAllowlistedQuestReferenceUrl(cleaned)
+        : isAllowlistedResearchUrl(cleaned);
+      if (!allowed) {
+        violations.push(`Embedded URL outside clean-room allowlist: ${cleaned}`);
+      }
+      urlMatch = URL_REGEX.exec(text);
     }
   }
 
@@ -182,22 +269,42 @@ export interface QuestDraftValidationOutcome {
   violations: string[];
 }
 
+const LEGAL_SUFFIX_REGEX =
+  /,?\s*(?:Inc\.?|Corp\.?|Corporation|Company|plc|S\.A\.|N\.V\.|Holdings|Group)\.?$/i;
+const LEGAL_CORE_CACHE = new Map<string, string>();
+
+function getLegalCore(legalName: string): string {
+  let cached = LEGAL_CORE_CACHE.get(legalName);
+  if (cached === undefined) {
+    if (LEGAL_CORE_CACHE.size >= 1024) LEGAL_CORE_CACHE.clear();
+    cached = legalName.replace(LEGAL_SUFFIX_REGEX, '').trim();
+    LEGAL_CORE_CACHE.set(legalName, cached);
+  }
+  return cached;
+}
+
 export function validateQuestSubmissionInput(
   input: QuestDraftValidationInput
 ): QuestDraftValidationOutcome {
   const ref = input.referenceUri.trim();
   const summary = input.brandFreeSummary.trim();
-  const combined = `${ref} ${summary}`.trim();
+  const totalLen = ref.length + (ref.length > 0 && summary.length > 0 ? 1 : 0) + summary.length;
 
-  if (combined.length < 12) {
+  if (totalLen < 12) {
     return {
       ok: false,
-      reason: 'Add a public repo URL, expired USPTO patent number, or parts specification (at least 12 characters).',
+      reason:
+        'Add a public repo URL, expired USPTO patent number, or parts specification (at least 12 characters).',
       violations: ['Input shorter than 12 characters']
     };
   }
 
-  if (/^https?:\/\//i.test(ref) && !isAllowlistedQuestReferenceUrl(ref)) {
+  if (
+    (ref.startsWith('http://') ||
+      ref.startsWith('https://') ||
+      /^https?:\/\//i.test(ref)) &&
+    !isAllowlistedQuestReferenceUrl(ref)
+  ) {
     return {
       ok: false,
       reason: `Blocked non-allowlisted domain in "${ref}". Use public GitHub/GitLab/Codeberg, SEC, IRS, ISO, ROS2, or USPTO/Google Patents URLs only.`,
@@ -205,24 +312,19 @@ export function validateQuestSubmissionInput(
     };
   }
 
-  const legalCore = input.targetLegalName
-    ? input.targetLegalName
-        .replace(/,?\s*(Inc\.?|Corp\.?|Corporation|Company|plc|S\.A\.|N\.V\.|Holdings|Group)\.?$/gi, '')
-        .trim()
-    : '';
+  const legalCore = input.targetLegalName ? getLegalCore(input.targetLegalName) : '';
+  const extraTokens =
+    legalCore.length >= 3 ? [input.targetTicker, legalCore] : [input.targetTicker];
 
-  const extraTokens = [
-    input.targetTicker,
-    ...(legalCore.length >= 3 ? [legalCore] : [])
-  ];
-
-  const refScan = validateVendorBlindArtifact(ref, extraTokens, true);
-  if (!refScan.valid) {
-    return {
-      ok: false,
-      reason: refScan.violations[0],
-      violations: refScan.violations
-    };
+  if (ref.length > 0) {
+    const refScan = validateVendorBlindArtifact(ref, extraTokens, true);
+    if (!refScan.valid) {
+      return {
+        ok: false,
+        reason: refScan.violations[0],
+        violations: refScan.violations
+      };
+    }
   }
 
   if (summary.length > 0) {

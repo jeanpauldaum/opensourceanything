@@ -26,7 +26,8 @@ import { hashSubnet, verifySignedSubmission } from '@osa/shared/crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../../..');
-const LEDGER_DIR = path.join(REPO_ROOT, 'ledger');
+const LEDGER_DIR = process.env.OSA_LEDGER_DIR || path.join(REPO_ROOT, 'ledger');
+const SKIP_GIT_COMMIT = process.env.OSA_SKIP_GIT === '1';
 const WEB_DIST_DIR = path.join(REPO_ROOT, 'apps', 'web', 'dist');
 const DB_PATH = process.env.OSA_DB_PATH || path.join(REPO_ROOT, 'coordinator.sqlite');
 const PORT = Number(process.env.PORT || 8787);
@@ -139,22 +140,29 @@ if (fs.existsSync(seedTasksPath)) {
       verification_tier, verifier_count, required_quorum
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
-  for (const t of seedTasks) {
-    insertTask.run(
-      t.taskId,
-      t.room,
-      t.ticker ?? null,
-      t.cik ?? null,
-      t.primitiveSlug ?? null,
-      t.title,
-      t.promptSpec,
-      JSON.stringify(t.allowlistedUrls),
-      t.estimatedTokens,
-      t.rewardGpuMinutes,
-      t.verificationTier,
-      t.verifierCount,
-      t.requiredQuorum
-    );
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const t of seedTasks) {
+      insertTask.run(
+        t.taskId,
+        t.room,
+        t.ticker ?? null,
+        t.cik ?? null,
+        t.primitiveSlug ?? null,
+        t.title,
+        t.promptSpec,
+        JSON.stringify(t.allowlistedUrls),
+        t.estimatedTokens,
+        t.rewardGpuMinutes,
+        t.verificationTier,
+        t.verifierCount,
+        t.requiredQuorum
+      );
+    }
+    db.exec('COMMIT');
+  } catch (e) {
+    db.exec('ROLLBACK');
+    throw e;
   }
 }
 
@@ -262,22 +270,123 @@ if (existingSubmissionCount === 0) {
   db.prepare(`INSERT OR IGNORE INTO meta_counters (key, val) VALUES ('git_commits', 5)`).run();
 }
 
+const STATIC_TOTAL_MCAP_T = Number(
+  (sp500List.reduce((s, c) => s + c.marketCapBillions, 0) / 1000).toFixed(2)
+);
+const STATIC_TOTAL_RENT_T = Number(
+  (sp500List.reduce((s, c) => s + c.estimatedAnnualRentBillions, 0) / 1000).toFixed(2)
+);
+
+let sp500JsonBuffer: Buffer = Buffer.from(JSON.stringify(sp500List), 'utf8');
+let primitivesJsonBuffer: Buffer = Buffer.from(
+  JSON.stringify(Array.from(primitivesMap.values())),
+  'utf8'
+);
+let telemetryCache: { data: NetworkTelemetry; json: string; buf: Buffer } | null = null;
+let questsCache: { list: PersistedQuestSubmission[]; json: string; buf: Buffer } | null = null;
+const synthesizedCompanyBufferCache = new Map<string, Buffer>();
+
+function invalidateSp500Cache() {
+  sp500JsonBuffer = Buffer.from(JSON.stringify(sp500List), 'utf8');
+}
+
+function invalidateTelemetryCache() {
+  telemetryCache = null;
+}
+
+function invalidateQuestsCache() {
+  questsCache = null;
+}
+
+const stmtGetGitCommits = db.prepare(`SELECT val FROM meta_counters WHERE key = 'git_commits'`);
+const stmtIncGitCommits = db.prepare(`UPDATE meta_counters SET val = val + 1 WHERE key = 'git_commits'`);
+const stmtGetTaskById = db.prepare(`SELECT * FROM tasks WHERE task_id = ?`);
+const stmtInsertDynamicTask = db.prepare(`
+  INSERT INTO tasks (
+    task_id, room, ticker, cik, primitive_slug, title, prompt_spec,
+    allowlisted_urls_json, estimated_tokens, reward_gpu_minutes,
+    verification_tier, verifier_count, required_quorum
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+`);
+const stmtTelemetryAgg = db.prepare(`
+  SELECT compute_class,
+         SUM(tokens_processed) as total_tokens,
+         SUM(gpu_seconds) as total_gpu_sec,
+         COUNT(DISTINCT node_id) as node_count
+  FROM submissions
+  GROUP BY compute_class
+`);
+const stmtTelemetryContribs = db.prepare(`
+  SELECT node_id,
+         MAX(handle) as handle,
+         MAX(compute_class) as compute_class,
+         MAX(model_name) as primary_model,
+         COUNT(*) as tasks_verified,
+         SUM(tokens_processed) as tokens_donated,
+         SUM(gpu_seconds) as gpu_sec,
+         MAX(created_at) as last_seen
+  FROM submissions
+  GROUP BY node_id
+  ORDER BY tokens_donated DESC
+  LIMIT 20
+`);
+const stmtTelemetryTiers = db.prepare(
+  `SELECT verification_tier, COUNT(*) as cnt FROM tasks GROUP BY verification_tier`
+);
+const stmtTelemetryRecent = db.prepare(`
+  SELECT s.attestation_id, s.created_at, s.handle, s.compute_class, s.model_name,
+         s.artifact_summary, s.task_id, COALESCE(t.verification_tier, 'QUORUM_VERIFIED') as tier,
+         COALESCE(t.ticker, t.primitive_slug, s.task_id) as target
+  FROM submissions s
+  LEFT JOIN tasks t ON t.task_id = s.task_id
+  ORDER BY s.created_at DESC
+  LIMIT 12
+`);
+const stmtListQuests = db.prepare(`SELECT * FROM quest_submissions ORDER BY created_at DESC`);
+const stmtUpsertQuest = db.prepare(`
+  INSERT INTO quest_submissions (
+    submission_id, quest_id, ticker, company_name, track, title,
+    contributor_handle, reference_uri, brand_free_summary,
+    boost_pct, status, created_at
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT(quest_id) DO UPDATE SET
+    contributor_handle = excluded.contributor_handle,
+    reference_uri = excluded.reference_uri,
+    brand_free_summary = excluded.brand_free_summary,
+    boost_pct = excluded.boost_pct,
+    created_at = excluded.created_at
+`);
+const stmtDeleteQuest = db.prepare(
+  `DELETE FROM quest_submissions WHERE quest_id = ? OR submission_id = ?`
+);
+const stmtListIntakes = db.prepare(
+  `SELECT * FROM commercial_intakes ORDER BY created_at DESC LIMIT 50`
+);
+const stmtInsertIntake = db.prepare(`
+  INSERT INTO commercial_intakes (
+    intake_id, kind, ticker, quest_id, contact, organization_size,
+    pledge_or_budget_usd, notes, created_at
+  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+`);
+
 function getGitCommitCount(): number {
-  const row = db.prepare(`SELECT val FROM meta_counters WHERE key = 'git_commits'`).get() as { val: number } | undefined;
+  const row = stmtGetGitCommits.get() as { val: number } | undefined;
   return row?.val ?? 5;
 }
 
 function recordCanonicalGitCommit(message: string): boolean {
+  if (SKIP_GIT_COMMIT) return false;
   try {
     execFileSync('git', ['add', 'ledger/'], { cwd: REPO_ROOT, stdio: 'ignore' });
     const status = execFileSync('git', ['status', '--porcelain', 'ledger/'], { cwd: REPO_ROOT }).toString().trim();
     if (status.length > 0) {
       execFileSync('git', ['commit', '-m', message], { cwd: REPO_ROOT, stdio: 'ignore' });
-      db.prepare(`UPDATE meta_counters SET val = val + 1 WHERE key = 'git_commits'`).run();
+      stmtIncGitCommits.run();
+      invalidateTelemetryCache();
       return true;
     }
   } catch {
-    // Non-fatal if git lock is busy
+    void 0;
   }
   return false;
 }
@@ -288,7 +397,7 @@ function ensureDynamicTaskForTicker(tickerRaw: string): ComputeTask | null {
   if (!entry) return null;
 
   const taskId = `task-edgar-${ticker.toLowerCase().replace('.', '-')}`;
-  const existing = db.prepare(`SELECT * FROM tasks WHERE task_id = ?`).get(taskId) as Record<string, unknown> | undefined;
+  const existing = stmtGetTaskById.get(taskId) as Record<string, unknown> | undefined;
   if (existing) {
     return rowToTask(existing);
   }
@@ -312,13 +421,7 @@ function ensureDynamicTaskForTicker(tickerRaw: string): ComputeTask | null {
     requiredQuorum: 2
   };
 
-  db.prepare(`
-    INSERT INTO tasks (
-      task_id, room, ticker, cik, primitive_slug, title, prompt_spec,
-      allowlisted_urls_json, estimated_tokens, reward_gpu_minutes,
-      verification_tier, verifier_count, required_quorum
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
+  stmtInsertDynamicTask.run(
     newTask.taskId,
     newTask.room,
     newTask.ticker ?? null,
@@ -333,6 +436,7 @@ function ensureDynamicTaskForTicker(tickerRaw: string): ComputeTask | null {
     0,
     2
   );
+  invalidateTelemetryCache();
 
   return newTask;
 }
@@ -494,17 +598,15 @@ function synthesizeCompanyTearDown(entry: SP500IndexEntry): CompanyTearDown {
   };
 }
 
-function computeTelemetry(): NetworkTelemetry {
-  const aggRows = db
-    .prepare(`
-      SELECT compute_class,
-             SUM(tokens_processed) as total_tokens,
-             SUM(gpu_seconds) as total_gpu_sec,
-             COUNT(DISTINCT node_id) as node_count
-      FROM submissions
-      GROUP BY compute_class
-    `)
-    .all() as { compute_class: string; total_tokens: number; total_gpu_sec: number; node_count: number }[];
+function getTelemetryCached(): { data: NetworkTelemetry; json: string; buf: Buffer } {
+  if (telemetryCache) return telemetryCache;
+
+  const aggRows = stmtTelemetryAgg.all() as {
+    compute_class: string;
+    total_tokens: number;
+    total_gpu_sec: number;
+    node_count: number;
+  }[];
 
   let localTokens = 0;
   let localGpuSec = 0;
@@ -525,26 +627,8 @@ function computeTelemetry(): NetworkTelemetry {
     }
   }
 
-  const contribRows = db
-    .prepare(`
-      SELECT node_id,
-             MAX(handle) as handle,
-             MAX(compute_class) as compute_class,
-             MAX(model_name) as primary_model,
-             COUNT(*) as tasks_verified,
-             SUM(tokens_processed) as tokens_donated,
-             SUM(gpu_seconds) as gpu_sec,
-             MAX(created_at) as last_seen
-      FROM submissions
-      GROUP BY node_id
-      ORDER BY tokens_donated DESC
-      LIMIT 20
-    `)
-    .all() as Record<string, unknown>[];
-
-  const tierCounts = db
-    .prepare(`SELECT verification_tier, COUNT(*) as cnt FROM tasks GROUP BY verification_tier`)
-    .all() as { verification_tier: string; cnt: number }[];
+  const contribRows = stmtTelemetryContribs.all() as Record<string, unknown>[];
+  const tierCounts = stmtTelemetryTiers.all() as { verification_tier: string; cnt: number }[];
 
   let quorumVerified = primitivesMap.size + companiesMap.size;
   let provisional = 0;
@@ -553,22 +637,9 @@ function computeTelemetry(): NetworkTelemetry {
     if (t.verification_tier === 'PROVISIONAL') provisional += Number(t.cnt);
   }
 
-  const recentSubRows = db
-    .prepare(`
-      SELECT s.attestation_id, s.created_at, s.handle, s.compute_class, s.model_name,
-             s.artifact_summary, s.task_id, COALESCE(t.verification_tier, 'QUORUM_VERIFIED') as tier,
-             COALESCE(t.ticker, t.primitive_slug, s.task_id) as target
-      FROM submissions s
-      LEFT JOIN tasks t ON t.task_id = s.task_id
-      ORDER BY s.created_at DESC
-      LIMIT 12
-    `)
-    .all() as Record<string, unknown>[];
+  const recentSubRows = stmtTelemetryRecent.all() as Record<string, unknown>[];
 
-  const totalMcapT = Number((sp500List.reduce((s, c) => s + c.marketCapBillions, 0) / 1000).toFixed(2));
-  const totalRentT = Number((sp500List.reduce((s, c) => s + c.estimatedAnnualRentBillions, 0) / 1000).toFixed(2));
-
-  return {
+  const data: NetworkTelemetry = {
     localOpenWeightGpuHours: Number((localGpuSec / 3600).toFixed(2)),
     localOpenWeightTokens: localTokens,
     localActiveNodes: localNodes,
@@ -578,8 +649,8 @@ function computeTelemetry(): NetworkTelemetry {
     quorumVerifiedArtifacts: quorumVerified,
     provisionalArtifacts: provisional,
     gitCommitsRecorded: getGitCommitCount(),
-    sp500MarketCapAnalyzedTrillions: totalMcapT,
-    sp500RentExposedTrillions: totalRentT,
+    sp500MarketCapAnalyzedTrillions: STATIC_TOTAL_MCAP_T,
+    sp500RentExposedTrillions: STATIC_TOTAL_RENT_T,
     contributors: contribRows.map((r) => ({
       nodeId: String(r.node_id),
       handle: String(r.handle),
@@ -601,24 +672,27 @@ function computeTelemetry(): NetworkTelemetry {
       tier: String(r.tier) as VerificationTier
     }))
   };
+
+  const json = JSON.stringify(data);
+  telemetryCache = { data, json, buf: Buffer.from(json, 'utf8') };
+  return telemetryCache;
 }
 
-// SSE connected clients
 const sseClients = new Set<http.ServerResponse>();
 
 function broadcastTelemetry() {
+  invalidateTelemetryCache();
   if (sseClients.size === 0) return;
-  const data = JSON.stringify(computeTelemetry());
+  const { json } = getTelemetryCached();
   for (const res of sseClients) {
-    res.write(`event: telemetry\ndata: ${data}\n\n`);
+    res.write(`event: telemetry\ndata: ${json}\n\n`);
   }
 }
 
-function listPersistedQuests(): PersistedQuestSubmission[] {
-  const rows = db
-    .prepare(`SELECT * FROM quest_submissions ORDER BY created_at DESC`)
-    .all() as Record<string, unknown>[];
-  return rows.map((r) => ({
+function getQuestsCached(): { list: PersistedQuestSubmission[]; json: string; buf: Buffer } {
+  if (questsCache) return questsCache;
+  const rows = stmtListQuests.all() as Record<string, unknown>[];
+  const list: PersistedQuestSubmission[] = rows.map((r) => ({
     submissionId: String(r.submission_id),
     questId: String(r.quest_id),
     ticker: String(r.ticker),
@@ -632,23 +706,37 @@ function listPersistedQuests(): PersistedQuestSubmission[] {
     status: String(r.status) as PersistedQuestSubmission['status'],
     createdAt: String(r.created_at)
   }));
+  const json = JSON.stringify(list);
+  questsCache = { list, json, buf: Buffer.from(json, 'utf8') };
+  return questsCache;
 }
 
 function broadcastQuests() {
-  const data = JSON.stringify(listPersistedQuests());
+  invalidateQuestsCache();
+  if (sseClients.size === 0) return;
+  const { json } = getQuestsCached();
   for (const res of sseClients) {
-    res.write(`event: quests\ndata: ${data}\n\n`);
+    res.write(`event: quests\ndata: ${json}\n\n`);
   }
 }
 
-function sendJson(res: http.ServerResponse, status: number, body: unknown) {
+const JSON_HEADERS = {
+  'Content-Type': 'application/json; charset=utf-8',
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, X-OSA-Subnet-Slot'
+};
+
+function sendJsonBuffer(res: http.ServerResponse, status: number, buf: Buffer) {
   res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-OSA-Subnet-Slot'
+    ...JSON_HEADERS,
+    'Content-Length': buf.byteLength
   });
-  res.end(JSON.stringify(body));
+  res.end(buf);
+}
+
+function sendJson(res: http.ServerResponse, status: number, body: unknown) {
+  sendJsonBuffer(res, status, Buffer.from(JSON.stringify(body), 'utf8'));
 }
 
 async function readJsonBody<T>(req: http.IncomingMessage): Promise<T> {
@@ -690,7 +778,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/telemetry' && req.method === 'GET') {
-      sendJson(res, 200, computeTelemetry());
+      sendJsonBuffer(res, 200, getTelemetryCached().buf);
       return;
     }
 
@@ -701,15 +789,15 @@ const server = http.createServer(async (req, res) => {
         Connection: 'keep-alive',
         'Access-Control-Allow-Origin': '*'
       });
-      res.write(`event: telemetry\ndata: ${JSON.stringify(computeTelemetry())}\n\n`);
-      res.write(`event: quests\ndata: ${JSON.stringify(listPersistedQuests())}\n\n`);
+      res.write(`event: telemetry\ndata: ${getTelemetryCached().json}\n\n`);
+      res.write(`event: quests\ndata: ${getQuestsCached().json}\n\n`);
       sseClients.add(res);
       req.on('close', () => sseClients.delete(res));
       return;
     }
 
     if (pathname === '/api/quests' && req.method === 'GET') {
-      sendJson(res, 200, listPersistedQuests());
+      sendJsonBuffer(res, 200, getQuestsCached().buf);
       return;
     }
 
@@ -752,19 +840,7 @@ const server = http.createServer(async (req, res) => {
       const createdAt = new Date().toISOString();
       const handle = (body.contributorHandle || '@edge-builder').trim() || '@edge-builder';
 
-      db.prepare(`
-        INSERT INTO quest_submissions (
-          submission_id, quest_id, ticker, company_name, track, title,
-          contributor_handle, reference_uri, brand_free_summary,
-          boost_pct, status, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(quest_id) DO UPDATE SET
-          contributor_handle = excluded.contributor_handle,
-          reference_uri = excluded.reference_uri,
-          brand_free_summary = excluded.brand_free_summary,
-          boost_pct = excluded.boost_pct,
-          created_at = excluded.created_at
-      `).run(
+      stmtUpsertQuest.run(
         submissionId,
         body.questId,
         upperTicker,
@@ -779,27 +855,22 @@ const server = http.createServer(async (req, res) => {
         createdAt
       );
 
-      const saved = listPersistedQuests().find((q) => q.questId === body.questId)!;
       broadcastQuests();
+      const saved = getQuestsCached().list.find((q) => q.questId === body.questId)!;
       sendJson(res, 201, saved);
       return;
     }
 
     if (pathname.startsWith('/api/quests/') && req.method === 'DELETE') {
       const idOrQuestId = decodeURIComponent(pathname.replace('/api/quests/', ''));
-      db.prepare(`DELETE FROM quest_submissions WHERE quest_id = ? OR submission_id = ?`).run(
-        idOrQuestId,
-        idOrQuestId
-      );
+      stmtDeleteQuest.run(idOrQuestId, idOrQuestId);
       broadcastQuests();
       sendJson(res, 200, { deleted: true, questId: idOrQuestId });
       return;
     }
 
     if (pathname === '/api/intake' && req.method === 'GET') {
-      const rows = db
-        .prepare(`SELECT * FROM commercial_intakes ORDER BY created_at DESC LIMIT 50`)
-        .all() as Record<string, unknown>[];
+      const rows = stmtListIntakes.all() as Record<string, unknown>[];
       sendJson(
         res,
         200,
@@ -839,12 +910,7 @@ const server = http.createServer(async (req, res) => {
       const intakeId = `intake-${crypto.randomBytes(6).toString('hex')}`;
       const createdAt = new Date().toISOString();
 
-      db.prepare(`
-        INSERT INTO commercial_intakes (
-          intake_id, kind, ticker, quest_id, contact, organization_size,
-          pledge_or_budget_usd, notes, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `).run(
+      stmtInsertIntake.run(
         intakeId,
         body.kind,
         upperTicker,
@@ -868,23 +934,30 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/sp500' && req.method === 'GET') {
-      sendJson(res, 200, sp500List);
+      sendJsonBuffer(res, 200, sp500JsonBuffer);
       return;
     }
 
     if (pathname.startsWith('/api/companies/') && req.method === 'GET') {
       const ticker = decodeURIComponent(pathname.replace('/api/companies/', '')).toUpperCase();
+      const cachedBuf = synthesizedCompanyBufferCache.get(ticker);
+      if (cachedBuf) {
+        sendJsonBuffer(res, 200, cachedBuf);
+        return;
+      }
       const entry = sp500Map.get(ticker);
       if (!entry) {
         sendJson(res, 404, { error: `Ticker ${ticker} is not in the S&P 500 index.` });
         return;
       }
-      sendJson(res, 200, synthesizeCompanyTearDown(entry));
+      const buf = Buffer.from(JSON.stringify(synthesizeCompanyTearDown(entry)), 'utf8');
+      synthesizedCompanyBufferCache.set(ticker, buf);
+      sendJsonBuffer(res, 200, buf);
       return;
     }
 
     if (pathname === '/api/primitives' && req.method === 'GET') {
-      sendJson(res, 200, Array.from(primitivesMap.values()));
+      sendJsonBuffer(res, 200, primitivesJsonBuffer);
       return;
     }
 
@@ -1076,6 +1149,8 @@ const server = http.createServer(async (req, res) => {
         const entry = sp500Map.get(task.ticker);
         if (entry) {
           entry.verificationTier = newTier;
+          invalidateSp500Cache();
+          synthesizedCompanyBufferCache.delete(task.ticker.toUpperCase());
         }
       }
 
@@ -1085,6 +1160,10 @@ const server = http.createServer(async (req, res) => {
         if (newTier === 'QUORUM_VERIFIED') {
           prim.verificationTier = 'QUORUM_VERIFIED';
         }
+        primitivesJsonBuffer = Buffer.from(
+          JSON.stringify(Array.from(primitivesMap.values())),
+          'utf8'
+        );
         fs.writeFileSync(path.join(LEDGER_DIR, 'primitives', `${prim.slug}.json`), JSON.stringify(prim, null, 2));
       }
 

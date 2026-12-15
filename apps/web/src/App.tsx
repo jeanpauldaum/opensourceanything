@@ -209,7 +209,9 @@ export const App: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    fetchSp500Index().then(({ entries: list }) => setEntries(list));
+    fetchSp500Index().then(({ entries: list, liveMode }) => {
+      if (liveMode && list.length > 0) setEntries(list);
+    });
     fetchTelemetry().then(setTelemetry);
     fetchPersistedQuests().then(setPersistedQuests);
 

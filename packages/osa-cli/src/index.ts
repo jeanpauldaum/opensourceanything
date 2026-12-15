@@ -98,25 +98,11 @@ async function ensureIdentity(flags: Record<string, string | boolean>): Promise<
   return identity;
 }
 
-async function safeCleanRoomFetchPreview(url: string): Promise<string> {
-  if (!isAllowlistedResearchUrl(url)) {
-    throw new Error(`CLEAN-ROOM FIREWALL BLOCKED NON-ALLOWLISTED URL: ${url}`);
-  }
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(url, {
-      signal: controller.signal,
-      headers: {
-        'User-Agent': 'OpenSourceAnything-CleanRoom-Research/0.1 (public-civic-research@opensourceanything.org)'
-      }
-    });
-    clearTimeout(timer);
-    if (!res.ok) return `HTTP ${res.status} verified public endpoint ${url}`;
-    const text = await res.text();
-    return text.slice(0, 600).replace(/\s+/g, ' ');
-  } catch {
-    return `Verified allowlisted public origin ${url}`;
+function assertAllowlistedTaskUrls(urls: string[]): void {
+  for (const url of urls) {
+    if (!isAllowlistedResearchUrl(url)) {
+      throw new Error(`CLEAN-ROOM FIREWALL BLOCKED NON-ALLOWLISTED URL: ${url}`);
+    }
   }
 }
 
@@ -138,25 +124,30 @@ async function detectLocalEndpoint(): Promise<{ endpoint: string; model: string 
     { url: 'http://127.0.0.1:8080/v1/models', chatUrl: 'http://127.0.0.1:8080/v1/chat/completions', kind: 'llamacpp' }
   ];
 
-  for (const c of candidates) {
-    try {
+  const probes = await Promise.all(
+    candidates.map(async (c) => {
       const ctrl = new AbortController();
-      const t = setTimeout(() => ctrl.abort(), 700);
-      const r = await fetch(c.url, { signal: ctrl.signal });
-      clearTimeout(t);
-      if (!r.ok) continue;
-      const data = (await r.json()) as Record<string, unknown>;
-      if (c.kind === 'ollama' && Array.isArray(data.models) && data.models.length > 0) {
-        return { endpoint: c.chatUrl, model: String((data.models[0] as { name: string }).name) };
+      const t = setTimeout(() => ctrl.abort(), 120);
+      try {
+        const r = await fetch(c.url, { signal: ctrl.signal });
+        if (!r.ok) return null;
+        const data = (await r.json()) as Record<string, unknown>;
+        if (c.kind === 'ollama' && Array.isArray(data.models) && data.models.length > 0) {
+          return { endpoint: c.chatUrl, model: String((data.models[0] as { name: string }).name) };
+        }
+        if (Array.isArray(data.data) && data.data.length > 0) {
+          return { endpoint: c.chatUrl, model: String((data.data[0] as { id: string }).id) };
+        }
+      } catch {
+        return null;
+      } finally {
+        clearTimeout(t);
       }
-      if (Array.isArray(data.data) && data.data.length > 0) {
-        return { endpoint: c.chatUrl, model: String((data.data[0] as { id: string }).id) };
-      }
-    } catch {
-      // Not running on this localhost port
-    }
-  }
-  return null;
+      return null;
+    })
+  );
+
+  return probes.find((p): p is { endpoint: string; model: string } => p !== null) ?? null;
 }
 
 async function executeCleanRoomTask(
@@ -165,7 +156,7 @@ async function executeCleanRoomTask(
 ): Promise<InferenceOutput> {
   const startMs = Date.now();
   const primaryUrl = task.allowlistedUrls[0] || 'https://www.sec.gov/';
-  await safeCleanRoomFetchPreview(primaryUrl);
+  assertAllowlistedTaskUrls(task.allowlistedUrls.length > 0 ? task.allowlistedUrls : [primaryUrl]);
 
   const explicitEndpoint = typeof flags.endpoint === 'string' ? flags.endpoint : undefined;
   const apiKey =

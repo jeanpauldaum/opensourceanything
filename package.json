@@ -21,7 +21,8 @@
     "osa": "node packages/osa-cli/dist/index.js",
     "test:cleanroom": "node --test packages/shared/dist/cleanroom.test.js",
     "test:coordinator": "node --test apps/coordinator/dist/quests.test.js",
-    "test": "npm run test:cleanroom && npm run test:coordinator"
+    "test": "npm run test:cleanroom && npm run test:coordinator",
+    "bench:runtime": "node scripts/bench-runtime.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.13.4",
