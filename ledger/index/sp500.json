@@ -209,6 +209,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2750,
     "electricityCostUsd": 154,
     "isPhysicalHeavy": false,
@@ -239,6 +250,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4000,
     "electricityCostUsd": 224,
@@ -643,6 +665,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 50
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2200,
     "electricityCostUsd": 123,
     "isPhysicalHeavy": false,
@@ -766,6 +799,17 @@
       "erosionMechanism": "No exclusive content or active patents—only custom relational schemas and webhook glue that an open Postgres importer + state machine replaces.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 75
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 4200,
     "electricityCostUsd": 235,
@@ -953,6 +997,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 68
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 38,
+      "activeBountyUsd": 22100,
+      "bountyBackerCount": 25,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 8700,
     "electricityCostUsd": 487,
     "isPhysicalHeavy": false,
@@ -983,6 +1038,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 64
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23800,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 2350,
     "electricityCostUsd": 132,
@@ -1077,6 +1143,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 66
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22500,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 9300,
     "electricityCostUsd": 521,
     "isPhysicalHeavy": false,
@@ -1107,6 +1184,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3450,
     "electricityCostUsd": 193,
@@ -1232,6 +1320,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 75
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 4800,
     "electricityCostUsd": 269,
     "isPhysicalHeavy": false,
@@ -1294,6 +1393,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 49
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5050,
     "electricityCostUsd": 283,
     "isPhysicalHeavy": false,
@@ -1324,6 +1434,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 62
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 35,
+      "activeBountyUsd": 22600,
+      "bountyBackerCount": 27,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 4500,
     "electricityCostUsd": 252,
@@ -1387,6 +1508,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 38
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2400,
     "electricityCostUsd": 134,
     "isPhysicalHeavy": true,
@@ -1449,6 +1581,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 63
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2850,
     "electricityCostUsd": 160,
     "isPhysicalHeavy": false,
@@ -1510,6 +1653,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 71
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 33,
+      "activeBountyUsd": 23100,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 2850,
     "electricityCostUsd": 160,
@@ -1604,6 +1758,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 57
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4650,
     "electricityCostUsd": 260,
     "isPhysicalHeavy": false,
@@ -1648,11 +1813,11 @@
     "cik": "0000896878",
     "sector": "Information Technology",
     "subIndustry": "Application Software",
-    "globePillarId": "enterprise-saas",
+    "globePillarId": "payroll-tax-rails",
     "marketCapBillions": 178,
     "annualRevenueBillions": 16.3,
-    "operatingMarginPct": 29.1,
-    "estimatedAnnualRentBillions": 3.42,
+    "operatingMarginPct": 27.4,
+    "estimatedAnnualRentBillions": 3.4,
     "moatSplit": {
       "alreadyOpenPct": 66,
       "cleanRoomGapPct": 28,
@@ -1666,12 +1831,23 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 83
     },
-    "homeGpuHoursToReplicate": 2150,
-    "electricityCostUsd": 120,
-    "isPhysicalHeavy": true,
-    "flagship": false,
-    "verificationTier": "QUEUED",
-    "summaryThesis": "Application Software incumbent ($178B market cap). 66% replaceable by permissive open-source stacks today; 28% open clean-room software & automation blueprint gap (~2,150 local GPU hrs)."
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 26,
+      "activeBountyUsd": 24300,
+      "bountyBackerCount": 31,
+      "eligibleForFastExit": true
+    },
+    "homeGpuHoursToReplicate": 2900,
+    "electricityCostUsd": 162,
+    "isPhysicalHeavy": false,
+    "flagship": true,
+    "verificationTier": "QUORUM_VERIFIED",
+    "summaryThesis": "#1 Paper Moat (12/100 stickiness): Federal/state tax forms and double-entry bookkeeping follow public IRS rules. 1-click prior-year return & chart-of-accounts CSV importers break the lock-in."
   },
   {
     "ticker": "CAT",
@@ -1696,6 +1872,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 58
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5900,
     "electricityCostUsd": 330,
@@ -2069,6 +2256,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5700,
     "electricityCostUsd": 319,
     "isPhysicalHeavy": true,
@@ -2162,6 +2360,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3600,
     "electricityCostUsd": 202,
     "isPhysicalHeavy": false,
@@ -2193,6 +2402,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1900,
     "electricityCostUsd": 106,
     "isPhysicalHeavy": false,
@@ -2223,6 +2443,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 1900,
     "electricityCostUsd": 106,
@@ -2286,6 +2517,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 40
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4300,
     "electricityCostUsd": 241,
     "isPhysicalHeavy": true,
@@ -2316,6 +2558,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3800,
     "electricityCostUsd": 213,
@@ -2409,6 +2662,17 @@
       "erosionMechanism": "1996–2005 GPS autosteer & mechanical planter patents expired into the public domain, allowing 4-person county shops to retrofit older tractors today.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6400,
     "electricityCostUsd": 358,
@@ -2596,6 +2860,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 75
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23900,
+      "bountyBackerCount": 30,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3150,
     "electricityCostUsd": 176,
     "isPhysicalHeavy": false,
@@ -2657,6 +2932,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2850,
     "electricityCostUsd": 160,
@@ -2844,6 +3130,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6500,
     "electricityCostUsd": 364,
     "isPhysicalHeavy": true,
@@ -2936,6 +3233,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 75
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 33,
+      "activeBountyUsd": 22900,
+      "bountyBackerCount": 27,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 3850,
     "electricityCostUsd": 216,
@@ -3030,6 +3338,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 30
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2050,
     "electricityCostUsd": 115,
     "isPhysicalHeavy": true,
@@ -3092,6 +3411,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5900,
     "electricityCostUsd": 330,
     "isPhysicalHeavy": true,
@@ -3153,6 +3483,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4550,
     "electricityCostUsd": 255,
@@ -3371,6 +3712,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 31
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1000,
     "electricityCostUsd": 56,
     "isPhysicalHeavy": true,
@@ -3432,6 +3784,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7050,
     "electricityCostUsd": 395,
@@ -3588,6 +3951,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 34
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1700,
     "electricityCostUsd": 95,
     "isPhysicalHeavy": true,
@@ -3618,6 +3992,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 58
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4050,
     "electricityCostUsd": 227,
@@ -3680,6 +4065,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3450,
     "electricityCostUsd": 193,
@@ -3774,6 +4170,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5450,
     "electricityCostUsd": 305,
     "isPhysicalHeavy": false,
@@ -3804,6 +4211,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4850,
     "electricityCostUsd": 272,
@@ -3898,6 +4316,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2550,
     "electricityCostUsd": 143,
     "isPhysicalHeavy": false,
@@ -3928,6 +4357,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 77
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 3100,
     "electricityCostUsd": 174,
@@ -3960,6 +4400,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2150,
     "electricityCostUsd": 120,
     "isPhysicalHeavy": true,
@@ -3990,6 +4441,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 53
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 8100,
     "electricityCostUsd": 454,
@@ -4053,6 +4515,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5400,
     "electricityCostUsd": 302,
     "isPhysicalHeavy": false,
@@ -4083,6 +4556,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 8100,
     "electricityCostUsd": 454,
@@ -4145,6 +4629,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 57
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22400,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 6550,
     "electricityCostUsd": 367,
@@ -4363,6 +4858,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 74
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22400,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 5550,
     "electricityCostUsd": 311,
     "isPhysicalHeavy": true,
@@ -4425,6 +4931,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6350,
     "electricityCostUsd": 356,
     "isPhysicalHeavy": true,
@@ -4455,6 +4972,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 50
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3150,
     "electricityCostUsd": 176,
@@ -4642,6 +5170,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 59
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2650,
     "electricityCostUsd": 148,
     "isPhysicalHeavy": false,
@@ -4704,6 +5243,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 76
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23500,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 9450,
     "electricityCostUsd": 529,
     "isPhysicalHeavy": false,
@@ -4765,6 +5315,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6000,
     "electricityCostUsd": 336,
@@ -4859,6 +5420,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5400,
     "electricityCostUsd": 302,
     "isPhysicalHeavy": false,
@@ -4889,6 +5461,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7850,
     "electricityCostUsd": 440,
@@ -4921,6 +5504,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 69
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 30,
+      "activeBountyUsd": 23600,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3850,
     "electricityCostUsd": 216,
     "isPhysicalHeavy": true,
@@ -4952,6 +5546,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 64
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 37,
+      "activeBountyUsd": 22200,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 2250,
     "electricityCostUsd": 126,
     "isPhysicalHeavy": true,
@@ -4982,6 +5587,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 44
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7200,
     "electricityCostUsd": 403,
@@ -5138,6 +5754,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 72
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3050,
     "electricityCostUsd": 171,
     "isPhysicalHeavy": false,
@@ -5199,6 +5826,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 1750,
     "electricityCostUsd": 98,
@@ -5417,6 +6055,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 48
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6750,
     "electricityCostUsd": 378,
     "isPhysicalHeavy": true,
@@ -5447,6 +6096,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5350,
     "electricityCostUsd": 300,
@@ -5665,6 +6325,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 38
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2200,
     "electricityCostUsd": 123,
     "isPhysicalHeavy": true,
@@ -5695,6 +6366,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 40
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3600,
     "electricityCostUsd": 202,
@@ -5727,6 +6409,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 7950,
     "electricityCostUsd": 445,
     "isPhysicalHeavy": true,
@@ -5757,6 +6450,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 54
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3150,
     "electricityCostUsd": 176,
@@ -5805,8 +6509,8 @@
     "globePillarId": "payroll-tax-rails",
     "marketCapBillions": 53,
     "annualRevenueBillions": 5.4,
-    "operatingMarginPct": 16.3,
-    "estimatedAnnualRentBillions": 0.4,
+    "operatingMarginPct": 41.2,
+    "estimatedAnnualRentBillions": 1.6,
     "moatSplit": {
       "alreadyOpenPct": 62,
       "cleanRoomGapPct": 30,
@@ -5820,12 +6524,23 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 80
     },
-    "homeGpuHoursToReplicate": 5200,
-    "electricityCostUsd": 291,
-    "isPhysicalHeavy": true,
-    "flagship": false,
-    "verificationTier": "QUEUED",
-    "summaryThesis": "Human Resource & Employment Services incumbent ($53B market cap). 62% replaceable by permissive open-source stacks today; 30% open clean-room software & automation blueprint gap (~5,200 local GPU hrs)."
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 27,
+      "activeBountyUsd": 24200,
+      "bountyBackerCount": 30,
+      "eligibleForFastExit": true
+    },
+    "homeGpuHoursToReplicate": 2450,
+    "electricityCostUsd": 137,
+    "isPhysicalHeavy": false,
+    "flagship": true,
+    "verificationTier": "QUORUM_VERIFIED",
+    "summaryThesis": "41.2% operating margin extracted from small businesses on statutory IRS Pub 15-T payroll withholding and standard 94-byte NACHA direct-deposit batch files."
   },
   {
     "ticker": "MNST",
@@ -6006,6 +6721,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2200,
     "electricityCostUsd": 123,
     "isPhysicalHeavy": true,
@@ -6068,6 +6794,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4500,
     "electricityCostUsd": 252,
     "isPhysicalHeavy": false,
@@ -6098,6 +6835,17 @@
       "erosionMechanism": "Off-the-shelf industrial maintenance parts can be pooled across regional co-op warehouses using open barcode & part cross-reference catalogs.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 40
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2550,
     "electricityCostUsd": 143,
@@ -6223,6 +6971,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 31
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2700,
     "electricityCostUsd": 151,
     "isPhysicalHeavy": true,
@@ -6285,6 +7044,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3200,
     "electricityCostUsd": 179,
     "isPhysicalHeavy": false,
@@ -6346,6 +7116,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 50
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5700,
     "electricityCostUsd": 319,
@@ -6440,6 +7221,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 60
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 9200,
     "electricityCostUsd": 515,
     "isPhysicalHeavy": false,
@@ -6501,6 +7293,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4600,
     "electricityCostUsd": 258,
@@ -6656,6 +7459,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 61
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 30,
+      "activeBountyUsd": 23600,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 7050,
     "electricityCostUsd": 395,
@@ -6843,6 +7657,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 50
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4650,
     "electricityCostUsd": 260,
     "isPhysicalHeavy": false,
@@ -6873,6 +7698,17 @@
       "erosionMechanism": "Standard ANSI/ISO bolts and industrial supplies carry zero IP lock; open weight-scale bins + local courier vans replicate replenishment.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 61
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 38,
+      "activeBountyUsd": 22100,
+      "bountyBackerCount": 25,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 3400,
     "electricityCostUsd": 190,
@@ -6905,6 +7741,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 54
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3000,
     "electricityCostUsd": 168,
     "isPhysicalHeavy": true,
@@ -6935,6 +7782,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 57
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3000,
     "electricityCostUsd": 168,
@@ -7060,6 +7918,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 56
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 9200,
     "electricityCostUsd": 515,
     "isPhysicalHeavy": false,
@@ -7121,6 +7990,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 31
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5850,
     "electricityCostUsd": 328,
@@ -7277,6 +8157,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3100,
     "electricityCostUsd": 174,
     "isPhysicalHeavy": true,
@@ -7370,6 +8261,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 59
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22500,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 6350,
     "electricityCostUsd": 356,
     "isPhysicalHeavy": false,
@@ -7400,6 +8302,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 55
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22500,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 7500,
     "electricityCostUsd": 420,
@@ -7462,6 +8375,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4200,
     "electricityCostUsd": 235,
@@ -7556,6 +8480,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 34
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 37,
+      "activeBountyUsd": 22200,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 1600,
     "electricityCostUsd": 90,
     "isPhysicalHeavy": true,
@@ -7586,6 +8521,17 @@
       "erosionMechanism": "Vendor comparison matrices and public benchmark telemetry can be compiled openly from public filings, GitHub activity, and verified buyer surveys.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 77
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23800,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 4650,
     "electricityCostUsd": 260,
@@ -7618,6 +8564,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 39
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4050,
     "electricityCostUsd": 227,
     "isPhysicalHeavy": true,
@@ -7648,6 +8605,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5450,
     "electricityCostUsd": 305,
@@ -7711,6 +8679,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6600,
     "electricityCostUsd": 370,
     "isPhysicalHeavy": false,
@@ -7741,6 +8720,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3650,
     "electricityCostUsd": 204,
@@ -7835,6 +8825,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 50
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3850,
     "electricityCostUsd": 216,
     "isPhysicalHeavy": true,
@@ -7928,6 +8929,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 78
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 30,
+      "activeBountyUsd": 23600,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 8950,
     "electricityCostUsd": 501,
     "isPhysicalHeavy": false,
@@ -7990,6 +9002,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 48
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6600,
     "electricityCostUsd": 370,
     "isPhysicalHeavy": true,
@@ -8021,6 +9044,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 7350,
     "electricityCostUsd": 412,
     "isPhysicalHeavy": true,
@@ -8051,6 +9085,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3650,
     "electricityCostUsd": 204,
@@ -8207,6 +9252,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 38
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4600,
     "electricityCostUsd": 258,
     "isPhysicalHeavy": true,
@@ -8331,6 +9387,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 53
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6200,
     "electricityCostUsd": 347,
     "isPhysicalHeavy": false,
@@ -8392,6 +9459,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4000,
     "electricityCostUsd": 224,
@@ -8455,6 +9533,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 78
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23900,
+      "bountyBackerCount": 30,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 4050,
     "electricityCostUsd": 227,
     "isPhysicalHeavy": false,
@@ -8516,6 +9605,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7250,
     "electricityCostUsd": 406,
@@ -8703,6 +9803,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 29
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2200,
     "electricityCostUsd": 123,
     "isPhysicalHeavy": true,
@@ -8765,6 +9876,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 55
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2650,
     "electricityCostUsd": 148,
     "isPhysicalHeavy": false,
@@ -8796,6 +9918,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2500,
     "electricityCostUsd": 140,
     "isPhysicalHeavy": false,
@@ -8826,6 +9959,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6850,
     "electricityCostUsd": 384,
@@ -8920,6 +10064,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 30,
+      "activeBountyUsd": 23600,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 2000,
     "electricityCostUsd": 112,
     "isPhysicalHeavy": true,
@@ -8981,6 +10136,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 69
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 32,
+      "activeBountyUsd": 23200,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 3650,
     "electricityCostUsd": 204,
@@ -9044,6 +10210,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 59
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 34,
+      "activeBountyUsd": 22800,
+      "bountyBackerCount": 27,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 4250,
     "electricityCostUsd": 238,
     "isPhysicalHeavy": true,
@@ -9074,6 +10251,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 47
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3350,
     "electricityCostUsd": 188,
@@ -9199,6 +10387,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 32
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1650,
     "electricityCostUsd": 92,
     "isPhysicalHeavy": true,
@@ -9229,6 +10428,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2600,
     "electricityCostUsd": 146,
@@ -9261,6 +10471,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 63
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 7150,
     "electricityCostUsd": 400,
     "isPhysicalHeavy": false,
@@ -9291,6 +10512,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 34
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4500,
     "electricityCostUsd": 252,
@@ -9353,6 +10585,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 61
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5300,
     "electricityCostUsd": 297,
@@ -9447,6 +10690,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 48
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2350,
     "electricityCostUsd": 132,
     "isPhysicalHeavy": true,
@@ -9509,6 +10763,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2400,
     "electricityCostUsd": 134,
     "isPhysicalHeavy": true,
@@ -9539,6 +10804,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 65
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2300,
     "electricityCostUsd": 129,
@@ -9633,6 +10909,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 81
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 28,
+      "activeBountyUsd": 24000,
+      "bountyBackerCount": 30,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3000,
     "electricityCostUsd": 168,
     "isPhysicalHeavy": false,
@@ -9725,6 +11012,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 62
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23500,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 5150,
     "electricityCostUsd": 288,
@@ -9881,6 +11179,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1050,
     "electricityCostUsd": 59,
     "isPhysicalHeavy": true,
@@ -9911,6 +11220,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 31
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 1350,
     "electricityCostUsd": 76,
@@ -9943,6 +11263,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 79
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23900,
+      "bountyBackerCount": 30,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3350,
     "electricityCostUsd": 188,
     "isPhysicalHeavy": false,
@@ -9973,6 +11304,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 8150,
     "electricityCostUsd": 456,
@@ -10191,6 +11533,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 73
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 33,
+      "activeBountyUsd": 23100,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 6100,
     "electricityCostUsd": 342,
     "isPhysicalHeavy": true,
@@ -10221,6 +11574,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2200,
     "electricityCostUsd": 123,
@@ -10283,6 +11647,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 49
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6900,
     "electricityCostUsd": 386,
@@ -10377,6 +11752,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 49
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6200,
     "electricityCostUsd": 347,
     "isPhysicalHeavy": false,
@@ -10439,6 +11825,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 58
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5650,
     "electricityCostUsd": 316,
     "isPhysicalHeavy": false,
@@ -10469,6 +11866,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 54
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7750,
     "electricityCostUsd": 434,
@@ -10531,6 +11939,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 53
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6400,
     "electricityCostUsd": 358,
@@ -10718,6 +12137,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 74
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 35,
+      "activeBountyUsd": 22600,
+      "bountyBackerCount": 27,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 4200,
     "electricityCostUsd": 235,
     "isPhysicalHeavy": false,
@@ -10748,6 +12178,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 60
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3250,
     "electricityCostUsd": 182,
@@ -10872,6 +12313,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 47
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3100,
     "electricityCostUsd": 174,
@@ -11059,6 +12511,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 55
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6250,
     "electricityCostUsd": 350,
     "isPhysicalHeavy": true,
@@ -11152,6 +12615,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6250,
     "electricityCostUsd": 350,
     "isPhysicalHeavy": true,
@@ -11182,6 +12656,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3200,
     "electricityCostUsd": 179,
@@ -11307,6 +12792,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2100,
     "electricityCostUsd": 118,
     "isPhysicalHeavy": true,
@@ -11337,6 +12833,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 69
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4350,
     "electricityCostUsd": 244,
@@ -11524,6 +13031,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 7350,
     "electricityCostUsd": 412,
     "isPhysicalHeavy": true,
@@ -11585,6 +13103,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3350,
     "electricityCostUsd": 188,
@@ -11834,6 +13363,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 67
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 4700,
     "electricityCostUsd": 263,
     "isPhysicalHeavy": false,
@@ -11864,6 +13404,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5500,
     "electricityCostUsd": 308,
@@ -11927,6 +13478,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1400,
     "electricityCostUsd": 78,
     "isPhysicalHeavy": true,
@@ -11988,6 +13550,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 61
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5400,
     "electricityCostUsd": 302,
@@ -12051,6 +13624,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 48
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5950,
     "electricityCostUsd": 333,
     "isPhysicalHeavy": true,
@@ -12082,6 +13666,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 44
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3750,
     "electricityCostUsd": 210,
     "isPhysicalHeavy": true,
@@ -12112,6 +13707,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 40
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7550,
     "electricityCostUsd": 423,
@@ -12206,6 +13812,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1300,
     "electricityCostUsd": 73,
     "isPhysicalHeavy": true,
@@ -12237,6 +13854,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 73
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 37,
+      "activeBountyUsd": 22200,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3500,
     "electricityCostUsd": 196,
     "isPhysicalHeavy": true,
@@ -12267,6 +13895,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 58
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3000,
     "electricityCostUsd": 168,
@@ -12330,6 +13969,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6500,
     "electricityCostUsd": 364,
     "isPhysicalHeavy": true,
@@ -12392,6 +14042,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 44
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2800,
     "electricityCostUsd": 157,
     "isPhysicalHeavy": false,
@@ -12422,6 +14083,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 37
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7450,
     "electricityCostUsd": 417,
@@ -12454,6 +14126,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4750,
     "electricityCostUsd": 266,
     "isPhysicalHeavy": true,
@@ -12484,6 +14167,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 38
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5900,
     "electricityCostUsd": 330,
@@ -12609,6 +14303,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 33
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1950,
     "electricityCostUsd": 109,
     "isPhysicalHeavy": true,
@@ -12733,6 +14438,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2400,
     "electricityCostUsd": 134,
     "isPhysicalHeavy": true,
@@ -12764,6 +14480,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 8150,
     "electricityCostUsd": 456,
     "isPhysicalHeavy": false,
@@ -12794,6 +14521,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 58
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4150,
     "electricityCostUsd": 232,
@@ -12857,6 +14595,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 73
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 29,
+      "activeBountyUsd": 23800,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 7750,
     "electricityCostUsd": 434,
     "isPhysicalHeavy": true,
@@ -12887,6 +14636,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 39
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2900,
     "electricityCostUsd": 162,
@@ -12919,6 +14679,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 63
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22500,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 3050,
     "electricityCostUsd": 171,
     "isPhysicalHeavy": false,
@@ -12949,6 +14720,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 44
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6250,
     "electricityCostUsd": 350,
@@ -12981,6 +14763,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5850,
     "electricityCostUsd": 328,
     "isPhysicalHeavy": true,
@@ -13011,6 +14804,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 51
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2150,
     "electricityCostUsd": 120,
@@ -13043,6 +14847,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 50
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 36,
+      "activeBountyUsd": 22500,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 5800,
     "electricityCostUsd": 325,
     "isPhysicalHeavy": true,
@@ -13073,6 +14888,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 52
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 5200,
     "electricityCostUsd": 291,
@@ -13105,6 +14931,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 45
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5700,
     "electricityCostUsd": 319,
     "isPhysicalHeavy": true,
@@ -13135,6 +14972,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 7000,
     "electricityCostUsd": 392,
@@ -13477,6 +15325,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 38
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2850,
     "electricityCostUsd": 160,
     "isPhysicalHeavy": true,
@@ -13508,6 +15367,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 44
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2650,
     "electricityCostUsd": 148,
     "isPhysicalHeavy": true,
@@ -13538,6 +15408,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 55
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 4700,
     "electricityCostUsd": 263,
@@ -13631,6 +15512,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2300,
     "electricityCostUsd": 129,
@@ -13849,6 +15741,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 1400,
     "electricityCostUsd": 78,
     "isPhysicalHeavy": true,
@@ -13879,6 +15782,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 30
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2850,
     "electricityCostUsd": 160,
@@ -13911,6 +15825,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 72
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 37,
+      "activeBountyUsd": 22200,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 8850,
     "electricityCostUsd": 496,
     "isPhysicalHeavy": false,
@@ -13941,6 +15866,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 76
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 37,
+      "activeBountyUsd": 22200,
+      "bountyBackerCount": 26,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 9250,
     "electricityCostUsd": 518,
@@ -14035,6 +15971,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5500,
     "electricityCostUsd": 308,
     "isPhysicalHeavy": false,
@@ -14065,6 +16012,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 53
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2650,
     "electricityCostUsd": 148,
@@ -14097,6 +16055,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 39
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2300,
     "electricityCostUsd": 129,
     "isPhysicalHeavy": true,
@@ -14127,6 +16096,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 42
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6500,
     "electricityCostUsd": 364,
@@ -14159,6 +16139,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 47
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 3650,
     "electricityCostUsd": 204,
     "isPhysicalHeavy": true,
@@ -14189,6 +16180,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 33
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2400,
     "electricityCostUsd": 134,
@@ -14221,6 +16223,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 2350,
     "electricityCostUsd": 132,
     "isPhysicalHeavy": true,
@@ -14251,6 +16264,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6500,
     "electricityCostUsd": 364,
@@ -14283,6 +16307,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 40
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 6950,
     "electricityCostUsd": 389,
     "isPhysicalHeavy": false,
@@ -14314,6 +16349,17 @@
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 48
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23300,
+      "bountyBackerCount": 28,
+      "eligibleForFastExit": true
+    },
     "homeGpuHoursToReplicate": 5000,
     "electricityCostUsd": 280,
     "isPhysicalHeavy": true,
@@ -14344,6 +16390,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 48
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6100,
     "electricityCostUsd": 342,
@@ -14562,6 +16619,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 36
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 8050,
     "electricityCostUsd": 451,
     "isPhysicalHeavy": false,
@@ -14592,6 +16660,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 49
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 31,
+      "activeBountyUsd": 23500,
+      "bountyBackerCount": 29,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 5300,
     "electricityCostUsd": 297,
@@ -14810,6 +16889,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 47
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 8150,
     "electricityCostUsd": 456,
     "isPhysicalHeavy": true,
@@ -14840,6 +16930,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 56
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 3800,
     "electricityCostUsd": 213,
@@ -14902,6 +17003,17 @@
       "erosionMechanism": "Zero exclusive content deals or beloved characters—customers stay due to schema & retraining friction that 1-click open data importers dissolve.",
       "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
       "trueUnlockScore": 69
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        25000,
+        45000
+      ],
+      "estimatedPaybackDays": 34,
+      "activeBountyUsd": 22800,
+      "bountyBackerCount": 27,
+      "eligibleForFastExit": true
     },
     "homeGpuHoursToReplicate": 6800,
     "electricityCostUsd": 381,
@@ -15027,6 +17139,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 43
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5000,
     "electricityCostUsd": 280,
     "isPhysicalHeavy": false,
@@ -15057,6 +17180,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 35
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 2500,
     "electricityCostUsd": 140,
@@ -15399,6 +17533,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 59
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 5150,
     "electricityCostUsd": 288,
     "isPhysicalHeavy": true,
@@ -15461,6 +17606,17 @@
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 41
     },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
+    },
     "homeGpuHoursToReplicate": 4200,
     "electricityCostUsd": 235,
     "isPhysicalHeavy": true,
@@ -15491,6 +17647,17 @@
       "erosionMechanism": "Core 20-year mechanical patents have expired; a 4–5 person local crew with off-the-shelf gear and open software can compete regionally.",
       "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
       "trueUnlockScore": 46
+    },
+    "commercialOffer": {
+      "openCoreApplianceUsd": 4800,
+      "fixedFeeExitRangeUsd": [
+        18000,
+        35000
+      ],
+      "estimatedPaybackDays": 60,
+      "activeBountyUsd": 14500,
+      "bountyBackerCount": 22,
+      "eligibleForFastExit": false
     },
     "homeGpuHoursToReplicate": 6950,
     "electricityCostUsd": 389,

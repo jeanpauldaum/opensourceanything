@@ -208,7 +208,7 @@ export const Sp500AtlasTable: React.FC<Sp500AtlasTableProps> = ({
                 : 'text-[var(--ink-body)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
             )}
           >
-            5 complete blueprints
+            7 complete blueprints
           </button>
         </div>
       </div>

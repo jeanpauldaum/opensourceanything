@@ -22,6 +22,17 @@
     "erosionHorizon": "1_3_YR_LOCAL_CREW_ROLLOUT",
     "trueUnlockScore": 50
   },
+  "commercialOffer": {
+    "openCoreApplianceUsd": 4800,
+    "fixedFeeExitRangeUsd": [
+      18000,
+      35000
+    ],
+    "estimatedPaybackDays": 60,
+    "activeBountyUsd": 14500,
+    "bountyBackerCount": 22,
+    "eligibleForFastExit": false
+  },
   "homeGpuHoursToReplicate": 3850,
   "electricityCostUsd": 216,
   "isPhysicalHeavy": true,

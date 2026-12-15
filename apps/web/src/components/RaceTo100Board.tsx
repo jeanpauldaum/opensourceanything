@@ -11,7 +11,8 @@ import {
   type ConcreteQuest,
   type QuestTrack
 } from '../lib/completion-game';
-import { cn } from '../lib/utils';
+import { submitEdgeIntake } from '../lib/api';
+import { cn, formatUsd } from '../lib/utils';
 
 export interface SessionUnlockEvent {
   id: string;
@@ -59,6 +60,18 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
   const [handleInput, setHandleInput] = useState<string>('@edge-builder');
   const [refInput, setRefInput] = useState<string>('');
   const [summaryInput, setSummaryInput] = useState<string>('');
+  const [backedBounties, setBackedBounties] = useState<Record<string, number>>({});
+
+  const backQuestBounty = async (quest: ConcreteQuest) => {
+    setBackedBounties((prev) => ({ ...prev, [quest.id]: (prev[quest.id] || 0) + 500 }));
+    await submitEdgeIntake({
+      kind: 'BOUNTY_BACKING',
+      ticker: quest.ticker,
+      questId: quest.id,
+      contactEmailOrHandle: handleInput.trim() || '@edge-builder',
+      pledgeOrBudgetUsd: 500
+    });
+  };
 
   const moatBreakdown = useMemo(() => {
     let paperMoats = 0;
@@ -395,6 +408,9 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                       <span className="rounded-[6px] bg-[var(--bg-rose-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--rose-deep)]">
                         {meta.shortBadge} ({meta.typicalTime})
                       </span>
+                      <span className="rounded-[6px] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[var(--ink-primary)]">
+                        {formatUsd(q.bountyPool.pledgedUsd + (backedBounties[q.id] || 0))} bounty
+                      </span>
                     </div>
 
                     <span
@@ -477,6 +493,22 @@ export const RaceTo100Board: React.FC<RaceTo100BoardProps> = ({
                 <strong className="font-medium text-[var(--ink-primary)]">Why it breaks the moat:</strong>{' '}
                 {activeQuest.acceptanceCheck}
               </p>
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line-divider)] pt-2.5 text-[12px]">
+                <span className="font-medium tabular-nums text-[var(--ink-primary)]">
+                  Escrowed bounty:{' '}
+                  <strong className="font-semibold text-[var(--blue-deep)]">
+                    {formatUsd(activeQuest.bountyPool.pledgedUsd + (backedBounties[activeQuest.id] || 0))}
+                  </strong>{' '}
+                  ({activeQuest.bountyPool.backerCount + (backedBounties[activeQuest.id] ? 1 : 0)} backers, {activeQuest.bountyPool.payoutLicense}, 10% verification fee)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => backQuestBounty(activeQuest)}
+                  className="min-h-9 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-mist)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                >
+                  {backedBounties[activeQuest.id] ? 'Pledged +$500 (add $500)' : 'Chip in +$500 to bounty'}
+                </button>
+              </div>
             </div>
 
             <div className="mt-3.5 rounded-[10px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-3">

@@ -1,0 +1,149 @@
+{
+  "ticker": "PAYX",
+  "legalName": "Paychex, Inc.",
+  "cik": "0000723531",
+  "sector": "Industrials",
+  "subIndustry": "Human Resource & Employment Services",
+  "globePillarId": "payroll-tax-rails",
+  "marketCapBillions": 53,
+  "annualRevenueBillions": 5.4,
+  "operatingMarginPct": 41.2,
+  "estimatedAnnualRentBillions": 1.6,
+  "moatSplit": {
+    "alreadyOpenPct": 62,
+    "cleanRoomGapPct": 30,
+    "hardAtomsAndPatentsPct": 8
+  },
+  "lastMileStickiness": {
+    "barrierType": "WORKFLOW_SWITCHING_FRICTION",
+    "stickinessScore": 13,
+    "barrierHeadline": "Small-business payroll CSV habits",
+    "erosionMechanism": "Federal & state withholding tables and 94-byte NACHA bank files are public specifications; open migration scripts replace per-employee tolls cleanly.",
+    "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
+    "trueUnlockScore": 80
+  },
+  "commercialOffer": {
+    "openCoreApplianceUsd": 4800,
+    "fixedFeeExitRangeUsd": [
+      25000,
+      45000
+    ],
+    "estimatedPaybackDays": 27,
+    "activeBountyUsd": 24200,
+    "bountyBackerCount": 30,
+    "eligibleForFastExit": true
+  },
+  "homeGpuHoursToReplicate": 2450,
+  "electricityCostUsd": 137,
+  "isPhysicalHeavy": false,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "41.2% operating margin extracted from small businesses on statutory IRS Pub 15-T payroll withholding and standard 94-byte NACHA direct-deposit batch files.",
+  "lastUpdated": "2026-12-15T14:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0000723531",
+  "executiveXRay": "SEC Form 10-K filings confirm Paychex earns >41% operating margins serving SMB payroll, HR forms, and 401(k) record-keeping—plus interest on client funds held for tax remittance. Because federal FICA/FUTA, IRS Pub 15-T withholding brackets, and 94-byte NACHA direct-deposit files are public specifications, last-mile stickiness is only 13/100 (mid-year YTD FICA wage-cap migration fear).",
+  "rentExtractionMechanism": "Base payroll run fees + per-employee monthly charges ($4–$12/employee/mo) + year-end W-2/1099 print/file fees on deterministic statutory arithmetic.",
+  "residualMoatAnalysis": "8% residual friction lies in Originating Depository Financial Institution (ODFI) ACH bank sponsorship and state unemployment (SUTA) bulk e-file credentials.",
+  "capabilities": [
+    {
+      "id": "payx-withholding-calc",
+      "title": "SMB Pay-Run, Overtime & Statutory IRS Pub 15-T Withholding Calculator",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 48,
+      "alreadyOpenPct": 64,
+      "cleanRoomGapPct": 36,
+      "existingOss": [
+        {
+          "name": "osa/statutory-payroll-withholding-engine",
+          "license": "MIT",
+          "repoUrl": "https://github.com/moov-io/ach",
+          "coveragePct": 44,
+          "role": "Deterministic integer-cents withholding & NACHA settlement"
+        },
+        {
+          "name": "PostgreSQL 17",
+          "license": "PostgreSQL",
+          "repoUrl": "https://github.com/postgres/postgres",
+          "coveragePct": 20,
+          "role": "Immutable pay-run & YTD FICA wage-cap ledger"
+        }
+      ],
+      "targetPrimitiveSlug": "statutory-payroll-withholding-engine",
+      "gpuHoursRequired": 1100,
+      "gpuHoursCompleted": 1100,
+      "description": "Computes gross-to-net pay, pre-tax 401(k)/HSA deductions, and mid-year YTD Social Security cap rollovers.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "payx-nacha-w2",
+      "title": "94-Byte NACHA Direct Deposit & Quarterly Form 941 / W-2 Exporter",
+      "layer": "DATA_PROTOCOL",
+      "incumbentRevenueSharePct": 38,
+      "alreadyOpenPct": 72,
+      "cleanRoomGapPct": 28,
+      "existingOss": [
+        {
+          "name": "Moov ACH",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/moov-io/ach",
+          "coveragePct": 72,
+          "role": "Open-source NACHA ACH batch generator and validator"
+        }
+      ],
+      "targetPrimitiveSlug": "statutory-payroll-withholding-engine",
+      "gpuHoursRequired": 850,
+      "gpuHoursCompleted": 740,
+      "description": "Outputs bank-ready ACH direct deposit files and SSA EFW2 annual wage reports without per-form surcharges.",
+      "verificationTier": "QUORUM_VERIFIED"
+    }
+  ],
+  "supplyChain": [],
+  "minimumViableLocalScale": {
+    "headline": "Self-Hosted SMB Payroll Core (100–1,000 Employees)",
+    "regionalUnitDescription": "Runs biweekly direct-deposit payroll and quarterly 941 tax filings directly through your company’s business bank ODFI connection.",
+    "teamSize": 1,
+    "totalCapexUsd": 4800,
+    "annualThroughputDescription": "Eliminates $45,000–$140,000/yr in per-employee payroll & W-2 run fees",
+    "estimatedPaybackMonths": 2,
+    "incumbentGrossMarginPct": 71.8,
+    "openLocalGrossMarginPct": 98,
+    "openStackSummary": [
+      "osa/statutory-payroll-withholding-engine (MIT)",
+      "Moov ACH (Apache-2.0)",
+      "PostgreSQL 17",
+      "Keycloak Employee Portal"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "osa Open Core Server (Mirrored NVMe + Hardware TPM)",
+        "costUsd": 2600,
+        "notes": "Encrypted local storage of employee PII & bank routing numbers"
+      },
+      {
+        "label": "Local AI HR Policy & Timecard Audit Node",
+        "costUsd": 1800,
+        "notes": "Flags overtime & YTD FICA cap anomalies offline"
+      },
+      {
+        "label": "Hardware Security Key & Offsite Backup",
+        "costUsd": 400,
+        "notes": "Dual-signature payroll batch approval"
+      }
+    ]
+  },
+  "patents": [],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0000723531) — Operating Margin & Client Fund Interest",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000723531",
+      "filingDate": "2026-07-17"
+    },
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "IRS Publication 15-T Federal Income Tax Withholding Methods",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "filingDate": "2026-01-15"
+    }
+  ]
+}

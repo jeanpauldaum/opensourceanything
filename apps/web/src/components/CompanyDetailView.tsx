@@ -11,6 +11,8 @@ import {
   sortEntriesByUnlockScore,
   type ConcreteQuest
 } from '../lib/completion-game';
+import { OpenCoreApplianceStrip } from './OpenCoreApplianceStrip';
+import { submitEdgeIntake } from '../lib/api';
 import { cn, formatBillions, formatUsd } from '../lib/utils';
 
 interface CompanyDetailViewProps {
@@ -81,6 +83,7 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
   onSelectPrimitive
 }) => {
   const [copiedQuestId, setCopiedQuestId] = useState<string | null>(null);
+  const [pledgedByQuestId, setPledgedByQuestId] = useState<Record<string, number>>({});
   const bonus = boostsByTicker[company.ticker] || 0;
   const pieces = computeCompanyPieces(company, bonus);
   const companyQuests = useMemo(() => buildCompanySpecificQuests(company), [company]);
@@ -339,7 +342,7 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                       {meta.shortBadge} ({meta.typicalTime})
                     </span>
                     <span className="rounded-[6px] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[12px] font-semibold tabular-nums text-[var(--blue-deep)]">
-                      +{q.boostPct}% toward 100%
+                      {formatUsd(q.bountyPool.pledgedUsd + (pledgedByQuestId[q.id] || 0))} bounty (+{q.boostPct}%)
                     </span>
                   </div>
 
@@ -395,6 +398,27 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
                     <span>{copiedQuestId === q.id ? 'Copied' : 'Copy AI prompt'}</span>
                   </button>
 
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPledgedByQuestId((prev) => ({
+                        ...prev,
+                        [q.id]: (prev[q.id] || 0) + 500
+                      }));
+                      void submitEdgeIntake({
+                        offerKind: 'QUEST_BOUNTY_BACKER',
+                        ticker: company.ticker,
+                        questId: q.id,
+                        contactHandleOrEmail: '@edge-backer',
+                        pledgeUsd: 500,
+                        notes: `Bounty pledge on ${q.title}`
+                      });
+                    }}
+                    className="min-h-11 rounded-[8px] border border-[var(--line-control)] bg-[var(--bg-surface)] px-3 text-[12.5px] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)]"
+                  >
+                    Chip in +$500
+                  </button>
+
                   <a
                     href={buildGithubQuestSubmissionUrl(q, '@edge-builder', '', '')}
                     target="_blank"
@@ -410,6 +434,15 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
           })}
         </div>
       </section>
+
+      {company.commercialOffer?.eligibleForFastExit && (
+        <OpenCoreApplianceStrip
+          ticker={company.ticker}
+          companyName={company.legalName}
+          annualMarkupBillions={company.estimatedAnnualRentBillions}
+          offer={company.commercialOffer}
+        />
+      )}
 
       {company.minimumViableLocalScale && (
         <section className="rounded-[20px] border border-[var(--line-divider)] bg-[var(--bg-surface)] p-6">
@@ -440,7 +473,8 @@ export const CompanyDetailView: React.FC<CompanyDetailViewProps> = ({
               <div>
                 <dt className="text-[12px] text-[var(--ink-muted)]">Est. payback</dt>
                 <dd className="mt-0.5 text-[18px] font-semibold tabular-nums text-[var(--ink-primary)]">
-                  {company.minimumViableLocalScale.estimatedPaybackMonths} months
+                  {company.minimumViableLocalScale.estimatedPaybackMonths}{' '}
+                  {company.minimumViableLocalScale.estimatedPaybackMonths === 1 ? 'month' : 'months'}
                 </dd>
               </div>
             </dl>

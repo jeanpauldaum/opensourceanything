@@ -52,27 +52,27 @@ const PLAIN_PILLAR_LABELS: Record<string, { name: string; plainNote: string }> =
 // Nested corners math: outer radius 20px, padding 12px -> inner tag radius 8px (20 - 12 = 8)
 const FLAGSHIP_BLUEPRINTS = [
   {
-    ticker: 'CRM',
-    companyName: 'Salesforce',
-    title: 'Sales & Customer Software',
-    summary: 'Replace a $900k/yr corporate seat license with free open-source databases and a $4,800 office server.',
-    metric: '91% open or buildable',
+    ticker: 'INTU',
+    companyName: 'Intuit (#1 Target)',
+    title: 'Small-Business Books & Tax',
+    summary: 'IRS forms & double-entry ledgers are public rules (12/100 IP lock). Run 250 local shops on a $4,800 co-op server.',
+    metric: '83/100 True Unlock',
     toneClass: 'bg-[var(--bg-sky-soft)]'
   },
   {
-    ticker: 'ADP',
-    companyName: 'ADP',
-    title: 'Paychecks & Tax Withholding',
-    summary: 'IRS tax brackets are public law. Run direct bank deposits without paying per-employee fees.',
-    metric: '88% open or buildable',
+    ticker: 'PAYX',
+    companyName: 'Paychex (#3 Target)',
+    title: 'SMB Paychecks & Direct Deposit',
+    summary: '41% profit margin on public IRS Pub 15-T tax math and 94-byte NACHA bank files (13/100 IP lock).',
+    metric: '80/100 True Unlock',
     toneClass: 'bg-[var(--bg-surface)]'
   },
   {
-    ticker: 'MCO',
-    companyName: "Moody's",
-    title: 'Company Credit Health',
-    summary: 'Score corporate debt directly from free public SEC balance sheets instead of gated data feeds.',
-    metric: '83% open or buildable',
+    ticker: 'CRM',
+    companyName: 'Salesforce (#11 Target)',
+    title: 'Sales & Customer Software',
+    summary: 'Replace a $900k/yr seat contract with open Postgres + 1-click custom-field schema importers (19/100 lock).',
+    metric: '75/100 True Unlock',
     toneClass: 'bg-[var(--bg-rose-soft)]'
   },
   {
@@ -80,7 +80,7 @@ const FLAGSHIP_BLUEPRINTS = [
     companyName: 'Sysco',
     title: 'Regional Food Cold-Storage',
     summary: 'How 5 people can run an 80-restaurant food depot for $221k using open routing and freezer sensors.',
-    metric: '6-month local payback',
+    metric: '50/100 Local Unlock',
     toneClass: 'bg-[var(--bg-surface)]'
   },
   {
@@ -88,7 +88,7 @@ const FLAGSHIP_BLUEPRINTS = [
     companyName: 'John Deere',
     title: 'GPS Tractor Steering & Repair',
     summary: 'Key 1990s GPS steering patents expired. Upfit older mechanical tractors for $2,250 with no dealer lock.',
-    metric: 'Public-domain patents',
+    metric: '45/100 Local Unlock',
     toneClass: 'bg-[var(--bg-sky-soft)]'
   }
 ];
@@ -514,13 +514,12 @@ export const WikipediaGlobePortal: React.FC<WikipediaGlobePortalProps> = ({
           </div>
         </div>
 
-        {/* 5 Flagship Blueprint Cards: 1 object per card, nested corners (outer 20px - 12px padding = 8px inner badge), zero arrows */}
         <div className="mt-9">
           <h2 className="text-[22px]">
-            Five complete company blueprints you can inspect today
+            Top hand-audited company blueprints (7 complete teardowns in ledger)
           </h2>
           <p className="mt-1.5 text-[14px] text-[var(--ink-body)]">
-            Click any of these five companies to see the free software that already exists, the expired patents, and the exact equipment cost for a small local team.
+            Open any top blueprint below to inspect the permissive open-source software that already exists, the expired patents, and the exact equipment cost for a small local team.
           </p>
 
           <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">

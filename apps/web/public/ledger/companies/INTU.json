@@ -1,0 +1,171 @@
+{
+  "ticker": "INTU",
+  "legalName": "Intuit Inc.",
+  "cik": "0000896878",
+  "sector": "Information Technology",
+  "subIndustry": "Application Software",
+  "globePillarId": "payroll-tax-rails",
+  "marketCapBillions": 178,
+  "annualRevenueBillions": 16.3,
+  "operatingMarginPct": 27.4,
+  "estimatedAnnualRentBillions": 3.4,
+  "moatSplit": {
+    "alreadyOpenPct": 66,
+    "cleanRoomGapPct": 28,
+    "hardAtomsAndPatentsPct": 6
+  },
+  "lastMileStickiness": {
+    "barrierType": "WORKFLOW_SWITCHING_FRICTION",
+    "stickinessScore": 12,
+    "barrierHeadline": "Tax form & CSV export habits",
+    "erosionMechanism": "IRS & state tax brackets are public law and zero customers have emotional love for tax software; 1-click prior-year return & ledger importers dissolve the lock-in immediately.",
+    "erosionHorizon": "NOW_WITH_CODE_AND_IMPORT",
+    "trueUnlockScore": 83
+  },
+  "commercialOffer": {
+    "openCoreApplianceUsd": 4800,
+    "fixedFeeExitRangeUsd": [
+      25000,
+      45000
+    ],
+    "estimatedPaybackDays": 26,
+    "activeBountyUsd": 24300,
+    "bountyBackerCount": 31,
+    "eligibleForFastExit": true
+  },
+  "homeGpuHoursToReplicate": 2900,
+  "electricityCostUsd": 162,
+  "isPhysicalHeavy": false,
+  "flagship": true,
+  "verificationTier": "QUORUM_VERIFIED",
+  "summaryThesis": "#1 Paper Moat (12/100 stickiness): Federal/state tax forms and double-entry bookkeeping follow public IRS rules. 1-click prior-year return & chart-of-accounts CSV importers break the lock-in.",
+  "lastUpdated": "2026-12-15T14:00:00Z",
+  "edgar10kUrl": "https://www.sec.gov/edgar/browse/?CIK=0000896878",
+  "executiveXRay": "Public SEC Form 10-K disclosures show Small Business & Self-Employed accounting plus Consumer tax preparation generate over 80% of operating profit at >27% operating margins. Every tax bracket, deduction worksheet, and double-entry accounting rule is published verbatim by the IRS and FASB—meaning zero proprietary algorithms, zero beloved character IP, and zero active hardware patents guard the core product.",
+  "rentExtractionMechanism": "Annual recurring subscription tiers ($360–$2,400+/yr per small business) + tax-filing upsells enforced via historical ledger file inertia and prior-year PDF carry-forward friction.",
+  "residualMoatAnalysis": "6% residual friction sits in IRS Modernized e-File (MeF) Authorized ERO transmitter registration and bank OAuth statement aggregation feeds—both accessible via public IRS Pub 3112 procedures and open banking standards.",
+  "capabilities": [
+    {
+      "id": "intu-double-entry-ledger",
+      "title": "Double-Entry Small-Business General Ledger, Invoicing & Bank Reconciliation",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 52,
+      "alreadyOpenPct": 78,
+      "cleanRoomGapPct": 22,
+      "existingOss": [
+        {
+          "name": "Frappe Books",
+          "license": "MIT",
+          "repoUrl": "https://github.com/frappe/books",
+          "coveragePct": 48,
+          "role": "Local-first MIT desktop & server double-entry bookkeeping and invoicing"
+        },
+        {
+          "name": "PostgreSQL + TigerBeetle",
+          "license": "PostgreSQL / Apache-2.0",
+          "repoUrl": "https://github.com/tigerbeetle/tigerbeetle",
+          "coveragePct": 30,
+          "role": "Immutable integer-cents journal entries & audit trail"
+        }
+      ],
+      "targetPrimitiveSlug": "b2b-revenue-state-graph",
+      "gpuHoursRequired": 900,
+      "gpuHoursCompleted": 900,
+      "description": "Chart of accounts, accrual/cash trial balances, AR/AP aging, and CSV/OFX bank feed matching.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "intu-tax-worksheets",
+      "title": "Statutory Form 1040, Schedule C & Corporate Tax Worksheet Engine",
+      "layer": "SOFTWARE_LOGIC",
+      "incumbentRevenueSharePct": 36,
+      "alreadyOpenPct": 58,
+      "cleanRoomGapPct": 42,
+      "existingOss": [
+        {
+          "name": "PolicyEngine US / OpenTaxSolver",
+          "license": "MIT / GPL-2.0",
+          "repoUrl": "https://github.com/PolicyEngine/policyengine-us",
+          "coveragePct": 58,
+          "role": "Open-source federal and state statutory tax rule calculation engine"
+        }
+      ],
+      "targetPrimitiveSlug": "statutory-payroll-withholding-engine",
+      "gpuHoursRequired": 1350,
+      "gpuHoursCompleted": 920,
+      "description": "Deterministic federal and state tax-form line dependency graph with 1-click prior-year return PDF/CSV extraction.",
+      "verificationTier": "QUORUM_VERIFIED"
+    },
+    {
+      "id": "intu-mef-transmitter",
+      "title": "IRS Modernized e-File (MeF) XML Schema & ERO Transmission Rail",
+      "layer": "REGULATORY_RESIDUAL",
+      "incumbentRevenueSharePct": 12,
+      "alreadyOpenPct": 40,
+      "cleanRoomGapPct": 35,
+      "existingOss": [
+        {
+          "name": "Moov ACH",
+          "license": "Apache-2.0",
+          "repoUrl": "https://github.com/moov-io/ach",
+          "coveragePct": 40,
+          "role": "Refund/payment ACH settlement batch formatting"
+        }
+      ],
+      "gpuHoursRequired": 650,
+      "gpuHoursCompleted": 310,
+      "description": "Validates public IRS MeF XSD tax schemas for direct Authorized ERO transmission.",
+      "verificationTier": "PROVISIONAL"
+    }
+  ],
+  "supplyChain": [],
+  "minimumViableLocalScale": {
+    "headline": "Local Accounting & Tax Co-op Server (250 Small Businesses)",
+    "regionalUnitDescription": "Runs full double-entry books, invoicing, and statutory tax worksheets for 250 local shops or one regional CPA cooperative with zero monthly per-company seat rent.",
+    "teamSize": 2,
+    "totalCapexUsd": 4800,
+    "annualThroughputDescription": "Replaces ~$310,000/yr in recurring bookkeeping & tax SaaS subscriptions across 250 local businesses",
+    "estimatedPaybackMonths": 1,
+    "incumbentGrossMarginPct": 79,
+    "openLocalGrossMarginPct": 97.5,
+    "openStackSummary": [
+      "Frappe Books (MIT)",
+      "PolicyEngine US (MIT)",
+      "PostgreSQL 17",
+      "Moov ACH (Apache-2.0)",
+      "Keycloak SSO"
+    ],
+    "equipmentBreakdown": [
+      {
+        "label": "osa Open Core Office Server (64GB ECC, Mirrored NVMe)",
+        "costUsd": 2200,
+        "notes": "Hosts encrypted multi-business Postgres ledgers on-prem"
+      },
+      {
+        "label": "Local Open-Weight Document OCR & Tax Assistant GPU",
+        "costUsd": 2200,
+        "notes": "Extracts W-2, 1099 & receipt lines locally without cloud data leakage"
+      },
+      {
+        "label": "Encrypted Offsite Snapshot Vault",
+        "costUsd": 400,
+        "notes": "7-year statutory IRS audit retention"
+      }
+    ]
+  },
+  "patents": [],
+  "citations": [
+    {
+      "sourceType": "SEC_EDGAR",
+      "title": "Form 10-K Annual Report (CIK 0000896878) — Segment Revenue & Operating Margins",
+      "url": "https://www.sec.gov/edgar/browse/?CIK=0000896878",
+      "filingDate": "2026-09-04"
+    },
+    {
+      "sourceType": "GOV_STANDARD",
+      "title": "IRS Publication 15-T & Modernized e-File (MeF) Public XML Schemas",
+      "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf",
+      "filingDate": "2026-01-15"
+    }
+  ]
+}

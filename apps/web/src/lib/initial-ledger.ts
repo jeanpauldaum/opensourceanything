@@ -7,6 +7,8 @@ import type {
 } from '@osa/shared';
 
 import sp500Raw from '../../public/ledger/index/sp500.json';
+import intuRaw from '../../public/ledger/companies/INTU.json';
+import payxRaw from '../../public/ledger/companies/PAYX.json';
 import crmRaw from '../../public/ledger/companies/CRM.json';
 import adpRaw from '../../public/ledger/companies/ADP.json';
 import mcoRaw from '../../public/ledger/companies/MCO.json';
@@ -23,6 +25,8 @@ import seedTasksRaw from '../../public/ledger/tasks/seed-tasks.json';
 export const INITIAL_SP500 = sp500Raw as unknown as SP500IndexEntry[];
 
 export const INITIAL_COMPANIES: Record<string, CompanyTearDown> = {
+  INTU: intuRaw as unknown as CompanyTearDown,
+  PAYX: payxRaw as unknown as CompanyTearDown,
   CRM: crmRaw as unknown as CompanyTearDown,
   ADP: adpRaw as unknown as CompanyTearDown,
   MCO: mcoRaw as unknown as CompanyTearDown,

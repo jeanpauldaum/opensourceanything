@@ -33,6 +33,7 @@ import {
 import { WikipediaGlobePortal } from './components/WikipediaGlobePortal';
 import { MovementManifestoSection } from './components/MovementManifestoSection';
 import { RaceTo100Board, type SessionUnlockEvent } from './components/RaceTo100Board';
+import { OpenCoreApplianceStrip } from './components/OpenCoreApplianceStrip';
 import { Sp500AtlasTable } from './components/Sp500AtlasTable';
 import { CompanyDetailView } from './components/CompanyDetailView';
 import { PrimitivesAuditView } from './components/PrimitivesAuditView';
@@ -408,6 +409,8 @@ export const App: React.FC = () => {
                 onUndoQuestPreview={handleUndoQuestPreview}
                 onSelectCompany={(ticker) => navigate({ view: 'company', ticker })}
               />
+
+              <OpenCoreApplianceStrip />
 
               <Sp500AtlasTable
                 entries={entries}
