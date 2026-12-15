@@ -53,6 +53,56 @@ export interface LastMileStickiness {
   trueUnlockScore: number;
 }
 
+export type QuestTrack =
+  | 'DATA_ESCAPE'
+  | 'FREE_TOOL'
+  | 'CODE_MODULE'
+  | 'EXPIRED_PATENT'
+  | 'LOCAL_GEAR';
+
+export interface QuestBountyPool {
+  pledgedUsd: number;
+  backerCount: number;
+  protocolFeePct: 10;
+  payoutLicense: 'MIT' | 'Apache-2.0';
+}
+
+export interface PersistedQuestSubmission {
+  submissionId: string;
+  questId: string;
+  ticker: string;
+  companyName: string;
+  track: QuestTrack;
+  title: string;
+  contributorHandle: string;
+  referenceUri: string;
+  brandFreeSummary: string;
+  boostPct: number;
+  status: 'PREVIEW_LOCAL' | 'PROVISIONAL_1_OF_2' | 'VERIFIED_2_OF_2';
+  createdAt: string;
+}
+
+export interface EdgeCommercialOffer {
+  openCoreApplianceUsd: number;
+  fixedFeeExitRangeUsd: [number, number];
+  estimatedPaybackDays: number;
+  activeBountyUsd: number;
+  bountyBackerCount: number;
+  eligibleForFastExit: boolean;
+}
+
+export interface EdgeIntakeRequest {
+  intakeId?: string;
+  kind: 'BOUNTY_BACKING' | 'OPEN_CORE_BOX' | 'FIXED_FEE_EXIT';
+  ticker: string;
+  questId?: string;
+  contactEmailOrHandle: string;
+  organizationSize?: string;
+  pledgeOrBudgetUsd: number;
+  notes?: string;
+  createdAt?: string;
+}
+
 export interface SP500IndexEntry {
   ticker: string;
   legalName: string;
@@ -66,6 +116,7 @@ export interface SP500IndexEntry {
   estimatedAnnualRentBillions: number;
   moatSplit: MoatSplit;
   lastMileStickiness?: LastMileStickiness;
+  commercialOffer?: EdgeCommercialOffer;
   /** Estimated consumer RTX 4090-class local GPU hours to clean-room specify, build & verify missing software/automation stack */
   homeGpuHoursToReplicate: number;
   electricityCostUsd: number;
