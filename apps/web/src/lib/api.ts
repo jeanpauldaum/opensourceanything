@@ -2,9 +2,127 @@ import type {
   CleanRoomPrimitive,
   CompanyTearDown,
   ComputeTask,
+  EdgeIntakeRequest,
   NetworkTelemetry,
+  PersistedQuestSubmission,
   SP500IndexEntry
 } from '@osa/shared';
+
+const LOCAL_QUESTS_KEY = 'osa.quest_submissions.v1';
+const LOCAL_INTAKES_KEY = 'osa.intakes.v1';
+
+export function readLocalQuestSubmissions(): PersistedQuestSubmission[] {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_QUESTS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as PersistedQuestSubmission[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function writeLocalQuestSubmissions(items: PersistedQuestSubmission[]): void {
+  try {
+    window.localStorage.setItem(LOCAL_QUESTS_KEY, JSON.stringify(items));
+  } catch {
+    // Storage quota or private mode
+  }
+}
+
+export async function fetchPersistedQuests(): Promise<PersistedQuestSubmission[]> {
+  const localItems = readLocalQuestSubmissions();
+  try {
+    const res = await fetch('/api/quests');
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+      const remote = (await res.json()) as PersistedQuestSubmission[];
+      const mergedMap = new Map<string, PersistedQuestSubmission>();
+      for (const item of localItems) mergedMap.set(item.questId, item);
+      for (const item of remote) mergedMap.set(item.questId, item);
+      const merged = Array.from(mergedMap.values()).sort((a, b) =>
+        b.createdAt.localeCompare(a.createdAt)
+      );
+      writeLocalQuestSubmissions(merged);
+      return merged;
+    }
+  } catch {
+    // Static Pages fallback
+  }
+  return localItems;
+}
+
+export async function savePersistedQuest(
+  submission: Omit<PersistedQuestSubmission, 'submissionId' | 'status' | 'createdAt'>
+): Promise<PersistedQuestSubmission> {
+  const fallbackRecord: PersistedQuestSubmission = {
+    ...submission,
+    submissionId: `local-${submission.questId}`,
+    status: 'PREVIEW_LOCAL',
+    createdAt: new Date().toISOString()
+  };
+
+  try {
+    const res = await fetch('/api/quests', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(submission)
+    });
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+      const saved = (await res.json()) as PersistedQuestSubmission;
+      const next = [saved, ...readLocalQuestSubmissions().filter((x) => x.questId !== saved.questId)];
+      writeLocalQuestSubmissions(next);
+      return saved;
+    }
+  } catch {
+    // Static Pages fallback
+  }
+
+  const next = [
+    fallbackRecord,
+    ...readLocalQuestSubmissions().filter((x) => x.questId !== fallbackRecord.questId)
+  ];
+  writeLocalQuestSubmissions(next);
+  return fallbackRecord;
+}
+
+export async function removePersistedQuest(questId: string): Promise<void> {
+  const next = readLocalQuestSubmissions().filter((x) => x.questId !== questId);
+  writeLocalQuestSubmissions(next);
+  try {
+    await fetch(`/api/quests/${encodeURIComponent(questId)}`, { method: 'DELETE' });
+  } catch {
+    // Static Pages fallback
+  }
+}
+
+export async function submitEdgeIntake(
+  req: EdgeIntakeRequest
+): Promise<{ accepted: boolean; intakeId: string; liveRecorded: boolean }> {
+  try {
+    const res = await fetch('/api/intake', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(req)
+    });
+    if (res.ok && (res.headers.get('content-type') || '').includes('application/json')) {
+      const data = (await res.json()) as { intakeId: string };
+      return { accepted: true, intakeId: data.intakeId, liveRecorded: true };
+    }
+  } catch {
+    // Static Pages fallback
+  }
+  const localId = `local-intake-${Date.now().toString(36)}`;
+  try {
+    const prev = JSON.parse(window.localStorage.getItem(LOCAL_INTAKES_KEY) || '[]');
+    window.localStorage.setItem(
+      LOCAL_INTAKES_KEY,
+      JSON.stringify([{ ...req, intakeId: localId, createdAt: new Date().toISOString() }, ...prev])
+    );
+  } catch {
+    // ignore
+  }
+  return { accepted: true, intakeId: localId, liveRecorded: false };
+}
 
 const STATIC_FALLBACK_TELEMETRY: NetworkTelemetry = {
   localOpenWeightGpuHours: 13.81,

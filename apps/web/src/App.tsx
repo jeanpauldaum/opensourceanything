@@ -3,15 +3,21 @@ import type {
   CleanRoomPrimitive,
   CompanyTearDown,
   NetworkTelemetry,
+  PersistedQuestSubmission,
   SP500IndexEntry
 } from '@osa/shared';
 import { Sun, Moon, ExternalLink } from 'lucide-react';
 import {
   fetchCompanyTearDown,
+  fetchPersistedQuests,
   fetchPrimitives,
   fetchSp500Index,
   fetchTelemetry,
-  synthesizeCompanyFromIndexEntry
+  readLocalQuestSubmissions,
+  removePersistedQuest,
+  savePersistedQuest,
+  synthesizeCompanyFromIndexEntry,
+  writeLocalQuestSubmissions
 } from './lib/api';
 import {
   INITIAL_COMPANIES,
@@ -107,6 +113,29 @@ const SEED_UNLOCK_LOG: SessionUnlockEvent[] = [
   }
 ];
 
+function persistedToUnlockEvents(items: PersistedQuestSubmission[]): SessionUnlockEvent[] {
+  const mapped: SessionUnlockEvent[] = items.map((item) => ({
+    id: item.submissionId,
+    questId: item.questId,
+    handle: item.contributorHandle,
+    ticker: item.ticker,
+    companyName: item.companyName,
+    trackLabel: QUEST_TRACKS[item.track]?.shortBadge || item.track,
+    title: item.title,
+    boostPct: item.boostPct,
+    isUserSession: true
+  }));
+  return [...mapped, ...SEED_UNLOCK_LOG];
+}
+
+function persistedToBoostMap(items: PersistedQuestSubmission[]): Record<string, number> {
+  const boosts: Record<string, number> = {};
+  for (const item of items) {
+    boosts[item.ticker] = (boosts[item.ticker] || 0) + item.boostPct;
+  }
+  return boosts;
+}
+
 export const App: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(false);
   const [route, setRoute] = useState<ActiveRoute>(() => parseHashRoute());
@@ -122,9 +151,22 @@ export const App: React.FC = () => {
   });
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSector, setSelectedSector] = useState('ALL');
-  const [completedQuestIds, setCompletedQuestIds] = useState<string[]>([]);
-  const [boostsByTicker, setBoostsByTicker] = useState<Record<string, number>>({});
-  const [recentUnlocks, setRecentUnlocks] = useState<SessionUnlockEvent[]>(SEED_UNLOCK_LOG);
+  const [persistedQuests, setPersistedQuests] = useState<PersistedQuestSubmission[]>(() =>
+    readLocalQuestSubmissions()
+  );
+
+  const completedQuestIds = useMemo(
+    () => persistedQuests.map((q) => q.questId),
+    [persistedQuests]
+  );
+  const boostsByTicker = useMemo(
+    () => persistedToBoostMap(persistedQuests),
+    [persistedQuests]
+  );
+  const recentUnlocks = useMemo(
+    () => persistedToUnlockEvents(persistedQuests),
+    [persistedQuests]
+  );
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -151,6 +193,21 @@ export const App: React.FC = () => {
     fetchSp500Index().then(({ entries: list }) => setEntries(list));
     fetchPrimitives().then(setPrimitives);
     fetchTelemetry().then(setTelemetry);
+    fetchPersistedQuests().then(setPersistedQuests);
+
+    let es: EventSource | null = null;
+    try {
+      es = new EventSource('/api/events');
+      es.addEventListener('quests', (e) => {
+        const remote = JSON.parse((e as MessageEvent).data) as PersistedQuestSubmission[];
+        writeLocalQuestSubmissions(remote);
+        setPersistedQuests(remote);
+      });
+      es.onerror = () => es?.close();
+    } catch {
+      // Static Pages fallback
+    }
+    return () => es?.close();
   }, []);
 
   useEffect(() => {
@@ -172,42 +229,45 @@ export const App: React.FC = () => {
   const handleCompleteQuestPreview = (
     quest: ConcreteQuest,
     handle: string,
-    _refLink: string,
-    _summary: string
+    refLink: string,
+    summary: string
   ) => {
     if (completedQuestIds.includes(quest.id)) return;
-    setCompletedQuestIds((prev) => [...prev, quest.id]);
-    setBoostsByTicker((prev) => ({
-      ...prev,
-      [quest.ticker]: (prev[quest.ticker] || 0) + quest.boostPct
-    }));
-    setRecentUnlocks((prev) => [
-      {
-        id: `session-${quest.id}`,
-        questId: quest.id,
-        handle: handle.trim() || '@edge-builder',
-        ticker: quest.ticker,
-        companyName: quest.companyName,
-        trackLabel: QUEST_TRACKS[quest.track].shortBadge,
-        title: quest.title,
-        boostPct: quest.boostPct,
-        isUserSession: true
-      },
-      ...prev
-    ]);
+    const optimistic: PersistedQuestSubmission = {
+      submissionId: `local-${quest.id}`,
+      questId: quest.id,
+      ticker: quest.ticker,
+      companyName: quest.companyName,
+      track: quest.track,
+      title: quest.title,
+      contributorHandle: handle.trim() || '@edge-builder',
+      referenceUri: refLink.trim() || 'https://github.com/postgres/postgres',
+      brandFreeSummary: summary.trim(),
+      boostPct: quest.boostPct,
+      status: 'PREVIEW_LOCAL',
+      createdAt: new Date().toISOString()
+    };
+    setPersistedQuests((prev) => [optimistic, ...prev.filter((x) => x.questId !== quest.id)]);
+
+    savePersistedQuest({
+      questId: optimistic.questId,
+      ticker: optimistic.ticker,
+      companyName: optimistic.companyName,
+      track: optimistic.track,
+      title: optimistic.title,
+      contributorHandle: optimistic.contributorHandle,
+      referenceUri: optimistic.referenceUri,
+      brandFreeSummary: optimistic.brandFreeSummary,
+      boostPct: optimistic.boostPct
+    }).then((saved) => {
+      setPersistedQuests((prev) => [saved, ...prev.filter((x) => x.questId !== saved.questId)]);
+    });
   };
 
   const handleUndoQuestPreview = (quest: ConcreteQuest) => {
     if (!completedQuestIds.includes(quest.id)) return;
-    setCompletedQuestIds((prev) => prev.filter((id) => id !== quest.id));
-    setBoostsByTicker((prev) => {
-      const nextVal = Math.max(0, (prev[quest.ticker] || 0) - quest.boostPct);
-      const copy = { ...prev };
-      if (nextVal === 0) delete copy[quest.ticker];
-      else copy[quest.ticker] = nextVal;
-      return copy;
-    });
-    setRecentUnlocks((prev) => prev.filter((item) => item.questId !== quest.id));
+    setPersistedQuests((prev) => prev.filter((x) => x.questId !== quest.id));
+    removePersistedQuest(quest.id);
   };
 
   const macroTotals = useMemo(() => {

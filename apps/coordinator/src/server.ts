@@ -1,4 +1,5 @@
 import http from 'node:http';
+import type { AddressInfo } from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -8,10 +9,14 @@ import { DatabaseSync } from 'node:sqlite';
 import {
   validateCleanRoomCitations,
   validateVendorBlindArtifact,
+  validateQuestSubmissionInput,
   type CompanyTearDown,
   type CleanRoomPrimitive,
   type ComputeTask,
+  type EdgeIntakeRequest,
   type NetworkTelemetry,
+  type PersistedQuestSubmission,
+  type QuestTrack,
   type SignedComputeSubmission,
   type SP500IndexEntry,
   type VerificationTier,
@@ -93,6 +98,33 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS meta_counters (
     key TEXT PRIMARY KEY,
     val INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS quest_submissions (
+    submission_id TEXT PRIMARY KEY,
+    quest_id TEXT NOT NULL UNIQUE,
+    ticker TEXT NOT NULL,
+    company_name TEXT NOT NULL,
+    track TEXT NOT NULL,
+    title TEXT NOT NULL,
+    contributor_handle TEXT NOT NULL,
+    reference_uri TEXT NOT NULL,
+    brand_free_summary TEXT NOT NULL,
+    boost_pct INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS commercial_intakes (
+    intake_id TEXT PRIMARY KEY,
+    kind TEXT NOT NULL,
+    ticker TEXT NOT NULL,
+    quest_id TEXT,
+    contact TEXT NOT NULL,
+    organization_size TEXT,
+    pledge_or_budget_usd INTEGER NOT NULL,
+    notes TEXT,
+    created_at TEXT NOT NULL
   );
 `);
 
@@ -582,11 +614,38 @@ function broadcastTelemetry() {
   }
 }
 
+function listPersistedQuests(): PersistedQuestSubmission[] {
+  const rows = db
+    .prepare(`SELECT * FROM quest_submissions ORDER BY created_at DESC`)
+    .all() as Record<string, unknown>[];
+  return rows.map((r) => ({
+    submissionId: String(r.submission_id),
+    questId: String(r.quest_id),
+    ticker: String(r.ticker),
+    companyName: String(r.company_name),
+    track: String(r.track) as QuestTrack,
+    title: String(r.title),
+    contributorHandle: String(r.contributor_handle),
+    referenceUri: String(r.reference_uri),
+    brandFreeSummary: String(r.brand_free_summary),
+    boostPct: Number(r.boost_pct),
+    status: String(r.status) as PersistedQuestSubmission['status'],
+    createdAt: String(r.created_at)
+  }));
+}
+
+function broadcastQuests() {
+  const data = JSON.stringify(listPersistedQuests());
+  for (const res of sseClients) {
+    res.write(`event: quests\ndata: ${data}\n\n`);
+  }
+}
+
 function sendJson(res: http.ServerResponse, status: number, body: unknown) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, X-OSA-Subnet-Slot'
   });
   res.end(JSON.stringify(body));
@@ -615,7 +674,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') {
       res.writeHead(204, {
         'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+        'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
         'Access-Control-Allow-Headers': 'Content-Type, X-OSA-Subnet-Slot'
       });
       res.end();
@@ -643,8 +702,168 @@ const server = http.createServer(async (req, res) => {
         'Access-Control-Allow-Origin': '*'
       });
       res.write(`event: telemetry\ndata: ${JSON.stringify(computeTelemetry())}\n\n`);
+      res.write(`event: quests\ndata: ${JSON.stringify(listPersistedQuests())}\n\n`);
       sseClients.add(res);
       req.on('close', () => sseClients.delete(res));
+      return;
+    }
+
+    if (pathname === '/api/quests' && req.method === 'GET') {
+      sendJson(res, 200, listPersistedQuests());
+      return;
+    }
+
+    if (pathname === '/api/quests' && req.method === 'POST') {
+      const body = await readJsonBody<{
+        questId: string;
+        ticker: string;
+        track: QuestTrack;
+        title: string;
+        contributorHandle?: string;
+        referenceUri: string;
+        brandFreeSummary?: string;
+        boostPct: number;
+      }>(req);
+
+      const upperTicker = String(body.ticker || '').toUpperCase();
+      const entry = sp500Map.get(upperTicker);
+      if (!entry) {
+        sendJson(res, 404, { error: `Unknown S&P 500 ticker: ${upperTicker}` });
+        return;
+      }
+      if (!body.questId || typeof body.questId !== 'string') {
+        sendJson(res, 400, { error: 'questId is required.' });
+        return;
+      }
+
+      const check = validateQuestSubmissionInput({
+        referenceUri: String(body.referenceUri || ''),
+        brandFreeSummary: String(body.brandFreeSummary || ''),
+        targetTicker: upperTicker,
+        targetLegalName: entry.legalName
+      });
+      if (!check.ok) {
+        sendJson(res, 400, { error: check.reason, violations: check.violations });
+        return;
+      }
+
+      const clampedBoost = Math.max(1, Math.min(15, Math.round(Number(body.boostPct) || 5)));
+      const submissionId = `qsub-${crypto.createHash('sha256').update(body.questId).digest('hex').slice(0, 12)}`;
+      const createdAt = new Date().toISOString();
+      const handle = (body.contributorHandle || '@edge-builder').trim() || '@edge-builder';
+
+      db.prepare(`
+        INSERT INTO quest_submissions (
+          submission_id, quest_id, ticker, company_name, track, title,
+          contributor_handle, reference_uri, brand_free_summary,
+          boost_pct, status, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(quest_id) DO UPDATE SET
+          contributor_handle = excluded.contributor_handle,
+          reference_uri = excluded.reference_uri,
+          brand_free_summary = excluded.brand_free_summary,
+          boost_pct = excluded.boost_pct,
+          created_at = excluded.created_at
+      `).run(
+        submissionId,
+        body.questId,
+        upperTicker,
+        entry.legalName,
+        body.track || 'CODE_MODULE',
+        body.title || `Open piece for ${upperTicker}`,
+        handle,
+        String(body.referenceUri).trim(),
+        String(body.brandFreeSummary || '').trim(),
+        clampedBoost,
+        'PROVISIONAL_1_OF_2',
+        createdAt
+      );
+
+      const saved = listPersistedQuests().find((q) => q.questId === body.questId)!;
+      broadcastQuests();
+      sendJson(res, 201, saved);
+      return;
+    }
+
+    if (pathname.startsWith('/api/quests/') && req.method === 'DELETE') {
+      const idOrQuestId = decodeURIComponent(pathname.replace('/api/quests/', ''));
+      db.prepare(`DELETE FROM quest_submissions WHERE quest_id = ? OR submission_id = ?`).run(
+        idOrQuestId,
+        idOrQuestId
+      );
+      broadcastQuests();
+      sendJson(res, 200, { deleted: true, questId: idOrQuestId });
+      return;
+    }
+
+    if (pathname === '/api/intake' && req.method === 'GET') {
+      const rows = db
+        .prepare(`SELECT * FROM commercial_intakes ORDER BY created_at DESC LIMIT 50`)
+        .all() as Record<string, unknown>[];
+      sendJson(
+        res,
+        200,
+        rows.map((r) => ({
+          intakeId: String(r.intake_id),
+          kind: String(r.kind),
+          ticker: String(r.ticker),
+          questId: r.quest_id ? String(r.quest_id) : undefined,
+          contactEmailOrHandle: String(r.contact),
+          organizationSize: r.organization_size ? String(r.organization_size) : undefined,
+          pledgeOrBudgetUsd: Number(r.pledge_or_budget_usd),
+          notes: r.notes ? String(r.notes) : undefined,
+          createdAt: String(r.created_at)
+        }))
+      );
+      return;
+    }
+
+    if (pathname === '/api/intake' && req.method === 'POST') {
+      const body = await readJsonBody<EdgeIntakeRequest>(req);
+      const upperTicker = String(body.ticker || '').toUpperCase();
+      if (!sp500Map.has(upperTicker)) {
+        sendJson(res, 404, { error: `Unknown S&P 500 ticker: ${upperTicker}` });
+        return;
+      }
+      const allowedKinds = new Set(['BOUNTY_BACKING', 'OPEN_CORE_BOX', 'FIXED_FEE_EXIT']);
+      if (!allowedKinds.has(body.kind)) {
+        sendJson(res, 400, { error: 'Invalid intake kind.' });
+        return;
+      }
+      const contact = String(body.contactEmailOrHandle || '').trim();
+      if (contact.length < 3) {
+        sendJson(res, 400, { error: 'Provide a valid email or builder handle.' });
+        return;
+      }
+      const budget = Math.max(50, Math.round(Number(body.pledgeOrBudgetUsd) || 0));
+      const intakeId = `intake-${crypto.randomBytes(6).toString('hex')}`;
+      const createdAt = new Date().toISOString();
+
+      db.prepare(`
+        INSERT INTO commercial_intakes (
+          intake_id, kind, ticker, quest_id, contact, organization_size,
+          pledge_or_budget_usd, notes, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(
+        intakeId,
+        body.kind,
+        upperTicker,
+        body.questId ?? null,
+        contact,
+        body.organizationSize ?? null,
+        budget,
+        body.notes ?? null,
+        createdAt
+      );
+
+      sendJson(res, 201, {
+        accepted: true,
+        intakeId,
+        kind: body.kind,
+        ticker: upperTicker,
+        pledgeOrBudgetUsd: budget,
+        createdAt
+      });
       return;
     }
 
@@ -927,5 +1146,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`[osa-coordinator] Clean-room ledger & SSE telemetry active on http://localhost:${PORT}`);
+  const addr = server.address() as AddressInfo | null;
+  const boundPort = addr ? addr.port : PORT;
+  console.log(`[osa-coordinator] Clean-room ledger & SSE telemetry active on http://localhost:${boundPort}`);
 });
